@@ -76,8 +76,15 @@ class TemplateRenderTests(BaseTest):
         az_home = self.client.get(reverse("core:home"))
         self.assertContains(az_home, 'lang="az"')
         self.assertContains(az_home, "Qeydiyyat")
+        self.assertContains(az_home, 'value="az" class="lang-btn active"')
         # Switch to Russian
         self.client.post(reverse("set_language"), {"language": "ru", "next": "/"})
         ru_home = self.client.get(reverse("core:home"))
         self.assertContains(ru_home, 'lang="ru"')
         self.assertContains(ru_home, "Регистрация")
+        self.assertContains(ru_home, 'value="ru" class="lang-btn active"')
+        # Switch back to English even when browser prefers AZ
+        self.client.post(reverse("set_language"), {"language": "en", "next": "/"}, HTTP_ACCEPT_LANGUAGE="az-AZ,az;q=0.9")
+        en_home = self.client.get(reverse("core:home"), HTTP_ACCEPT_LANGUAGE="az-AZ,az;q=0.9")
+        self.assertContains(en_home, 'lang="en"')
+        self.assertContains(en_home, "Sign up")

@@ -664,13 +664,18 @@ tbody tr:hover td { background: var(--surface-hover); }
   background: var(--primary-soft); color: var(--primary);
   display: inline-flex; align-items: center; justify-content: center;
 }
-.lang-form { display: inline-flex; align-items: center; }
-.lang-select {
-  min-height: 40px; padding: 0.25rem 0.55rem; border-radius: 10px;
-  border: 1px solid var(--border); background: transparent; color: var(--text-2);
-  font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+.lang-switch {
+  display: inline-flex; align-items: center; padding: 3px; gap: 2px;
+  border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
 }
-.lang-select:hover { background: var(--surface-2); color: var(--text); }
+.lang-btn {
+  min-width: 34px; min-height: 32px; padding: 0 0.5rem;
+  border: 0; border-radius: 7px; background: transparent; color: var(--text-2);
+  font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lang-btn:hover { color: var(--text); background: var(--surface); }
+.lang-btn.active { background: var(--primary); color: var(--primary-text); }
 .empty-state { text-align: center; padding: 2rem 1rem; color: var(--muted); }
 .empty-state .kpi-icon { margin: 0 auto 0.75rem; }
 
