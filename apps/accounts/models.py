@@ -67,6 +67,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     theme = models.CharField(max_length=10, choices=THEMES, default="system")
     show_in_global_leaderboard = models.BooleanField(default=True)
     email_verified = models.BooleanField(default=False)
+    totp_secret_encrypted = models.TextField(blank=True, editable=False)
+    totp_enabled = models.BooleanField(default=False)
+    totp_recovery_hashes = models.JSONField(default=list, blank=True, editable=False)
     terms_accepted_at = models.DateTimeField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
@@ -136,6 +139,9 @@ class User(AbstractBaseUser, PermissionsMixin):
         self.fin_encrypted = ""
         self.fin_last4 = ""
         self.fin_hash = secrets.token_hex(32)
+        self.totp_secret_encrypted = ""
+        self.totp_enabled = False
+        self.totp_recovery_hashes = []
         self.set_unusable_password()
         self.show_in_global_leaderboard = False
         self._identity_unlocked = True

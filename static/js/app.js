@@ -110,6 +110,11 @@
     });
   });
 
+  // ---------- Auto-submit language switcher (CSP-safe, no inline onchange) ----------
+  document.querySelectorAll("[data-auto-submit]").forEach(function (sel) {
+    sel.addEventListener("change", function () { if (sel.form) sel.form.submit(); });
+  });
+
   // ---------- Service worker ----------
   if ("serviceWorker" in navigator && html.dataset.auth === "1") {
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});

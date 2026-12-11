@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, demo1]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DEBUG: "True"
+      SECRET_KEY: "ci-test-secret-key-not-used-in-production-0123456789"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install gettext and dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends gettext
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile translations
+        run: python manage.py compilemessages --ignore=venv
+
+      - name: Check migrations and Django configuration
+        run: |
+          python manage.py makemigrations --check --dry-run
+          python manage.py check
+
+      - name: Verify strict CSP compliance on web templates
+        run: |
+          ! grep -rnE 'style=|<style|<script>' templates/ --exclude-dir=email
+
+      - name: Run test suite
+        run: python manage.py test apps --verbosity=2

@@ -1,0 +1,1512 @@
+msgid ""
+msgstr ""
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Gmail address"
+msgstr "Gmail ünvanı"
+
+msgid "Full legal name"
+msgstr "Tam rəsmi ad və soyad"
+
+msgid "Exactly as on your ID. This cannot be changed later."
+msgstr "Şəxsiyyət vəsiqəsində olduğu kimi. Sonradan dəyişdirilə bilməz."
+
+msgid "FIN"
+msgstr "FİN kod"
+
+msgid "7 characters from your national ID. Stored encrypted and never shown in full. Permanent."
+msgstr "Şəxsiyyət vəsiqənizdən 7 simvol. Şifrəli saxlanılır və tam göstərilmir. Daimidir."
+
+msgid "Password"
+msgstr "Şifrə"
+
+msgid "At least 8 characters; not too common, not entirely numeric."
+msgstr "Ən azı 8 simvol; çox sadə və yalnız rəqəmlərdən ibarət olmamalıdır."
+
+msgid "Confirm password"
+msgstr "Şifrəni təsdiqlə"
+
+msgid "I accept the Privacy Policy and Terms of Service"
+msgstr "Məxfilik Siyasəti və İstifadə Şərtlərini qəbul edirəm"
+
+msgid "You must accept the Privacy Policy and Terms of Service."
+msgstr "Məxfilik Siyasəti və İstifadə Şərtlərini qəbul etməlisiniz."
+
+msgid "This Gmail address cannot be used to register."
+msgstr "Bu Gmail ünvanı ilə qeydiyyat mümkün deyil."
+
+msgid "This FIN cannot be used to register."
+msgstr "Bu FİN kodla qeydiyyat mümkün deyil."
+
+msgid "The two passwords do not match."
+msgstr "Şifrələr uyğun gəlmir."
+
+msgid "Too many failed attempts. Please try again in 15 minutes."
+msgstr "Çox sayda uğursuz cəhd. 15 dəqiqədən sonra yenidən cəhd edin."
+
+msgid "Incorrect Gmail address or password."
+msgstr "Gmail ünvanı və ya şifrə yanlışdır."
+
+msgid "Please verify your email first. Check your inbox for the verification link."
+msgstr "Əvvəlcə emailinizi təsdiqləyin. Poçt qutunuzda təsdiq linkini yoxlayın."
+
+msgid "6-digit verification code"
+msgstr "6 rəqəmli təsdiq kodu"
+
+msgid "Enter the 6-digit code from your email."
+msgstr "Emailinizə gələn 6 rəqəmli kodu daxil edin."
+
+msgid "This username is already taken."
+msgstr "Bu istifadəçi adı artıq tutulub."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Show me on the global leaderboard"
+msgstr "Məni qlobal liderlər cədvəlində göstər"
+
+msgid "Image must be 2 MB or smaller."
+msgstr "Şəkil 2 MB-dan böyük olmamalıdır."
+
+msgid "Upload a valid JPG, PNG or WebP image."
+msgstr "Etibarlı JPG, PNG və ya WebP şəkli yükləyin."
+
+msgid "Only JPG, PNG or WebP images are allowed."
+msgstr "Yalnız JPG, PNG və ya WebP şəkillərinə icazə verilir."
+
+msgid "Profile picture"
+msgstr "Profil şəkli"
+
+msgid "Confirm your password"
+msgstr "Şifrənizi təsdiqləyin"
+
+msgid "Incorrect password."
+msgstr "Şifrə yanlışdır."
+
+msgid "Authenticator code or recovery code"
+msgstr "Authenticator kodu və ya ehtiyat kod"
+
+msgid "Current password"
+msgstr "Cari şifrə"
+
+msgid "Please enter a valid Gmail address ending in @gmail.com."
+msgstr "@gmail.com ilə bitən etibarlı Gmail ünvanı daxil edin."
+
+msgid "FIN must be exactly 7 characters (letters and digits only)."
+msgstr "FİN dəqiq 7 simvol olmalıdır (yalnız latın hərfləri və rəqəmlər)."
+
+msgid "Full name must be between 2 and 100 characters."
+msgstr "Tam ad 2 ilə 100 simvol arasında olmalıdır."
+
+msgid "Full name may contain only letters, spaces, hyphens and apostrophes."
+msgstr "Tam ad yalnız hərflər, boşluq, defis və apostrofdan ibarət ola bilər."
+
+msgid "Please enter your first name and surname."
+msgstr "Zəhmət olmasa ad və soyadınızı daxil edin."
+
+msgid "Username must be 3–30 characters: letters, digits and underscores only."
+msgstr "İstifadəçi adı 3–30 simvol olmalıdır: yalnız hərf, rəqəm və alt xətt."
+
+msgid "Verify your Expense Splitter account (code: %(code)s)"
+msgstr "Expense Splitter hesabınızı təsdiqləyin (kod: %(code)s)"
+
+msgid "Your email is verified. Welcome!"
+msgstr "Emailiniz təsdiqləndi. Xoş gəlmisiniz!"
+
+msgid "Too many registration attempts. Please try again later."
+msgstr "Çox sayda qeydiyyat cəhdi. Daha sonra yenidən cəhd edin."
+
+msgid "Your account was created, but we could not send the email right now. Check SMTP settings and try resending."
+msgstr "Hesabınız yaradıldı, amma hazırda email göndərilə bilmədi. SMTP ayarlarını yoxlayıb yenidən göndərin."
+
+msgid "Too many verification attempts. Please try again later."
+msgstr "Çox sayda təsdiq cəhdi. Daha sonra yenidən cəhd edin."
+
+msgid "Invalid or expired verification code. Please check your email or request a new one."
+msgstr "Təsdiq kodu yanlışdır və ya vaxtı bitib. Emailinizi yoxlayın və ya yenisini istəyin."
+
+msgid "Could not send the email right now. Please check the server SMTP configuration."
+msgstr "Hazırda email göndərilə bilmədi. Serverin SMTP ayarlarını yoxlayın."
+
+msgid "If that address needs verification, we sent a new code and link."
+msgstr "Bu ünvan təsdiq gözləyirsə, yeni kod və link göndərildi."
+
+msgid "Too many failed attempts. Please try again later."
+msgstr "Çox sayda uğursuz cəhd. Daha sonra yenidən cəhd edin."
+
+msgid "Signed in with a one-time recovery code."
+msgstr "Birdəfəlik ehtiyat kodla daxil oldunuz."
+
+msgid "Invalid authenticator or recovery code."
+msgstr "Authenticator və ya ehtiyat kod yanlışdır."
+
+msgid "Two-factor authentication is now enabled."
+msgstr "İki mərhələli təsdiq (2FA) aktiv edildi."
+
+msgid "That code did not match. Check your authenticator app and try again."
+msgstr "Kod uyğun gəlmədi. Authenticator tətbiqini yoxlayıb yenidən cəhd edin."
+
+msgid "Two-factor authentication was disabled."
+msgstr "İki mərhələli təsdiq (2FA) söndürüldü."
+
+msgid "Profile picture saved."
+msgstr "Profil şəkli yadda saxlanıldı."
+
+msgid "Username saved."
+msgstr "İstifadəçi adı yadda saxlanıldı."
+
+msgid "Username updated."
+msgstr "İstifadəçi adı yeniləndi."
+
+msgid "Preferences saved."
+msgstr "Seçimlər yadda saxlanıldı."
+
+msgid "Profile picture updated."
+msgstr "Profil şəkli yeniləndi."
+
+msgid "Profile picture removed."
+msgstr "Profil şəkli silindi."
+
+msgid "Password changed."
+msgstr "Şifrə dəyişdirildi."
+
+msgid "Your account was deleted."
+msgstr "Hesabınız silindi."
+
+msgid "Receipt must be 5 MB or smaller."
+msgstr "Qəbz şəkli 5 MB-dan böyük olmamalıdır."
+
+msgid "Title"
+msgstr "Başlıq"
+
+msgid "Amount"
+msgstr "Məbləğ"
+
+msgid "Currency"
+msgstr "Valyuta"
+
+msgid "Date"
+msgstr "Tarix"
+
+msgid "Paid by"
+msgstr "Ödəyən"
+
+msgid "Category"
+msgstr "Kateqoriya"
+
+msgid "Split method"
+msgstr "Bölgü üsulu"
+
+msgid "Split equally between"
+msgstr "Bərabər bölünən iştirakçılar"
+
+msgid "Select at least one participant."
+msgstr "Ən azı bir iştirakçı seçin."
+
+msgid "Note"
+msgstr "Qeyd"
+
+msgid "Receipt (optional)"
+msgstr "Qəbz şəkli (istəyə bağlı)"
+
+msgid "Manual rate (optional)"
+msgstr "Əl ilə məzənnə (istəyə bağlı)"
+
+msgid "Only needed if no automatic rate is available."
+msgstr "Yalnız avtomatik məzənnə mövcud olmadıqda lazımdır."
+
+msgid "Date cannot be in the future."
+msgstr "Tarix gələcəkdə ola bilməz."
+
+msgid "Enter valid numbers for custom shares."
+msgstr "Fərdi paylar üçün düzgün rəqəmlər daxil edin."
+
+msgid "Share values cannot be negative."
+msgstr "Pay məbləğləri mənfi ola bilməz."
+
+msgid "Enter a positive share for at least one member."
+msgstr "Ən azı bir üzv üçün müsbət pay daxil edin."
+
+msgid "Exact shares must sum to %(amt)s."
+msgstr "Dəqiq məbləğlərin cəmi %(amt)s olmalıdır."
+
+msgid "Percentages must sum to 100%."
+msgstr "Faizlərin cəmi 100% olmalıdır."
+
+msgid "Paid to"
+msgstr "Ödənilən şəxs"
+
+msgid "Add a comment"
+msgstr "Şərh əlavə et"
+
+msgid "Write a note or question about this expense..."
+msgstr "Bu xərc barədə qeyd və ya sual yazın..."
+
+msgid "e.g. Monthly Rent"
+msgstr "məs. Aylıq kirayə"
+
+msgid "Frequency"
+msgstr "Tezlik"
+
+msgid "First / next date"
+msgstr "İlk / növbəti tarix"
+
+msgid "Expense added."
+msgstr "Xərc əlavə edildi."
+
+msgid "Add expense"
+msgstr "Xərc əlavə et"
+
+msgid "Expense updated."
+msgstr "Xərc yeniləndi."
+
+msgid "Edit expense"
+msgstr "Xərci redaktə et"
+
+msgid "Comment added."
+msgstr "Şərh əlavə edildi."
+
+msgid "Comment cannot be empty."
+msgstr "Şərh boş ola bilməz."
+
+msgid "Comment deleted."
+msgstr "Şərh silindi."
+
+msgid "This group is archived and read-only."
+msgstr "Bu qrup arxivlənib və yalnız oxumaq üçündür."
+
+msgid "Recurring expense scheduled."
+msgstr "Təkrarlanan xərc planlaşdırıldı."
+
+msgid "Recurring expense resumed."
+msgstr "Təkrarlanan xərc bərpa edildi."
+
+msgid "Recurring expense paused."
+msgstr "Təkrarlanan xərc dayandırıldı."
+
+msgid "Expense generated from schedule."
+msgstr "Cədvəldən yeni xərc yaradıldı."
+
+msgid "Recurring schedule deleted."
+msgstr "Təkrarlanan cədvəl silindi."
+
+msgid "Expense deleted."
+msgstr "Xərc silindi."
+
+msgid "Settlement recorded. Waiting for the recipient to confirm."
+msgstr "Ödəniş qeyd edildi. Qarşı tərəfin təsdiqi gözlənilir."
+
+msgid "Settlement confirmed. Balances updated."
+msgstr "Ödəniş təsdiqləndi. Balanslar yeniləndi."
+
+msgid "Settlement rejected."
+msgstr "Ödəniş rədd edildi."
+
+msgid "Group name"
+msgstr "Qrup adı"
+
+msgid "Description"
+msgstr "Təsvir"
+
+msgid "Base currency"
+msgstr "Əsas valyuta"
+
+msgid "Username or Gmail"
+msgstr "İstifadəçi adı və ya Gmail"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Icon"
+msgstr "İkon"
+
+msgid "Color"
+msgstr "Rəng"
+
+msgid "Group created. Invite your friends!"
+msgstr "Qrup yaradıldı. Dostlarınızı dəvət edin!"
+
+msgid "Create group"
+msgstr "Qrup yarat"
+
+msgid "Base currency cannot change once the group has expenses."
+msgstr "Qrupda xərc olduqdan sonra əsas valyuta dəyişdirilə bilməz."
+
+msgid "Group updated."
+msgstr "Qrup yeniləndi."
+
+msgid "Group restored."
+msgstr "Qrup bərpa edildi."
+
+msgid "Group archived (read-only)."
+msgstr "Qrup arxivləndi (yalnız oxumaq üçün)."
+
+msgid "All balances must be settled before archiving."
+msgstr "Arxivləməzdən əvvəl bütün balanslar sıfırlanmalıdır."
+
+msgid "Group deleted."
+msgstr "Qrup silindi."
+
+msgid "Group name did not match."
+msgstr "Qrup adı uyğun gəlmədi."
+
+msgid "Too many invitations. Try again later."
+msgstr "Çox sayda dəvət. Daha sonra yenidən cəhd edin."
+
+msgid "If that user exists, an invitation was sent."
+msgstr "Belə istifadəçi mövcuddursa, dəvət göndərildi."
+
+msgid "Member promoted to admin."
+msgstr "Üzv admin təyin edildi."
+
+msgid "Use “Leave group” to remove yourself."
+msgstr "Özünüzü çıxarmaq üçün “Qrupdan çıx” düyməsindən istifadə edin."
+
+msgid "That member has an unsettled balance. Settle first."
+msgstr "Bu üzvün bağlanmamış balansı var. Əvvəlcə hesablaşın."
+
+msgid "Member removed."
+msgstr "Üzv qrupdan çıxarıldı."
+
+msgid "Your balance is not zero. Please settle up before leaving."
+msgstr "Balansınız sıfır deyil. Çıxmazdan əvvəl hesablaşın."
+
+msgid "Promote another admin before leaving."
+msgstr "Çıxmazdan əvvəl başqa bir admin təyin edin."
+
+msgid "You left the group."
+msgstr "Qrupdan çıxdınız."
+
+msgid "You joined %(g)s."
+msgstr "%(g)s qrupuna qoşuldunuz."
+
+msgid "This group is archived."
+msgstr "Bu qrup arxivlənib."
+
+msgid "Invite link regenerated. The old link no longer works."
+msgstr "Dəvət linki yeniləndi. Köhnə link artıq işləmir."
+
+msgid "Category added."
+msgstr "Kateqoriya əlavə edildi."
+
+msgid "Invalid category."
+msgstr "Yanlış kateqoriya."
+
+msgid "Category updated."
+msgstr "Kateqoriya yeniləndi."
+
+msgid "Expense"
+msgstr "Xərc"
+
+msgid "%(payer)s added “%(title)s” (%(amt)s %(cur)s)"
+msgstr "%(payer)s “%(title)s” xərcini əlavə etdi (%(amt)s %(cur)s)"
+
+msgid "%(from_u)s → %(to_u)s: %(amt)s %(cur)s (%(status)s)"
+msgstr "%(from_u)s → %(to_u)s: %(amt)s %(cur)s (%(status)s)"
+
+msgid "Comment"
+msgstr "Şərh"
+
+msgid "%(author)s commented on “%(title)s”: %(snippet)s"
+msgstr "%(author)s “%(title)s” xərcinə şərh yazdı: %(snippet)s"
+
+msgid "Subject"
+msgstr "Mövzu"
+
+msgid "How can we help?"
+msgstr "Necə kömək edə bilərik?"
+
+msgid "Thanks! Your message was sent to support."
+msgstr "Təşəkkür edirik! Mesajınız dəstək komandasına göndərildi."
+
+msgid "Notify me about"
+msgstr "Mənə bu barədə bildiriş göndər"
+
+msgid "Quiet hours start"
+msgstr "Sakit saatların başlanğıcı"
+
+msgid "Quiet hours end"
+msgstr "Sakit saatların sonu"
+
+msgid "Notification preferences saved."
+msgstr "Bildiriş seçimləri yadda saxlanıldı."
+
+msgid "Delete account"
+msgstr "Hesabı sil"
+
+msgid "You still have an unsettled balance in one or more groups. Settle up first, then delete your account."
+msgstr "Bir və ya daha çox qrupda bağlanmamış balansınız var. Əvvəlcə hesablaşın, sonra hesabınızı silin."
+
+msgid "Go to my groups"
+msgstr "Qruplarıma keç"
+
+msgid "This removes your personal details (name, FIN, email, picture). Expenses other members still need are kept, and you will appear as “Deleted user”. This cannot be undone."
+msgstr "Bu, şəxsi məlumatlarınızı (ad, FİN, email, şəkil) silir. Digər üzvlərin ehtiyacı olan xərclər “Deleted user” kimi saxlanılır. Geri qaytarıla bilməz."
+
+msgid "Permanently delete my account"
+msgstr "Hesabımı birdəfəlik sil"
+
+msgid "Log in"
+msgstr "Daxil ol"
+
+msgid "Sign in"
+msgstr "Hesaba giriş"
+
+msgid "Enter your Gmail address and password."
+msgstr "Gmail ünvanınızı və şifrənizi daxil edin."
+
+msgid "Forgot your password?"
+msgstr "Şifrəni unutmusunuz?"
+
+msgid "Resend verification email"
+msgstr "Təsdiq emailini yenidən göndər"
+
+msgid "New to Expense Splitter?"
+msgstr "Expense Splitter-də yenisiniz?"
+
+msgid "Create an account"
+msgstr "Hesab yarat"
+
+msgid "Welcome"
+msgstr "Xoş gəlmisiniz"
+
+msgid "Set up your profile"
+msgstr "Profilinizi qurun"
+
+msgid "Personalize your username and picture before joining your first group."
+msgstr "İlk qrupunuza qoşulmazdan əvvəl istifadəçi adınızı və şəklinizi fərdiləşdirin."
+
+msgid "Display username"
+msgstr "Görünən istifadəçi adı"
+
+msgid "Save username"
+msgstr "İstifadəçi adını saxla"
+
+msgid "Your current profile picture"
+msgstr "Cari profil şəkliniz"
+
+msgid "JPG, PNG or WebP, up to 2 MB. Automatically cropped to 256×256."
+msgstr "JPG, PNG və ya WebP, maksimum 2 MB. Avtomatik 256×256 ölçüsünə kəsilir."
+
+msgid "Upload picture"
+msgstr "Şəkil yüklə"
+
+msgid "Next steps"
+msgstr "Növbəti addımlar"
+
+msgid "Create a group"
+msgstr "Qrup yarat"
+
+msgid "View invitations"
+msgstr "Dəvətlərə bax"
+
+msgid "Go to dashboard"
+msgstr "İdarə panelinə keç"
+
+msgid "Have an invite link from a friend? Open it while signed in to join immediately."
+msgstr "Dostunuzdan dəvət linki var? Daxil olduqdan sonra linki açıb dərhal qoşulun."
+
+msgid "Change password"
+msgstr "Şifrəni dəyiş"
+
+msgid "Reset password"
+msgstr "Şifrəni sıfırla"
+
+msgid "Reset your password"
+msgstr "Şifrənizi sıfırlayın"
+
+msgid "Email me a reset link"
+msgstr "Sıfırlama linkini göndər"
+
+msgid "Password updated"
+msgstr "Şifrə yeniləndi"
+
+msgid "Choose a new password"
+msgstr "Yeni şifrə seçin"
+
+msgid "Save password"
+msgstr "Şifrəni yadda saxla"
+
+msgid "This reset link is invalid or has expired"
+msgstr "Bu sıfırlama linki yanlışdır və ya vaxtı bitib"
+
+msgid "Request a new link"
+msgstr "Yeni link istə"
+
+msgid "Check your email"
+msgstr "Emailinizi yoxlayın"
+
+msgid "If an account exists for that address, we sent a password reset link."
+msgstr "Bu ünvanda hesab varsa, şifrə sıfırlama linki göndərildi."
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile & account"
+msgstr "Profil və hesab"
+
+msgid "Manage your display profile, preferences, and security settings."
+msgstr "Profilinizi, seçimlərinizi və təhlükəsizlik ayarlarınızı idarə edin."
+
+msgid "Verified identity"
+msgstr "Təsdiqlənmiş şəxsiyyət"
+
+msgid "Permanent"
+msgstr "Daimi"
+
+msgid "Gmail"
+msgstr "Gmail"
+
+msgid "Your legal name and FIN cannot be edited. Only members of your shared groups see your legal name; your FIN is encrypted and never shown to others."
+msgstr "Rəsmi adınız və FİN kodunuz redaktə oluna bilməz. Rəsmi adınızı yalnız ortaq qrup üzvləri görür; FİN şifrələnir və heç kimə göstərilmir."
+
+msgid "JPG, PNG or WebP, up to 2 MB. Resized to 256×256 with metadata removed."
+msgstr "JPG, PNG və ya WebP, maks. 2 MB. 256×256 ölçüsünə gətirilir və metaməlumat silinir."
+
+msgid "Upload"
+msgstr "Yüklə"
+
+msgid "Remove picture"
+msgstr "Şəkli sil"
+
+msgid "Preferences"
+msgstr "Seçimlər"
+
+msgid "Save preferences"
+msgstr "Seçimləri saxla"
+
+msgid "Earned badges"
+msgstr "Qazanılan nişanlar"
+
+msgid "View all badges"
+msgstr "Bütün nişanlara bax"
+
+msgid "No badges earned yet. Confirm your first settlement to unlock a badge."
+msgstr "Hələ nişan qazanılmayıb. İlk ödənişinizi təsdiqləyib ilk nişanı açın."
+
+msgid "Security & data"
+msgstr "Təhlükəsizlik və məlumatlar"
+
+msgid "2FA enabled"
+msgstr "2FA aktivdir"
+
+msgid "2FA off"
+msgstr "2FA söndürülüb"
+
+msgid "Disable 2FA"
+msgstr "2FA-nı söndür"
+
+msgid "Enable 2FA (TOTP)"
+msgstr "2FA-nı aktiv et (TOTP)"
+
+msgid "Notification preferences"
+msgstr "Bildiriş ayarları"
+
+msgid "Export my data"
+msgstr "Məlumatlarımı ixrac et"
+
+msgid "Sign up"
+msgstr "Qeydiyyat"
+
+msgid "Create account"
+msgstr "Hesab yarat"
+
+msgid "Register with your Gmail and national FIN."
+msgstr "Gmail ünvanı və FİN kodunuzla qeydiyyatdan keçin."
+
+msgid "Privacy Policy"
+msgstr "Məxfilik Siyasəti"
+
+msgid "Terms of Service"
+msgstr "İstifadə Şərtləri"
+
+msgid "Already registered?"
+msgstr "Artıq hesabınız var?"
+
+msgid "Resend verification"
+msgstr "Təsdiqi yenidən göndər"
+
+msgid "Resend verification link"
+msgstr "Təsdiq kodunu yenidən göndər"
+
+msgid "Send link"
+msgstr "Göndər"
+
+msgid "Disable two-factor authentication"
+msgstr "İki mərhələli təsdiqi söndür"
+
+msgid "Confirm your password and an authenticator or recovery code to turn off 2FA."
+msgstr "2FA-nı söndürmək üçün şifrənizi və authenticator və ya ehtiyat kodu daxil edin."
+
+msgid "Recovery codes"
+msgstr "Ehtiyat kodlar"
+
+msgid "Save your recovery codes"
+msgstr "Ehtiyat kodlarınızı saxlayın"
+
+msgid "Each code can be used once if you lose access to your authenticator app. They will not be shown again."
+msgstr "Authenticator tətbiqinə girişi itirsəniz hər kod bir dəfə istifadə oluna bilər. Bir daha göstərilməyəcək."
+
+msgid "I saved my codes"
+msgstr "Kodlarımı yadda saxladım"
+
+msgid "Enable 2FA"
+msgstr "2FA-nı aktiv et"
+
+msgid "Scan with Google Authenticator, Authy, or 1Password."
+msgstr "Google Authenticator, Authy və ya 1Password ilə skan edin."
+
+msgid "2FA setup QR code"
+msgstr "2FA quraşdırma QR kodu"
+
+msgid "Manual setup key"
+msgstr "Əl ilə daxiletmə açarı"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Confirm & enable 2FA"
+msgstr "Təsdiqlə və 2FA-nı aktiv et"
+
+msgid "Two-factor verification"
+msgstr "İki mərhələli doğrulama"
+
+msgid "Two-factor check"
+msgstr "İki mərhələli giriş"
+
+msgid "Enter the 6-digit code from your authenticator app or a recovery code."
+msgstr "Authenticator tətbiqindəki 6 rəqəmli kodu və ya ehtiyat kodu daxil edin."
+
+msgid "Verify & sign in"
+msgstr "Təsdiqlə və daxil ol"
+
+msgid "Back to login"
+msgstr "Girişə qayıt"
+
+msgid "Link expired"
+msgstr "Linkin vaxtı bitib"
+
+msgid "This link is invalid or expired"
+msgstr "Bu link yanlışdır və ya vaxtı bitib"
+
+msgid "Send a new verification link"
+msgstr "Yeni təsdiq kodu göndər"
+
+msgid "Verify your email"
+msgstr "Emailinizi təsdiqləyin"
+
+msgid "Check your Gmail"
+msgstr "Gmail qutunuzu yoxlayın"
+
+msgid "Enter the 6-digit code we sent you, or click the verification link in your inbox."
+msgstr "Göndərdiyimiz 6 rəqəmli kodu daxil edin və ya poçtunuzdakı təsdiq linkinə klikləyin."
+
+msgid "Local console email mode is active because EMAIL_HOST_USER and EMAIL_HOST_PASSWORD are empty in .env. Add your Gmail + Google App Password in .env and restart the server to send real emails."
+msgstr "Lokal konsol email rejimi aktivdir (`.env` faylında EMAIL_HOST_USER və EMAIL_HOST_PASSWORD boşdur). Real email göndərmək üçün Gmail və Google App Password əlavə edib serveri yenidən başladın."
+
+msgid "Verify account"
+msgstr "Hesabı təsdiqlə"
+
+msgid "Didn't receive it? Check Spam or"
+msgstr "Gəlmədi? Spam qovluğunu yoxlayın və ya"
+
+msgid "resend the code & link"
+msgstr "kod və linki yenidən göndərin"
+
+msgid "Skip to content"
+msgstr "Məzmuna keç"
+
+msgid "Open menu"
+msgstr "Menyunu aç"
+
+msgid "Notifications (%(unread_count)s unread)"
+msgstr "Bildirişlər (%(unread_count)s oxunmamış)"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Toggle dark mode"
+msgstr "Tünd/İşıqlı rejimi dəyiş"
+
+msgid "Badge unlocked: %(name)s"
+msgstr "Yeni nişan qazanıldı: %(name)s"
+
+msgid "Help"
+msgstr "Kömək"
+
+msgid "Privacy"
+msgstr "Məxfilik"
+
+msgid "Terms"
+msgstr "Şərtlər"
+
+msgid "Dashboard"
+msgstr "İdarə paneli"
+
+msgid "Welcome back, %(name)s"
+msgstr "Xoş gəldiniz, %(name)s"
+
+msgid "Track balances, confirm settlements, and review your shared groups."
+msgstr "Balansları izləyin, ödənişləri təsdiqləyin və ortaq qruplarınızı idarə edin."
+
+msgid "Quick add expense"
+msgstr "Sürətli xərc əlavə et"
+
+msgid "New group"
+msgstr "Yeni qrup"
+
+msgid "You are owed"
+msgstr "Sizə borcludurlar"
+
+msgid "You owe"
+msgstr "Siz borclusunuz"
+
+msgid "Net position"
+msgstr "Xalis balans"
+
+msgid "Pending invitations"
+msgstr "Gözləyən dəvətlər"
+
+msgid "Review all"
+msgstr "Hamısına bax"
+
+msgid "You have %(n)s pending group invitation waiting for your response."
+msgid_plural "You have %(n)s pending group invitations waiting for your response."
+msgstr[0] "Cavabınızı gözləyən %(n)s qrup dəvəti var."
+msgstr[1] "Cavabınızı gözləyən %(n)s qrup dəvəti var."
+
+msgid "Payments waiting for your confirmation"
+msgstr "Təsdiqinizi gözləyən ödənişlər"
+
+msgid "you"
+msgstr "siz"
+
+msgid "Review"
+msgstr "Bax"
+
+msgid "Your groups"
+msgstr "Qruplarınız"
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "Archived"
+msgstr "Arxivlənib"
+
+msgid "Your balance"
+msgstr "Balansınız"
+
+msgid "Settled"
+msgstr "Bağlanıb"
+
+msgid "No groups yet"
+msgstr "Hələ qrup yoxdur"
+
+msgid "Create your first group or open an invite link from a friend to get started."
+msgstr "Başlamaq üçün ilk qrupunuzu yaradın və ya dostunuzun dəvət linkini açın."
+
+msgid "Recent expenses across groups"
+msgstr "Bütün qruplar üzrə son xərclər"
+
+msgid "Group"
+msgstr "Qrup"
+
+msgid "Verified shared expense ledger"
+msgstr "Təsdiqlənmiş ortaq xərc platforması"
+
+msgid "Split group costs cleanly. Settle with confidence."
+msgstr "Ortaq xərcləri dəqiq bölün. Rahatlıqla hesablaşın."
+
+msgid "Record shared expenses in under 30 seconds, convert multi-currency receipts automatically with frozen rates, and settle up in the fewest possible transfers."
+msgstr "Ortaq xərcləri 30 saniyəyə qeyd edin, müxtəlif valyutalı qəbzləri sabit məzənnə ilə çevirin və minimum köçürmə ilə hesablaşın."
+
+msgid "Get started"
+msgstr "Başla"
+
+msgid "Exact cent-level splits"
+msgstr "Qəpik dəqiqliyi ilə bölgü"
+
+msgid "CBAR & live FX rates"
+msgstr "AMB və canlı valyuta məzənnələri"
+
+msgid "Encrypted identity protection"
+msgstr "Şifrəli şəxsiyyət qorunması"
+
+msgid "Structured groups"
+msgstr "Səliqəli qruplar"
+
+msgid "Organize roommates, trips, and office lunches with invite links, clear admin controls, and immutable identity."
+msgstr "Ev yoldaşları, səyahətlər və ofis naharları üçün dəvət linkləri, QR kod və aydın admin nəzarəti."
+
+msgid "Multi-currency FX"
+msgstr "Çoxvalyutalı konvertasiya"
+
+msgid "Record expenses in 20+ currencies. Exchange rates are frozen at creation so historical balances never shift."
+msgstr "20+ valyutada xərc əlavə edin. Məzənnə yaradılan anda dondurulur ki, keçmiş balanslar dəyişməsin."
+
+msgid "Monthly statements"
+msgstr "Aylıq hesabatlar"
+
+msgid "Automatic monthly summaries per group and per user with category breakdowns, trends, PDF, and CSV exports."
+msgstr "Hər qrup və istifadəçi üçün avtomatik aylıq xülasə, kateqoriya bölgüsü, trendlər, PDF və CSV ixracı."
+
+msgid "Prompt-payer rewards"
+msgstr "Vaxtında ödəmə mükafatları"
+
+msgid "Earn leaderboard points and unlock achievement badges for confirming repayments quickly."
+msgstr "Borcları tez bağladıqca xal qazanın, liderlər cədvəlində yüksəlin və nişanlar açın."
+
+msgid "How it works"
+msgstr "Necə işləyir"
+
+msgid "Choose your base currency and invite members via secure invite link or username."
+msgstr "Əsas valyutanı seçin və üzvləri təhlükəsiz link, QR kod və ya istifadəçi adı ilə dəvət edin."
+
+msgid "Log shared costs"
+msgstr "Ortaq xərcləri daxil edin"
+
+msgid "Enter the amount in any currency. Shares split equally to the exact cent with instant preview."
+msgstr "İstənilən valyutada məbləğ daxil edin. Bərabər, dəqiq məbləğ və ya faizlə bölgü önizləməsi dərhal görünür."
+
+msgid "Confirm & settle"
+msgstr "Təsdiqləyin və hesablaşın"
+
+msgid "Follow the minimized repayment plan. Balances update once the recipient confirms payment."
+msgstr "Sadələşdirilmiş ödəniş planını izləyin. Qarşı tərəf təsdiqlədikdə balanslar yenilənir."
+
+msgid "Delete expense"
+msgstr "Xərci sil"
+
+msgid "Delete expense?"
+msgstr "Xərc silinsin?"
+
+msgid "Affected members will be notified and the deletion is recorded in the audit log."
+msgstr "Əlaqəli üzvlərə bildiriş gedəcək və silinmə audit jurnalında qeyd olunacaq."
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Cancel"
+msgstr "Ləğv et"
+
+msgid "Paid by %(payer)s"
+msgstr "Ödəyən: %(payer)s"
+
+msgid "Edit"
+msgstr "Redaktə et"
+
+msgid "Converted amount"
+msgstr "Çevrilmiş məbləğ"
+
+msgid "rate as of"
+msgstr "məzənnə tarixi:"
+
+msgid "manual rate"
+msgstr "əl ilə məzənnə"
+
+msgid "Receipt"
+msgstr "Qəbz"
+
+msgid "Receipt image"
+msgstr "Qəbz şəkli"
+
+msgid "Shares"
+msgstr "Paylar"
+
+msgid "Participant"
+msgstr "İştirakçı"
+
+msgid "Share"
+msgstr "Pay"
+
+msgid "Comments"
+msgstr "Şərhlər"
+
+msgid "Delete comment"
+msgstr "Şərhi sil"
+
+msgid "No comments yet."
+msgstr "Hələ şərh yoxdur."
+
+msgid "Post comment"
+msgstr "Şərh göndər"
+
+msgid "Audit trail"
+msgstr "Dəyişiklik tarixçəsi"
+
+msgid "No history recorded."
+msgstr "Tarixçə qeydi yoxdur."
+
+msgid "Custom split per member"
+msgstr "Üzv üzrə fərdi bölgü"
+
+msgid "Optional note, receipt & manual rate"
+msgstr "İstəyə bağlı qeyd, qəbz və əl ilə məzənnə"
+
+msgid "The exchange rate stays frozen unless you change the currency."
+msgstr "Valyutanı dəyişməsəniz məzənnə dondurulmuş qalır."
+
+msgid "Save expense"
+msgstr "Xərci saxla"
+
+msgid "Recurring expenses"
+msgstr "Təkrarlanan xərclər"
+
+msgid "Automate regular bills like rent, utilities, and subscriptions."
+msgstr "Kirayə, kommunal və abunəlik kimi müntəzəm ödənişləri avtomatlaşdırın."
+
+msgid "Active & paused schedules"
+msgstr "Aktiv və dayandırılmış cədvəllər"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Paused"
+msgstr "Dayandırılıb"
+
+msgid "Next"
+msgstr "Növbəti"
+
+msgid "Generate now"
+msgstr "İndi yarat"
+
+msgid "Run now"
+msgstr "İndi işlət"
+
+msgid "Pause"
+msgstr "Dayandır"
+
+msgid "Resume"
+msgstr "Davam etdir"
+
+msgid "No recurring expenses scheduled yet."
+msgstr "Hələ təkrarlanan xərc planlaşdırılmayıb."
+
+msgid "Schedule new recurring expense"
+msgstr "Yeni təkrarlanan xərc planlaşdır"
+
+msgid "Create schedule"
+msgstr "Cədvəl yarat"
+
+msgid "Record settlement"
+msgstr "Ödəniş qeyd et"
+
+msgid "Record a settlement"
+msgstr "Ödəniş qeydə al"
+
+msgid "The recipient must confirm before balances change."
+msgstr "Balansların yenilənməsi üçün qarşı tərəf ödənişi təsdiqləməlidir."
+
+msgid "Record"
+msgstr "Qeyd et"
+
+msgid "My badges"
+msgstr "Nişanlarım"
+
+msgid "Achievement badges"
+msgstr "Nailiyyət nişanları"
+
+msgid "Unlock milestones by settling debts promptly and managing active groups."
+msgstr "Borcları vaxtında ödəyib aktiv qruplar idarə edərək nişanlar qazanın."
+
+msgid "Leaderboard"
+msgstr "Liderlər cədvəli"
+
+msgid "Earned"
+msgstr "Qazanılıb"
+
+msgid "Locked"
+msgstr "Kilidlidir"
+
+msgid "Rankings based on confirmed settlements and repayment speed."
+msgstr "Təsdiqlənmiş ödənişlərə və ödəmə sürətinə əsaslanan sıralama."
+
+msgid "Scope"
+msgstr "Əhatə"
+
+msgid "Global"
+msgstr "Qlobal"
+
+msgid "Period"
+msgstr "Dövr"
+
+msgid "Member"
+msgstr "Üzv"
+
+msgid "Points"
+msgstr "Xallar"
+
+msgid "Avg. settle time"
+msgstr "Ort. ödəmə müddəti"
+
+msgid "Badges"
+msgstr "Nişanlar"
+
+msgid "days"
+msgstr "gün"
+
+msgid "No confirmed settlements in this period yet."
+msgstr "Bu dövrdə hələ təsdiqlənmiş ödəniş yoxdur."
+
+msgid "Scoring: +10 per confirmed settlement, +5 within 3 days, +2 within 7 days, −1 per 14 days overdue. Ties are broken by faster average settlement time."
+msgstr "Xal hesablaması: hər təsdiqlənmiş ödənişə +10, 3 gün içində +5, 7 gün içində +2, 14 gündən artıq gecikmədə hər 14 günə −1. Bərabərlikdə daha sürətli orta ödəmə müddəti üstün sayılır."
+
+msgid "You can opt out of the global leaderboard in your profile settings."
+msgstr "Profil ayarlarından qlobal liderlər cədvəlindən gizlənə bilərsiniz."
+
+msgid "Activity feed"
+msgstr "Fəaliyyət lenti"
+
+msgid "Group activity"
+msgstr "Qrup fəaliyyəti"
+
+msgid "Recent expenses, settlements, comments, and member updates."
+msgstr "Son xərclər, hesablaşmalar, şərhlər və üzv yenilikləri."
+
+msgid "No activity recorded in this group yet."
+msgstr "Bu qrupda hələ fəaliyyət qeydə alınmayıb."
+
+msgid "Delete group"
+msgstr "Qrupu sil"
+
+msgid "This permanently deletes “%(name)s”, all its expenses and settlements. Type the group name to confirm."
+msgstr "Bu, “%(name)s” qrupunu, bütün xərclərini və ödənişlərini birdəfəlik siləcək. Təsdiq üçün qrup adını yazın."
+
+msgid "Delete permanently"
+msgstr "Birdəfəlik sil"
+
+msgid "Archived (read-only)"
+msgstr "Arxivlənib (yalnız oxuma)"
+
+msgid "Members"
+msgstr "Üzvlər"
+
+msgid "Recurring"
+msgstr "Təkrarlanan"
+
+msgid "Group leaderboard"
+msgstr "Qrup liderlər cədvəli"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Total group spend"
+msgstr "Ümumi qrup xərci"
+
+msgid "members"
+msgstr "üzv"
+
+msgid "Your net balance"
+msgstr "Xalis balansınız"
+
+msgid "All settled"
+msgstr "Hamısı bağlanıb"
+
+msgid "Waiting for your confirmation"
+msgstr "Təsdiqinizi gözləyənlər"
+
+msgid "recorded a payment of"
+msgstr "ödəniş qeyd etdi:"
+
+msgid "Confirm"
+msgstr "Təsdiqlə"
+
+msgid "Reject"
+msgstr "Rədd et"
+
+msgid "Awaiting recipient confirmation"
+msgstr "Qarşı tərəfin təsdiqi gözlənilir"
+
+msgid "You"
+msgstr "Siz"
+
+msgid "Pending"
+msgstr "Gözləyir"
+
+msgid "Member balances"
+msgstr "Üzv balansları"
+
+msgid "Balance"
+msgstr "Balans"
+
+msgid "Suggested repayments"
+msgstr "Tövsiyə olunan ödənişlər"
+
+msgid "Settle"
+msgstr "Hesablaş"
+
+msgid "Everyone is settled up."
+msgstr "Hər kəs hesablaşıb."
+
+msgid "Archive group"
+msgstr "Qrupu arxivlə"
+
+msgid "Expenses"
+msgstr "Xərclər"
+
+msgid "Filter expenses"
+msgstr "Xərcləri filtrlə"
+
+msgid "All categories"
+msgstr "Bütün kateqoriyalar"
+
+msgid "All members"
+msgstr "Bütün üzvlər"
+
+msgid "All currencies"
+msgstr "Bütün valyutalar"
+
+msgid "From date"
+msgstr "Başlanğıc tarix"
+
+msgid "To date"
+msgstr "Bitmə tarixi"
+
+msgid "Filter"
+msgstr "Filtrlə"
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "No expenses recorded yet."
+msgstr "Hələ xərc qeyd edilməyib."
+
+msgid "Recent confirmed settlements"
+msgstr "Son təsdiqlənmiş ödənişlər"
+
+msgid "Monthly reports"
+msgstr "Aylıq hesabatlar"
+
+msgid "Leave group"
+msgstr "Qrupdan çıx"
+
+msgid "Save"
+msgstr "Yadda saxla"
+
+msgid "Join group"
+msgstr "Qrupa qoşul"
+
+msgid "Join “%(name)s”?"
+msgstr "“%(name)s” qrupuna qoşulasınız?"
+
+msgid "Members of this group will see your username, picture and full legal name."
+msgstr "Bu qrupun üzvləri istifadəçi adınızı, şəklinizi və tam rəsmi adınızı görəcək."
+
+msgid "Accept invitation"
+msgstr "Dəvəti qəbul et"
+
+msgid "My groups"
+msgstr "Qruplarım"
+
+msgid "Manage your active groups and respond to pending invitations."
+msgstr "Aktiv qruplarınızı idarə edin və gözləyən dəvətlərə cavab verin."
+
+msgid "invited by %(u)s"
+msgstr "dəvət edən: %(u)s"
+
+msgid "Accept"
+msgstr "Qəbul et"
+
+msgid "Decline"
+msgstr "İmtina et"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Create a group to start recording shared expenses."
+msgstr "Ortaq xərcləri qeyd etmək üçün qrup yaradın."
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Make admin"
+msgstr "Admin et"
+
+msgid "Remove"
+msgstr "Çıxar"
+
+msgid "Invite by username or Gmail"
+msgstr "İstifadəçi adı və ya Gmail ilə dəvət et"
+
+msgid "Send invitation"
+msgstr "Dəvət göndər"
+
+msgid "Invite link & QR code"
+msgstr "Dəvət linki və QR kod"
+
+msgid "Scan to join"
+msgstr "Qoşulmaq üçün skan et"
+
+msgid "Share the link or let members scan the QR code. Invitees must sign in and confirm before joining."
+msgstr "Linki paylaşın və ya QR kodu skan etdirin. Dəvət olunanlar daxil olub təsdiqləməlidir."
+
+msgid "QR code to join %(name)s"
+msgstr "%(name)s qrupuna qoşulmaq üçün QR kod"
+
+msgid "Invite link"
+msgstr "Dəvət linki"
+
+msgid "Download QR"
+msgstr "QR yüklə"
+
+msgid "Regenerate link & QR"
+msgstr "Link və QR-ı yenilə"
+
+msgid "Regenerating invalidates both the previous link and QR code."
+msgstr "Yenilədikdə əvvəlki link və QR kod etibarsız olur."
+
+msgid "Group settings"
+msgstr "Qrup ayarları"
+
+msgid "Update group details, custom categories, and archive status."
+msgstr "Qrup məlumatlarını, xüsusi kateqoriyaları və arxiv statusunu yeniləyin."
+
+msgid "Details"
+msgstr "Məlumatlar"
+
+msgid "The base currency can only be changed while the group has no expenses."
+msgstr "Əsas valyuta yalnız qrupda heç bir xərc olmadıqda dəyişdirilə bilər."
+
+msgid "Save changes"
+msgstr "Dəyişiklikləri saxla"
+
+msgid "Custom categories"
+msgstr "Xüsusi kateqoriyalar"
+
+msgid "Category name"
+msgstr "Kateqoriya adı"
+
+msgid "Rename"
+msgstr "Adını dəyiş"
+
+msgid "Show"
+msgstr "Göstər"
+
+msgid "Hide"
+msgstr "Gizlət"
+
+msgid "No custom categories added yet."
+msgstr "Hələ xüsusi kateqoriya əlavə edilməyib."
+
+msgid "Add custom category"
+msgstr "Xüsusi kateqoriya əlavə et"
+
+msgid "Add category"
+msgstr "Kateqoriya əlavə et"
+
+msgid "Archive & delete"
+msgstr "Arxivlə və sil"
+
+msgid "Restore group"
+msgstr "Qrupu bərpa et"
+
+msgid "Archiving becomes available once all balances are settled."
+msgstr "Bütün balanslar sıfırlandıqdan sonra arxivləmək mümkündür."
+
+msgid "Help center"
+msgstr "Kömək mərkəzi"
+
+msgid "Answers to common questions, step-by-step guides, glossary, and direct support."
+msgstr "Tez-tez verilən suallar, addım-addım təlimatlar, lüğət və birbaşa dəstək."
+
+msgid "Frequently asked questions"
+msgstr "Tez-tez verilən suallar"
+
+msgid "How-to guides"
+msgstr "Təlimatlar"
+
+msgid "Glossary"
+msgstr "Lüğət"
+
+msgid "Contact support"
+msgstr "Dəstəklə əlaqə"
+
+msgid "Send message"
+msgstr "Mesaj göndər"
+
+msgid "to contact support."
+msgstr "dəstəklə əlaqə saxlamaq üçün."
+
+msgid "Notifications"
+msgstr "Bildirişlər"
+
+msgid "In-app log of expenses, settlements, badges, and monthly reports."
+msgstr "Xərclər, ödənişlər, nişanlar və aylıq hesabatlar üzrə bildiriş tarixçəsi."
+
+msgid "Mark all read"
+msgstr "Hamısını oxunmuş et"
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "All caught up"
+msgstr "Hər şey oxunub"
+
+msgid "You have no notifications yet."
+msgstr "Hələ bildirişiniz yoxdur."
+
+msgid "Browser notifications"
+msgstr "Brauzer bildirişləri"
+
+msgid "Get alerts even when the app is closed. You choose when to turn this on; we never ask on page load."
+msgstr "Tətbiq bağlı olduqda belə xəbərdarlıq alın. Yalnız siz aktiv etdikdə icazə istənilir."
+
+msgid "Enable browser notifications"
+msgstr "Brauzer bildirişlərini aktiv et"
+
+msgid "What to notify me about"
+msgstr "Hansı hadisələr barədə xəbər verilsin"
+
+msgid "Everything is always kept in your in-app notification center; these switches control browser (push) alerts."
+msgstr "Bütün bildirişlər tətbiqdaxili mərkəzdə qalır; bu seçimlər brauzer push bildirişlərini idarə edir."
+
+msgid "No push alerts during quiet hours."
+msgstr "Sakit saatlarda push bildiriş göndərilmir."
+
+msgid "Main menu"
+msgstr "Əsas menyu"
+
+msgid "Verified member"
+msgstr "Təsdiqlənmiş üzv"
+
+msgid "Close menu"
+msgstr "Menyunu bağla"
+
+msgid "Overview"
+msgstr "İcmal"
+
+msgid "Groups"
+msgstr "Qruplar"
+
+msgid "All groups"
+msgstr "Bütün qruplar"
+
+msgid "Profile & identity"
+msgstr "Profil və şəxsiyyət"
+
+msgid "Help & support"
+msgstr "Kömək və dəstək"
+
+msgid "Dark mode"
+msgstr "Tünd rejim"
+
+msgid "Log out"
+msgstr "Çıxış"
+
+msgid "All reports"
+msgstr "Bütün hesabatlar"
+
+msgid "All figures shown in %(cur)s (group base currency). Original currencies are listed below."
+msgstr "Bütün məbləğlər %(cur)s (qrupun əsas valyutası) ilə göstərilib. Orijinal valyutalar aşağıdadır."
+
+msgid "Month"
+msgstr "Ay"
+
+msgid "Previous month"
+msgstr "Əvvəlki ay"
+
+msgid "Next month"
+msgstr "Növbəti ay"
+
+msgid "Total spending"
+msgstr "Ümumi xərc"
+
+msgid "vs last month"
+msgstr "əvvəlki ayla müqayisədə"
+
+msgid "Your summary"
+msgstr "Sizin xülasəniz"
+
+msgid "You paid"
+msgstr "Ödədiyiniz"
+
+msgid "Your share (owed)"
+msgstr "Sizin payınız"
+
+msgid "Settlements paid"
+msgstr "Etdiyiniz ödənişlər"
+
+msgid "Settlements received"
+msgstr "Aldığınız ödənişlər"
+
+msgid "Net balance at month end"
+msgstr "Ay sonu xalis balans"
+
+msgid "Spending by category"
+msgstr "Kateqoriya üzrə xərclər"
+
+msgid "No expenses recorded this month."
+msgstr "Bu ay xərc qeydə alınmayıb."
+
+msgid "Spending by member"
+msgstr "Üzv üzrə xərclər"
+
+msgid "Balances at month end"
+msgstr "Ay sonu balanslar"
+
+msgid "Largest expenses"
+msgstr "Ən böyük xərclər"
+
+msgid "Original"
+msgstr "Orijinal"
+
+msgid "Settlements made"
+msgstr "Edilmiş ödənişlər"
+
+msgid "No confirmed settlements this month."
+msgstr "Bu ay təsdiqlənmiş ödəniş yoxdur."
+
+msgid "All expenses (detail view)"
+msgstr "Bütün xərclər (ətraflı)"
+
+msgid "Generated automatically on the 1st of each month, and available anytime on demand."
+msgstr "Hər ayın 1-i avtomatik hazırlanır və istənilən vaxt əlçatandır."
+
+msgid "Personal monthly summary"
+msgstr "Şəxsi aylıq xülasə"
+
+msgid "Consolidated view of your spending, shares, settlements, and balances across all groups."
+msgstr "Bütün qruplar üzrə xərclərinizin, paylarınızın, ödənişlərinizin və balansınızın ümumi icmalı."
+
+msgid "Last month"
+msgstr "Keçən ay"
+
+msgid "This month"
+msgstr "Bu ay"
+
+msgid "Group reports"
+msgstr "Qrup hesabatları"
+
+msgid "Join or create a group to generate monthly reports."
+msgstr "Aylıq hesabatlar üçün qrup yaradın və ya qrupa qoşulun."
+
+msgid "Personal report"
+msgstr "Şəxsi hesabat"
+
+msgid "Summary of your activity across all groups."
+msgstr "Bütün qruplar üzrə fəaliyyətinizin xülasəsi."
+
+msgid "Totals in"
+msgstr "Yekunlar:"
+
+msgid "By group"
+msgstr "Qrup üzrə"
+
+msgid "Full group report"
+msgstr "Tam qrup hesabatı"
+
+msgid "Group total spending"
+msgstr "Qrupun ümumi xərci"
+
+msgid "Month-end balance"
+msgstr "Ay sonu balans"
+
+msgid "You are not in any group yet."
+msgstr "Hələ heç bir qrupda deyilsiniz."

@@ -41,9 +41,12 @@ class TemplateRenderTests(BaseTest):
             reverse("groups:detail", args=[group.pk]),
             reverse("groups:members", args=[group.pk]),
             reverse("groups:settings", args=[group.pk]),
+            reverse("groups:activity", args=[group.pk]),
             reverse("expenses:add", args=[group.pk]),
+            reverse("expenses:recurring_list", args=[group.pk]),
             reverse("expenses:detail", args=[exp.pk]),
             reverse("expenses:settlement_add", args=[group.pk]),
+            reverse("accounts:two_factor_setup"),
             reverse("gamification:leaderboard"),
             reverse("gamification:badges"),
             reverse("reports:index"),
@@ -59,3 +62,22 @@ class TemplateRenderTests(BaseTest):
             self.assertIsNone(EMOJI_RE.search(html), f"Emoji found in {url}")
             self.assertNotIn('style="', html, f"Inline style in {url}")
             self.assertIn("<svg", html, f"SVG icons missing in {url}")
+
+    def test_pwa_manifest_and_i18n_language_switching(self):
+        # PWA manifest
+        m = self.client.get(reverse("web_manifest"))
+        self.assertEqual(m.status_code, 200)
+        self.assertEqual(m["Content-Type"], "application/manifest+json")
+        data = m.json()
+        self.assertEqual(data["display"], "standalone")
+        self.assertEqual(data["start_url"], "/dashboard/")
+        # Switch to Azerbaijani
+        self.client.post(reverse("set_language"), {"language": "az", "next": "/"})
+        az_home = self.client.get(reverse("core:home"))
+        self.assertContains(az_home, 'lang="az"')
+        self.assertContains(az_home, "Qeydiyyat")
+        # Switch to Russian
+        self.client.post(reverse("set_language"), {"language": "ru", "next": "/"})
+        ru_home = self.client.get(reverse("core:home"))
+        self.assertContains(ru_home, 'lang="ru"')
+        self.assertContains(ru_home, "Регистрация")

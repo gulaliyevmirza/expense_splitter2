@@ -23,12 +23,30 @@
       <div>{% include "partials/field.html" with field=form.payer %}</div>
       <div>{% include "partials/field.html" with field=form.category %}</div>
     </div>
-    <div class="field{% if form.participants.errors %} invalid{% endif %}">
+
+    {% include "partials/field.html" with field=form.split_type %}
+
+    <div id="equal-split-box" class="field{% if form.participants.errors %} invalid{% endif %}">
       <fieldset><legend>{{ form.participants.label }}</legend>
         {{ form.participants }}
       </fieldset>
       {% if form.participants.errors %}<ul class="errors" role="alert">{% for e in form.participants.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
     </div>
+
+    <div id="custom-split-box" class="field" hidden>
+      <fieldset>
+        <legend id="custom-split-legend">{% trans "Custom split per member" %}</legend>
+        <div class="custom-split-grid">
+          {% for row in form.member_share_rows %}
+          <label class="custom-split-row" for="id_{{ row.input_name }}">
+            <span>{{ row.user.display_name }}</span>
+            <input class="input custom-share-input" id="id_{{ row.input_name }}" name="{{ row.input_name }}" type="number" step="0.01" min="0" value="{{ row.value }}" data-member-name="{{ row.user.display_name }}">
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    </div>
+
     <div id="split-preview" class="preview" aria-live="polite"></div>
     <details><summary>{% trans "Optional note, receipt & manual rate" %}</summary>
       <div class="mt-2">

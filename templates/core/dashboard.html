@@ -7,8 +7,43 @@
     <h1>{% blocktrans with name=user.username %}Welcome back, {{ name }}{% endblocktrans %}</h1>
     <p class="page-sub">{% trans "Track balances, confirm settlements, and review your shared groups." %}</p>
   </div>
-  <a class="btn" href="{% url 'groups:create' %}">{% icon "plus" "ico-sm" %} {% trans "New group" %}</a>
+  <div class="row">
+    {% if quick_group %}
+    <a class="btn" href="{% url 'expenses:add' quick_group.pk %}">{% icon "plus" "ico-sm" %} {% trans "Quick add expense" %}</a>
+    <a class="btn secondary" href="{% url 'groups:create' %}">{% icon "users" "ico-sm" %} {% trans "New group" %}</a>
+    {% else %}
+    <a class="btn" href="{% url 'groups:create' %}">{% icon "plus" "ico-sm" %} {% trans "New group" %}</a>
+    {% endif %}
+  </div>
 </div>
+
+{% if summary %}
+<div class="grid grid-3 mb-2">
+  {% for cur, s in summary %}
+  <div class="card kpi-card">
+    <div>
+      <div class="kpi-label">{% trans "You are owed" %} ({{ cur }})</div>
+      <div class="kpi-value pos amount">+{{ s.owed|floatformat:2 }} {{ cur }}</div>
+    </div>
+    <span class="kpi-icon pos-icon">{% icon "arrow-left" %}</span>
+  </div>
+  <div class="card kpi-card">
+    <div>
+      <div class="kpi-label">{% trans "You owe" %} ({{ cur }})</div>
+      <div class="kpi-value neg amount">-{{ s.owe|floatformat:2 }} {{ cur }}</div>
+    </div>
+    <span class="kpi-icon neg-icon">{% icon "arrow-right" %}</span>
+  </div>
+  <div class="card kpi-card">
+    <div>
+      <div class="kpi-label">{% trans "Net position" %} ({{ cur }})</div>
+      <div class="kpi-value amount {% if s.net > 0 %}pos{% elif s.net < 0 %}neg{% endif %}">{% if s.net > 0 %}+{% endif %}{{ s.net|floatformat:2 }} {{ cur }}</div>
+    </div>
+    <span class="kpi-icon">{% icon "wallet" %}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
 
 {% if invitations %}
 <div class="card">
@@ -77,6 +112,29 @@
   <h3>{% trans "No groups yet" %}</h3>
   <p class="small">{% trans "Create your first group or open an invite link from a friend to get started." %}</p>
   <p class="mt-2"><a class="btn" href="{% url 'groups:create' %}">{% icon "plus" "ico-sm" %} {% trans "Create group" %}</a></p>
+</div>
+{% endif %}
+
+{% if recent_expenses %}
+<div class="section-head">
+  <h2>{% trans "Recent expenses across groups" %}</h2>
+</div>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Expense" %}</th><th>{% trans "Group" %}</th><th>{% trans "Category" %}</th><th>{% trans "Paid by" %}</th><th class="right">{% trans "Amount" %}</th></tr></thead>
+    <tbody>
+    {% for e in recent_expenses %}
+    <tr>
+      <td class="muted small amount">{{ e.date }}</td>
+      <td><a href="{% url 'expenses:detail' e.pk %}"><strong>{{ e.title }}</strong></a></td>
+      <td><a href="{% url 'groups:detail' e.group_id %}">{{ e.group.name }}</a></td>
+      <td><span class="cat-badge cat-c{{ e.category.color }}">{% icon e.category.icon "ico-sm" %} {{ e.category.name }}</span></td>
+      <td>{{ e.payer.display_name }}</td>
+      <td class="right amount"><strong>{{ e.amount|floatformat:2 }} {{ e.currency }}</strong></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
 </div>
 {% endif %}
 {% endblock %}

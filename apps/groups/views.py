@@ -6,21 +6,23 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q, Sum
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.core import ratelimit
-from apps.core.models import audit
+from apps.core.models import AuditLog, audit
 from apps.accounts.validators import normalize_gmail
-from apps.expenses.models import Category, Expense, Settlement
+from apps.expenses.models import Category, Expense, ExpenseComment, Settlement
 from apps.expenses.services import compute_balances, group_is_settled, simplify_debts
 from apps.notifications.models import Notification
 from apps.notifications.services import notify
 
 from .forms import CategoryForm, GroupForm, InviteForm
 from .models import Group, Invitation, Membership
+from .qr import make_qr_svg
 
 User = get_user_model()
 
@@ -211,8 +213,24 @@ def members(request, pk):
     return render(request, "groups/members.html", {
         "group": group, "membership": membership, "form": form, "memberships": memberships,
         "pending": group.invitations.filter(status=Invitation.PENDING).select_related("invitee"),
-        "invite_url": f"{settings.SITE_URL}/groups/join/{group.invite_token}/",
+        "invite_url": _invite_url(request, group),
     })
+
+
+def _invite_url(request, group):
+    return request.build_absolute_uri(reverse("groups:join", args=[group.invite_token]))
+
+
+@login_required
+def invite_qr(request, pk):
+    group, _m = admin_or_404(request, pk)
+    svg = make_qr_svg(_invite_url(request, group))
+    resp = HttpResponse(svg, content_type="image/svg+xml; charset=utf-8")
+    resp["X-Content-Type-Options"] = "nosniff"
+    resp["Cache-Control"] = "no-store"
+    if request.GET.get("download") == "1":
+        resp["Content-Disposition"] = f'attachment; filename="invite-group-{group.pk}.svg"'
+    return resp
 
 
 @login_required
@@ -322,3 +340,42 @@ def category_action(request, pk):
         cat.save()
         messages.success(request, _("Category updated."))
     return redirect("groups:settings", pk=group.pk)
+
+
+@login_required
+def group_activity(request, pk):
+    group, membership = member_or_404(request, pk)
+    events = []
+    for e in Expense.objects.filter(group=group).select_related("payer", "category")[:30]:
+        events.append({
+            "at": e.created_at, "icon": "receipt", "kind": _("Expense"),
+            "text": _("%(payer)s added “%(title)s” (%(amt)s %(cur)s)") % {
+                "payer": e.payer.display_name, "title": e.title, "amt": e.amount, "cur": e.currency,
+            },
+            "url": reverse("expenses:detail", args=[e.pk]),
+        })
+    for s in Settlement.objects.filter(group=group).select_related("from_user", "to_user")[:20]:
+        events.append({
+            "at": s.confirmed_at or s.created_at, "icon": "repeat", "kind": s.get_status_display(),
+            "text": _("%(from_u)s → %(to_u)s: %(amt)s %(cur)s (%(status)s)") % {
+                "from_u": s.from_user.display_name, "to_u": s.to_user.display_name,
+                "amt": s.amount, "cur": s.currency, "status": s.get_status_display(),
+            },
+            "url": reverse("groups:detail", args=[group.pk]),
+        })
+    for c in ExpenseComment.objects.filter(expense__group=group).select_related("author", "expense")[:20]:
+        events.append({
+            "at": c.created_at, "icon": "message-square", "kind": _("Comment"),
+            "text": _("%(author)s commented on “%(title)s”: %(snippet)s") % {
+                "author": c.author.display_name, "title": c.expense.title, "snippet": c.body[:80],
+            },
+            "url": reverse("expenses:detail", args=[c.expense_id]),
+        })
+    for a in AuditLog.objects.filter(target=str(group.pk), action__startswith="group.").select_related("actor")[:20]:
+        events.append({
+            "at": a.created_at, "icon": "activity", "kind": a.action,
+            "text": f"{a.actor.display_name if a.actor else 'System'} · {a.action}",
+            "url": "",
+        })
+    events.sort(key=lambda x: x["at"], reverse=True)
+    return render(request, "groups/activity.html", {"group": group, "membership": membership, "events": events[:60]})

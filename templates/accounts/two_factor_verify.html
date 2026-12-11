@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Two-factor verification" %}{% endblock %}
+{% block content %}
+<div class="card auth">
+  <div class="auth-brand">
+    <span class="brand-mark">{% icon "key" %}</span>
+    <div>
+      <h1 class="mb-1">{% trans "Two-factor check" %}</h1>
+      <p class="muted small">{% trans "Enter the 6-digit code from your authenticator app or a recovery code." %}</p>
+    </div>
+  </div>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn lg" type="submit">{% icon "check" "ico-sm" %} {% trans "Verify & sign in" %}</button>
+  </form>
+  <p class="small mt-2 muted"><a href="{% url 'accounts:login' %}">{% trans "Back to login" %}</a></p>
+</div>
+{% endblock %}

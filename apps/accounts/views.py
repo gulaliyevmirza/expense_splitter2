@@ -1,5 +1,9 @@
+import hmac
 import json
+import logging
+import secrets
 from pathlib import Path
+from smtplib import SMTPException
 
 from django.conf import settings
 from django.contrib import messages
@@ -7,7 +11,8 @@ from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordChangeForm
 from django.core import signing
-from django.core.mail import send_mail
+from django.core.cache import cache
+from django.core.mail import EmailMultiAlternatives
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
@@ -17,23 +22,87 @@ from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_POST
 
-from apps.core import ratelimit
+from apps.core import crypto, ratelimit
 from apps.core.models import audit
 
-from . import forms as f
+from . import forms as f, totp
 from .models import User
 
+log = logging.getLogger(__name__)
 SALT = "accounts.email-verification"
+CODE_TTL_SECONDS = 15 * 60
+CODE_MAX_ATTEMPTS = 5
 
 
 def make_token(user):
     return signing.dumps({"uid": user.pk}, salt=SALT)
 
 
-def send_verification_email(user):
-    link = settings.SITE_URL + reverse("accounts:verify", args=[make_token(user)])
-    body = render_to_string("accounts/email/verify.txt", {"user": user, "link": link})
-    send_mail(_("Verify your Expense Splitter account"), body, settings.DEFAULT_FROM_EMAIL, [user.email])
+def _code_cache_key(user_id):
+    return f"email_verify_code:{user_id}"
+
+
+def generate_verification_code(user):
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    cache.set(
+        _code_cache_key(user.pk),
+        {"hash": crypto.keyed_hash(f"email-code:{user.pk}:{code}"), "tries": 0},
+        CODE_TTL_SECONDS,
+    )
+    return code
+
+
+def check_verification_code(user, code):
+    key = _code_cache_key(user.pk)
+    rec = cache.get(key)
+    if not rec:
+        return False
+    expected = crypto.keyed_hash(f"email-code:{user.pk}:{code}")
+    if hmac.compare_digest(rec["hash"], expected):
+        cache.delete(key)
+        return True
+    tries = rec["tries"] + 1
+    if tries >= CODE_MAX_ATTEMPTS:
+        cache.delete(key)
+    else:
+        cache.set(key, {"hash": rec["hash"], "tries": tries}, CODE_TTL_SECONDS)
+    return False
+
+
+def send_verification_email(user, request=None):
+    path = reverse("accounts:verify", args=[make_token(user)])
+    if request is not None and request.get_host() != "testserver":
+        link = request.build_absolute_uri(path)
+    else:
+        link = settings.SITE_URL.rstrip("/") + path
+    code = generate_verification_code(user)
+    ctx = {"user": user, "link": link, "code": code}
+    text_body = render_to_string("accounts/email/verify.txt", ctx)
+    html_body = render_to_string("accounts/email/verify.html", ctx)
+    msg = EmailMultiAlternatives(
+        subject=_("Verify your Expense Splitter account (code: %(code)s)") % {"code": code},
+        body=text_body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        to=[user.email],
+    )
+    msg.attach_alternative(html_body, "text/html")
+    try:
+        msg.send(fail_silently=False)
+        return True
+    except (SMTPException, OSError) as exc:
+        log.error("Failed to send verification email for user %s: %s", user.pk, exc)
+        return False
+
+
+def _activate_and_login(request, user):
+    if not user.email_verified:
+        user.email_verified = True
+        user.save(update_fields=["email_verified"])
+        audit(user, "account.verified", user.pk, request=request)
+    request.session.pop("pending_verification_email", None)
+    login(request, user, backend="apps.accounts.backends.EmailBackend")
+    messages.success(request, _("Your email is verified. Welcome!"))
+    return redirect("accounts:onboarding")
 
 
 @sensitive_post_parameters("fin", "password1", "password2")
@@ -54,14 +123,40 @@ def register(request):
                     terms_accepted_at=timezone.now(),
                 )
                 audit(user, "account.register", user.pk, request=request)
-                send_verification_email(user)
+                sent = send_verification_email(user, request=request)
                 request.session["pending_verification_email"] = user.email
+                if not sent:
+                    messages.warning(
+                        request,
+                        _("Your account was created, but we could not send the email right now. Check SMTP settings and try resending."),
+                    )
                 return redirect("accounts:verify_sent")
     return render(request, "accounts/register.html", {"form": form})
 
 
 def verify_sent(request):
-    return render(request, "accounts/verify_sent.html", {"email": request.session.get("pending_verification_email")})
+    pending_email = request.session.get("pending_verification_email", "")
+    initial = {"email": pending_email} if pending_email else None
+    form = f.VerifyCodeForm(request.POST or None, initial=initial)
+    if request.method == "POST":
+        ip = ratelimit.client_ip(request)
+        if ratelimit.is_limited("verify_code", ip, settings.LOGIN_RATE_LIMIT):
+            messages.error(request, _("Too many verification attempts. Please try again later."))
+        elif form.is_valid():
+            email = form.cleaned_data["email"].strip().lower()
+            code = form.cleaned_data["code"]
+            user = User.objects.filter(email=email, email_verified=False).first()
+            if user and check_verification_code(user, code):
+                ratelimit.reset("verify_code", ip)
+                return _activate_and_login(request, user)
+            ratelimit.hit("verify_code", ip, settings.LOGIN_RATE_LIMIT)
+            form.add_error("code", _("Invalid or expired verification code. Please check your email or request a new one."))
+    is_console = settings.DEBUG and settings.EMAIL_BACKEND.endswith("console.EmailBackend")
+    return render(
+        request,
+        "accounts/verify_sent.html",
+        {"email": pending_email, "form": form, "is_console_email": is_console},
+    )
 
 
 def verify_email(request, token):
@@ -70,26 +165,28 @@ def verify_email(request, token):
         user = User.objects.get(pk=data["uid"])
     except (signing.BadSignature, User.DoesNotExist):
         return render(request, "accounts/verify_failed.html", status=400)
-    if not user.email_verified:
-        user.email_verified = True
-        user.save(update_fields=["email_verified"])
-        audit(user, "account.verified", user.pk, request=request)
-    login(request, user, backend="apps.accounts.backends.EmailBackend")
-    messages.success(request, _("Your email is verified. Welcome!"))
-    return redirect("accounts:onboarding")
+    return _activate_and_login(request, user)
 
 
 def resend_verification(request):
     form = f.ResendVerificationForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         ip = ratelimit.client_ip(request)
+        email = form.cleaned_data["email"].strip().lower()
         if not ratelimit.is_limited("resend", ip, settings.PASSWORD_RESET_RATE_LIMIT):
             ratelimit.hit("resend", ip, settings.PASSWORD_RESET_RATE_LIMIT)
-            user = User.objects.filter(email=form.cleaned_data["email"].strip().lower(), email_verified=False).first()
+            user = User.objects.filter(email=email, email_verified=False).first()
             if user:
-                send_verification_email(user)
-        messages.info(request, _("If that address needs verification, we sent a new link."))
-        return redirect("accounts:login")
+                sent = send_verification_email(user, request=request)
+                request.session["pending_verification_email"] = user.email
+                if not sent:
+                    messages.warning(
+                        request,
+                        _("Could not send the email right now. Please check the server SMTP configuration."),
+                    )
+                    return redirect("accounts:verify_sent")
+        messages.info(request, _("If that address needs verification, we sent a new code and link."))
+        return redirect("accounts:verify_sent")
     return render(request, "accounts/resend_verification.html", {"form": form})
 
 
@@ -99,13 +196,131 @@ def login_view(request):
         return redirect("core:dashboard")
     form = f.LoginForm(request, request.POST or None)
     if request.method == "POST" and form.is_valid():
+        nxt = request.GET.get("next", "")
+        safe_next = nxt if nxt.startswith("/") and not nxt.startswith("//") else ""
+        if form.user.totp_enabled:
+            request.session["pending_2fa_uid"] = form.user.pk
+            request.session["pending_2fa_at"] = timezone.now().timestamp()
+            request.session["pending_2fa_next"] = safe_next
+            return redirect("accounts:two_factor_verify")
         login(request, form.user)
         audit(form.user, "account.login", form.user.pk, request=request)
-        nxt = request.GET.get("next", "")
-        if nxt.startswith("/") and not nxt.startswith("//"):
-            return redirect(nxt)
-        return redirect("core:dashboard")
+        return redirect(safe_next or "core:dashboard")
     return render(request, "accounts/login.html", {"form": form})
+
+
+def _verify_user_2fa(user, code):
+    """Verify either live TOTP code or consume a one-time recovery code. Returns (ok, used_recovery)."""
+    if not (user.totp_enabled and user.totp_secret_encrypted):
+        return False, False
+    secret = crypto.decrypt_text(user.totp_secret_encrypted)
+    if totp.verify_totp(secret, code):
+        return True, False
+    normalized = code.upper().replace("-", "")
+    hashed = crypto.keyed_hash(f"recovery:{user.pk}:{normalized}")
+    if hashed in user.totp_recovery_hashes:
+        remaining = [h for h in user.totp_recovery_hashes if h != hashed]
+        user.totp_recovery_hashes = remaining
+        user.save(update_fields=["totp_recovery_hashes"])
+        return True, True
+    return False, False
+
+
+@sensitive_post_parameters("code")
+def two_factor_verify(request):
+    if request.user.is_authenticated:
+        return redirect("core:dashboard")
+    uid = request.session.get("pending_2fa_uid")
+    started = request.session.get("pending_2fa_at", 0)
+    if not uid or timezone.now().timestamp() - started > 600:
+        for k in ("pending_2fa_uid", "pending_2fa_at", "pending_2fa_next"):
+            request.session.pop(k, None)
+        return redirect("accounts:login")
+    user = User.objects.filter(pk=uid, is_active=True, totp_enabled=True).first()
+    if user is None:
+        return redirect("accounts:login")
+    form = f.TotpCodeForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        ident = f"2fa:{user.pk}|{ratelimit.client_ip(request)}"
+        if ratelimit.is_limited("2fa", ident, settings.LOGIN_RATE_LIMIT):
+            form.add_error(None, _("Too many failed attempts. Please try again later."))
+        else:
+            ok, used_recovery = _verify_user_2fa(user, form.cleaned_data["code"])
+            if ok:
+                ratelimit.reset("2fa", ident)
+                nxt = request.session.pop("pending_2fa_next", "")
+                request.session.pop("pending_2fa_uid", None)
+                request.session.pop("pending_2fa_at", None)
+                login(request, user, backend="apps.accounts.backends.EmailBackend")
+                audit(user, "account.2fa_recovery_used" if used_recovery else "account.login", user.pk, request=request)
+                if used_recovery:
+                    messages.warning(request, _("Signed in with a one-time recovery code."))
+                return redirect(nxt or "core:dashboard")
+            ratelimit.hit("2fa", ident, settings.LOGIN_RATE_LIMIT)
+            form.add_error("code", _("Invalid authenticator or recovery code."))
+    return render(request, "accounts/two_factor_verify.html", {"form": form})
+
+
+@login_required
+@sensitive_post_parameters("code")
+def two_factor_setup(request):
+    if request.user.totp_enabled:
+        return redirect("accounts:profile")
+    secret = request.session.get("setup_totp_secret")
+    if not secret:
+        secret = totp.generate_secret()
+        request.session["setup_totp_secret"] = secret
+    form = f.TotpCodeForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        if totp.verify_totp(secret, form.cleaned_data["code"]):
+            codes = totp.generate_recovery_codes()
+            request.user.totp_secret_encrypted = crypto.encrypt_text(secret)
+            request.user.totp_enabled = True
+            request.user.totp_recovery_hashes = [
+                crypto.keyed_hash(f"recovery:{request.user.pk}:{c.replace('-', '')}") for c in codes
+            ]
+            request.user.save(update_fields=["totp_secret_encrypted", "totp_enabled", "totp_recovery_hashes"])
+            request.session.pop("setup_totp_secret", None)
+            audit(request.user, "account.2fa_enable", request.user.pk, request=request)
+            messages.success(request, _("Two-factor authentication is now enabled."))
+            return render(request, "accounts/two_factor_recovery.html", {"codes": codes})
+        form.add_error("code", _("That code did not match. Check your authenticator app and try again."))
+    grouped_secret = " ".join(secret[i : i + 4] for i in range(0, len(secret), 4))
+    return render(request, "accounts/two_factor_setup.html", {"form": form, "secret": grouped_secret})
+
+
+@login_required
+def two_factor_qr(request):
+    from apps.groups.qr import make_qr_svg
+
+    secret = request.session.get("setup_totp_secret")
+    if not secret or request.user.totp_enabled:
+        raise Http404
+    svg = make_qr_svg(totp.provisioning_uri(secret, request.user.email))
+    resp = HttpResponse(svg, content_type="image/svg+xml; charset=utf-8")
+    resp["X-Content-Type-Options"] = "nosniff"
+    resp["Cache-Control"] = "no-store"
+    return resp
+
+
+@login_required
+@sensitive_post_parameters("password", "code")
+def two_factor_disable(request):
+    if not request.user.totp_enabled:
+        return redirect("accounts:profile")
+    form = f.Disable2faForm(request.user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        ok, _rec = _verify_user_2fa(request.user, form.cleaned_data["code"])
+        if ok:
+            request.user.totp_secret_encrypted = ""
+            request.user.totp_enabled = False
+            request.user.totp_recovery_hashes = []
+            request.user.save(update_fields=["totp_secret_encrypted", "totp_enabled", "totp_recovery_hashes"])
+            audit(request.user, "account.2fa_disable", request.user.pk, request=request)
+            messages.info(request, _("Two-factor authentication was disabled."))
+            return redirect("accounts:profile")
+        form.add_error("code", _("Invalid authenticator or recovery code."))
+    return render(request, "accounts/two_factor_disable.html", {"form": form})
 
 
 @require_POST

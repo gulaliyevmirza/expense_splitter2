@@ -126,6 +126,32 @@ class ResendVerificationForm(forms.Form):
     email = forms.CharField(label=_("Gmail address"), widget=forms.EmailInput(attrs=_attrs()))
 
 
+class VerifyCodeForm(forms.Form):
+    email = forms.CharField(
+        label=_("Gmail address"),
+        widget=forms.EmailInput(attrs=_attrs("gmail", autocomplete="email", placeholder="name@gmail.com")),
+    )
+    code = forms.CharField(
+        label=_("6-digit verification code"),
+        max_length=6,
+        min_length=6,
+        widget=forms.TextInput(
+            attrs=_attrs(
+                inputmode="numeric",
+                autocomplete="one-time-code",
+                maxlength="6",
+                placeholder="123456",
+            )
+        ),
+    )
+
+    def clean_code(self):
+        code = (self.cleaned_data["code"] or "").strip().replace(" ", "")
+        if not (len(code) == 6 and code.isdigit()):
+            raise ValidationError(_("Enter the 6-digit code from your email."))
+        return code
+
+
 class UsernameForm(forms.ModelForm):
     class Meta:
         model = User
@@ -194,3 +220,35 @@ class DeleteAccountForm(forms.Form):
         if not self.user.check_password(self.cleaned_data["password"]):
             raise ValidationError(_("Incorrect password."))
         return self.cleaned_data["password"]
+
+
+class TotpCodeForm(forms.Form):
+    code = forms.CharField(
+        label=_("Authenticator code or recovery code"),
+        max_length=16,
+        widget=forms.TextInput(attrs=_attrs(autocomplete="one-time-code", placeholder="123456", autofocus=True)),
+    )
+
+    def clean_code(self):
+        return (self.cleaned_data["code"] or "").strip().replace(" ", "")
+
+
+class Disable2faForm(forms.Form):
+    password = forms.CharField(label=_("Current password"), strip=False, widget=forms.PasswordInput(attrs=_attrs()))
+    code = forms.CharField(
+        label=_("Authenticator code or recovery code"),
+        max_length=16,
+        widget=forms.TextInput(attrs=_attrs(autocomplete="one-time-code", placeholder="123456")),
+    )
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_password(self):
+        if not self.user.check_password(self.cleaned_data["password"]):
+            raise ValidationError(_("Incorrect password."))
+        return self.cleaned_data["password"]
+
+    def clean_code(self):
+        return (self.cleaned_data["code"] or "").strip().replace(" ", "")

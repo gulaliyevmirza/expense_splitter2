@@ -1,6 +1,10 @@
 Hi {{ user.username }},
 
-Welcome to Expense Splitter! Please verify your Gmail address by opening this link (valid for 24 hours):
+Welcome to Expense Splitter! Verify your Gmail address using your 6-digit code (valid for 15 minutes):
+
+Code: {{ code }}
+
+Or click this verification link (valid for 24 hours):
 
 {{ link }}
 

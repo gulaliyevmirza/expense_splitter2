@@ -128,6 +128,67 @@ class ExpenseFlowTests(BaseTest):
         with self.assertRaises(services.ServiceError):
             self.add()
 
+    def test_exact_and_percentage_splits(self):
+        # Exact split in EUR (rate EUR->AZN = 2): 10 EUR total = 20 AZN (7 EUR -> 14 AZN, 3 EUR -> 6 AZN)
+        e1 = services.create_expense(
+            self.group, self.a, title="Unequal", amount=Decimal("10.00"), currency="EUR", date=TODAY,
+            payer=self.a, category=self.cat, participants=[], split_type=Expense.SPLIT_EXACT,
+            custom_shares={self.a.pk: Decimal("7.00"), self.b.pk: Decimal("3.00")},
+        )
+        shares1 = dict(e1.shares.values_list("user_id", "share_base"))
+        self.assertEqual(shares1, {self.a.pk: Decimal("14.00"), self.b.pk: Decimal("6.00")})
+        # Percentage split summing to 100% with remainder preservation
+        e2 = services.create_expense(
+            self.group, self.a, title="Percent", amount=Decimal("100.00"), currency="AZN", date=TODAY,
+            payer=self.a, category=self.cat, participants=[], split_type=Expense.SPLIT_PERCENT,
+            custom_shares={self.a.pk: Decimal("33.33"), self.b.pk: Decimal("33.33"), self.c.pk: Decimal("33.34")},
+        )
+        shares2 = dict(e2.shares.values_list("user_id", "share_base"))
+        self.assertEqual(sum(shares2.values()), Decimal("100.00"))
+        # Invalid sums rejected
+        with self.assertRaises(services.ServiceError):
+            services.split_exact(Decimal("10"), Decimal("10"), {self.a.pk: Decimal("4"), self.b.pk: Decimal("4")})
+        with self.assertRaises(services.ServiceError):
+            services.split_percentage(Decimal("100"), {self.a.pk: Decimal("50"), self.b.pk: Decimal("40")})
+
+    def test_comments_and_recurring_expenses(self):
+        from django.core.management import call_command
+        from apps.expenses.models import ExpenseComment, RecurringExpense
+
+        e = self.add()
+        # Comment & notification
+        self.client.force_login(self.b)
+        self.client.post(reverse("expenses:comment_add", args=[e.pk]), {"body": "Looks right!"})
+        c = ExpenseComment.objects.get(expense=e)
+        self.assertTrue(Notification.objects.filter(user=self.a, kind=Notification.COMMENT).exists())
+        # Another non-admin member cannot delete b's comment
+        self.client.force_login(self.c)
+        self.client.post(reverse("expenses:comment_delete", args=[c.pk]))
+        self.assertTrue(ExpenseComment.objects.filter(pk=c.pk).exists())
+        # Admin can delete
+        self.client.force_login(self.a)
+        self.client.post(reverse("expenses:comment_delete", args=[c.pk]))
+        self.assertFalse(ExpenseComment.objects.filter(pk=c.pk).exists())
+
+        # Month-end date advance safety
+        self.assertEqual(services.advance_date(datetime.date(2026, 1, 31), RecurringExpense.MONTHLY), datetime.date(2026, 2, 28))
+
+        # Schedule & run recurring expense via management command
+        self.client.post(reverse("expenses:recurring_list", args=[self.group.pk]), {
+            "title": "Monthly Rent", "amount": "400.00", "currency": "AZN", "frequency": "monthly",
+            "next_run": str(TODAY), "payer": self.a.pk, "category": self.cat.pk,
+            "participants": [self.a.pk, self.b.pk],
+        })
+        rec = RecurringExpense.objects.get(title="Monthly Rent")
+        call_command("run_recurring_expenses")
+        self.assertTrue(Expense.objects.filter(title="Monthly Rent", amount=Decimal("400.00")).exists())
+        rec.refresh_from_db()
+        self.assertGreater(rec.next_run, TODAY)
+        # Pause & delete
+        self.client.post(reverse("expenses:recurring_action", args=[rec.pk]), {"action": "toggle"})
+        rec.refresh_from_db()
+        self.assertFalse(rec.active)
+
 
 class SettlementTests(BaseTest):
     def setUp(self):

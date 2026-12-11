@@ -36,13 +36,28 @@
     <div class="row mt-1">{% for p in pending %}<span class="pill">{{ p.invitee.display_name }}</span>{% endfor %}</div>
     {% endif %}
   </div>
-  <div class="card"><h2>{% trans "Invite link" %}</h2>
-    <p class="small muted">{% trans "Anyone with this link can join after signing in and confirming." %}</p>
-    <div class="copy-group mb-2">
-      <input id="invite-link-input" class="input" readonly value="{{ invite_url }}" aria-label="{% trans 'Invite link' %}">
-      <button type="button" class="btn secondary" data-copy-target="invite-link-input">{% icon "copy" "ico-sm" %} <span data-copy-label>{% trans "Copy" %}</span></button>
+  <div class="card">
+    <div class="card-header">
+      <h2>{% trans "Invite link & QR code" %}</h2>
+      <span class="pill">{% icon "qr-code" "ico-sm" %} {% trans "Scan to join" %}</span>
     </div>
-    <form method="post" action="{% url 'groups:regenerate_link' group.pk %}">{% csrf_token %}<button class="btn secondary small" type="submit">{% icon "repeat" "ico-sm" %} {% trans "Regenerate link" %}</button></form>
+    <p class="small muted">{% trans "Share the link or let members scan the QR code. Invitees must sign in and confirm before joining." %}</p>
+    <div class="qr-layout">
+      <div class="qr-frame">
+        <img class="qr-img" src="{% url 'groups:invite_qr' group.pk %}?t={{ group.invite_token }}" width="180" height="180" alt="{% blocktrans with name=group.name %}QR code to join {{ name }}{% endblocktrans %}">
+      </div>
+      <div class="qr-controls">
+        <div class="copy-group mb-2">
+          <input id="invite-link-input" class="input" readonly value="{{ invite_url }}" aria-label="{% trans 'Invite link' %}">
+          <button type="button" class="btn secondary" data-copy-target="invite-link-input">{% icon "copy" "ico-sm" %} <span data-copy-label>{% trans "Copy" %}</span></button>
+        </div>
+        <div class="row">
+          <a class="btn secondary small" href="{% url 'groups:invite_qr' group.pk %}?download=1">{% icon "download" "ico-sm" %} {% trans "Download QR" %}</a>
+          <form method="post" action="{% url 'groups:regenerate_link' group.pk %}">{% csrf_token %}<button class="btn secondary small" type="submit">{% icon "repeat" "ico-sm" %} {% trans "Regenerate link & QR" %}</button></form>
+        </div>
+        <p class="help">{% trans "Regenerating invalidates both the previous link and QR code." %}</p>
+      </div>
+    </div>
   </div>
 </div>
 {% endif %}

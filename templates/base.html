@@ -1,10 +1,14 @@
-{% load static i18n icons %}<!DOCTYPE html>
-<html lang="en" data-theme="{{ theme }}"{% if user.is_authenticated %} data-auth="1" data-theme-url="{% url 'accounts:set_theme' %}"{% else %} data-anon="1"{% endif %}>
+{% load static i18n icons %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="{{ theme }}"{% if user.is_authenticated %} data-auth="1" data-theme-url="{% url 'accounts:set_theme' %}"{% else %} data-anon="1"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Expense Splitter">
   <title>{% block title %}Expense Splitter{% endblock %} · Expense Splitter</title>
   <link rel="icon" href="{% static 'img/icon.svg' %}" type="image/svg+xml">
+  <link rel="manifest" href="{% url 'web_manifest' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/theme-init.js' %}"></script>
 </head>
@@ -21,6 +25,14 @@
   {% if user.is_authenticated %}
   <a class="icon-btn" href="{% url 'notifications:list' %}" aria-label="{% blocktrans %}Notifications ({{ unread_count }} unread){% endblocktrans %}">{% icon "bell" %}{% if unread_count %}<span class="badge-dot" aria-hidden="true">{{ unread_count }}</span>{% endif %}</a>
   {% endif %}
+  <form class="lang-form" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <select class="lang-select" name="language" aria-label="{% trans 'Language' %}" data-auto-submit>
+      <option value="en"{% if LANGUAGE_CODE == "en" %} selected{% endif %}>EN</option>
+      <option value="az"{% if LANGUAGE_CODE == "az" %} selected{% endif %}>AZ</option>
+      <option value="ru"{% if LANGUAGE_CODE == "ru" %} selected{% endif %}>RU</option>
+    </select>
+  </form>
   <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{% trans 'Toggle dark mode' %}">{% icon "moon" "ico-moon" %}{% icon "sun" "ico-sun" %}</button>
   {% if not user.is_authenticated %}
   <a class="btn secondary small" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>

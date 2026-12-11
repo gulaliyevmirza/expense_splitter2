@@ -73,8 +73,16 @@
 </div>
 
 <div class="card">
-  <h2>{% trans "Security & data" %}</h2>
+  <div class="card-header">
+    <h2>{% trans "Security & data" %}</h2>
+    {% if user.totp_enabled %}<span class="pill success">{% icon "shield" "ico-sm" %} {% trans "2FA enabled" %}</span>{% else %}<span class="pill">{% trans "2FA off" %}</span>{% endif %}
+  </div>
   <div class="row">
+    {% if user.totp_enabled %}
+    <a class="btn secondary" href="{% url 'accounts:two_factor_disable' %}">{% icon "key" "ico-sm" %} {% trans "Disable 2FA" %}</a>
+    {% else %}
+    <a class="btn" href="{% url 'accounts:two_factor_setup' %}">{% icon "key" "ico-sm" %} {% trans "Enable 2FA (TOTP)" %}</a>
+    {% endif %}
     <a class="btn secondary" href="{% url 'accounts:password_change' %}">{% icon "lock" "ico-sm" %} {% trans "Change password" %}</a>
     <a class="btn secondary" href="{% url 'notifications:preferences' %}">{% icon "bell" "ico-sm" %} {% trans "Notification preferences" %}</a>
     <a class="btn secondary" href="{% url 'accounts:export' %}">{% icon "download" "ico-sm" %} {% trans "Export my data" %}</a>

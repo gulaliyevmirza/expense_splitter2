@@ -27,10 +27,10 @@ python manage.py test apps
 
 | App | Responsibility |
 | --- | --- |
-| `apps.core` | Dashboard, Privacy/Terms, strict CSP middleware, rate limiting, FIN crypto/HMAC, `AuditLog`, encrypted backups (`run_backup`, `restore_backup`), audited `correct_identity` |
-| `apps.accounts` | Custom `User` model (Gmail + password, Argon2, immutable legal name & encrypted/hashed 7-char FIN, masked FIN, avatar resize/EXIF-strip, theme preference, export & anonymization) |
-| `apps.groups` | Groups, memberships, admin controls, invite links & search, archiving, custom categories |
-| `apps.expenses` | Expenses, 11 default categories, integer-cent deterministic equal split, frozen FX, audit trail, settlements with recipient confirmation, simplified repayment plan |
+| `apps.core` | Dashboard (KPIs, quick add, recent activity), Privacy/Terms, PWA `/manifest.json`, strict CSP middleware, rate limiting, FIN crypto/HMAC, `AuditLog`, encrypted backups (`run_backup`, `restore_backup`), `test_email`, audited `correct_identity` |
+| `apps.accounts` | Custom `User` model (Gmail + password, Argon2, immutable legal name & encrypted/hashed 7-char FIN, 6-digit code + link verification, optional TOTP 2FA with recovery codes, avatar resize/EXIF-strip, theme preference, export & anonymization) |
+| `apps.groups` | Groups, memberships, admin controls, invite links + scannable SVG QR codes, activity feed, archiving, custom categories |
+| `apps.expenses` | Expenses (equal, exact-amount, and percentage integer-cent splits), 11 default categories, recurring schedules (`run_recurring_expenses`), expense comments, frozen FX, audit trail, settlements with recipient confirmation, simplified repayment plan |
 | `apps.fx` | Pluggable exchange-rate service (`CbarProvider`, `ErApiProvider`), DB/cache storage, live rate API widget, manual-rate fallback |
 | `apps.notifications` | In-app notification center, preferences & quiet hours, Web Push (VAPID + `/sw.js`), throttled debt reminders |
 | `apps.gamification` | Confirmed-settlement leaderboard (group & global with opt-out, month/year/all time) and 7 achievement badges with celebrations |

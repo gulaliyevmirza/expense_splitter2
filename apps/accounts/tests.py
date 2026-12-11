@@ -67,6 +67,80 @@ class AuthFlowTests(BaseTest):
         u.refresh_from_db()
         self.assertTrue(u.email_verified)
 
+    def test_register_verify_with_6_digit_code(self):
+        import re
+
+        r = self.client.post(reverse("accounts:register"), REG)
+        self.assertRedirects(r, reverse("accounts:verify_sent"))
+        self.assertEqual(len(mail.outbox), 1)
+        m = re.search(r"Code:\s*(\d{6})", mail.outbox[0].body)
+        self.assertIsNotNone(m)
+        code = m.group(1)
+        # Wrong code fails
+        bad = self.client.post(reverse("accounts:verify_sent"), {"email": REG["email"], "code": "000000" if code != "000000" else "999999"})
+        self.assertContains(bad, "Invalid or expired")
+        # Correct code verifies and logs in
+        ok = self.client.post(reverse("accounts:verify_sent"), {"email": REG["email"], "code": code})
+        self.assertRedirects(ok, reverse("accounts:onboarding"))
+        u = User.objects.get(email=REG["email"])
+        self.assertTrue(u.email_verified)
+
+    def test_smtp_failure_handled_gracefully(self):
+        from smtplib import SMTPException
+        from unittest import mock
+
+        with mock.patch("django.core.mail.EmailMultiAlternatives.send", side_effect=SMTPException("auth failed")):
+            r = self.client.post(reverse("accounts:register"), REG, follow=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "could not send the email")
+
+    def test_two_factor_totp_setup_login_recovery_and_disable(self):
+        from apps.accounts import totp
+
+        u = make_user("twofauser1")
+        self.client.force_login(u)
+        # Step 1: start setup & fetch QR
+        r = self.client.get(reverse("accounts:two_factor_setup"))
+        self.assertEqual(r.status_code, 200)
+        qr = self.client.get(reverse("accounts:two_factor_qr"))
+        self.assertEqual(qr.status_code, 200)
+        self.assertIn("<svg", qr.content.decode())
+        secret = self.client.session["setup_totp_secret"]
+        # Confirm with valid TOTP
+        r = self.client.post(reverse("accounts:two_factor_setup"), {"code": totp.current_totp(secret)})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Save your recovery codes")
+        recovery_codes = r.context["codes"]
+        self.assertEqual(len(recovery_codes), 8)
+        u.refresh_from_db()
+        self.assertTrue(u.totp_enabled)
+        # Log out and verify password login requires 2FA
+        self.client.post(reverse("accounts:logout"))
+        r = self.client.post(reverse("accounts:login"), {"email": u.email, "password": "Str0ng-Pass-123"})
+        self.assertRedirects(r, reverse("accounts:two_factor_verify"))
+        # Wrong code fails
+        bad = self.client.post(reverse("accounts:two_factor_verify"), {"code": "000000"})
+        self.assertContains(bad, "Invalid authenticator")
+        # Recovery code works once
+        ok = self.client.post(reverse("accounts:two_factor_verify"), {"code": recovery_codes[0]})
+        self.assertRedirects(ok, reverse("core:dashboard"))
+        # Reusing same recovery code fails
+        self.client.post(reverse("accounts:logout"))
+        self.client.post(reverse("accounts:login"), {"email": u.email, "password": "Str0ng-Pass-123"})
+        reuse = self.client.post(reverse("accounts:two_factor_verify"), {"code": recovery_codes[0]})
+        self.assertContains(reuse, "Invalid authenticator")
+        # Live TOTP succeeds
+        ok2 = self.client.post(reverse("accounts:two_factor_verify"), {"code": totp.current_totp(secret)})
+        self.assertRedirects(ok2, reverse("core:dashboard"))
+        # Disable 2FA
+        dis = self.client.post(
+            reverse("accounts:two_factor_disable"),
+            {"password": "Str0ng-Pass-123", "code": totp.current_totp(secret)},
+        )
+        self.assertRedirects(dis, reverse("accounts:profile"))
+        u.refresh_from_db()
+        self.assertFalse(u.totp_enabled)
+
     def test_register_errors_preserve_values(self):
         data = {**REG, "fin": "ABC123", "email": "x@yahoo.com"}
         r = self.client.post(reverse("accounts:register"), data)

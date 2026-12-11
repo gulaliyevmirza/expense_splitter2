@@ -16,5 +16,7 @@ urlpatterns = [
     path("<int:pk>/members/<int:user_id>/", views.member_action, name="member_action"),
     path("<int:pk>/leave/", views.leave, name="leave"),
     path("<int:pk>/link/", views.regenerate_link, name="regenerate_link"),
+    path("<int:pk>/invite-qr/", views.invite_qr, name="invite_qr"),
+    path("<int:pk>/activity/", views.group_activity, name="activity"),
     path("<int:pk>/categories/", views.category_action, name="categories"),
 ]

@@ -637,6 +637,40 @@ tbody tr:hover td { background: var(--surface-hover); }
 }
 .copy-group { display: flex; gap: 0.5rem; align-items: stretch; }
 .copy-group .input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; }
+.qr-layout { display: flex; gap: 1.15rem; align-items: flex-start; flex-wrap: wrap; margin-top: 0.75rem; }
+.qr-frame {
+  flex: none; padding: 0.65rem; border-radius: var(--radius);
+  background: #ffffff; border: 1px solid var(--border-strong); box-shadow: var(--shadow-sm);
+}
+.qr-img { display: block; width: 172px; height: 172px; }
+.qr-controls { flex: 1; min-width: 210px; }
+
+/* 2FA recovery codes, custom split inputs, comments, timeline, language switcher */
+.recovery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.recovery-code {
+  display: block; text-align: center; padding: 0.55rem; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.06em;
+}
+.custom-split-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.65rem; }
+.custom-split-row { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; font-weight: 500; }
+.custom-split-row .input { max-width: 120px; min-height: 38px; text-align: right; }
+.comment-item { padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
+.timeline { display: flex; flex-direction: column; gap: 0.85rem; }
+.timeline-item { display: flex; gap: 0.8rem; align-items: flex-start; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
+.timeline-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.timeline-icon {
+  width: 32px; height: 32px; border-radius: 50%; flex: none;
+  background: var(--primary-soft); color: var(--primary);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lang-form { display: inline-flex; align-items: center; }
+.lang-select {
+  min-height: 40px; padding: 0.25rem 0.55rem; border-radius: 10px;
+  border: 1px solid var(--border); background: transparent; color: var(--text-2);
+  font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+}
+.lang-select:hover { background: var(--surface-2); color: var(--text); }
 .empty-state { text-align: center; padding: 2rem 1rem; color: var(--muted); }
 .empty-state .kpi-icon { margin: 0 auto 0.75rem; }
 

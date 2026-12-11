@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Recovery codes" %}{% endblock %}
+{% block content %}
+<div class="card auth">
+  <div class="auth-brand">
+    <span class="brand-mark">{% icon "key" %}</span>
+    <div>
+      <h1 class="mb-1">{% trans "Save your recovery codes" %}</h1>
+      <p class="muted small">{% trans "Each code can be used once if you lose access to your authenticator app. They will not be shown again." %}</p>
+    </div>
+  </div>
+  <div class="recovery-grid mb-2">
+    {% for c in codes %}<code class="recovery-code">{{ c }}</code>{% endfor %}
+  </div>
+  <a class="btn lg" href="{% url 'accounts:profile' %}">{% icon "check" "ico-sm" %} {% trans "I saved my codes" %}</a>
+</div>
+{% endblock %}

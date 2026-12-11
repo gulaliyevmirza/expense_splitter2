@@ -1,0 +1,1514 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "Gmail address"
+msgstr "Адрес Gmail"
+
+msgid "Full legal name"
+msgstr "Полное имя по документу"
+
+msgid "Exactly as on your ID. This cannot be changed later."
+msgstr "Как в удостоверении личности. Позже изменить нельзя."
+
+msgid "FIN"
+msgstr "ФИН-код"
+
+msgid "7 characters from your national ID. Stored encrypted and never shown in full. Permanent."
+msgstr "7 символов из удостоверения личности. Хранится в зашифрованном виде и не показывается полностью. Неизменяемо."
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "At least 8 characters; not too common, not entirely numeric."
+msgstr "Минимум 8 символов; не слишком простой и не только из цифр."
+
+msgid "Confirm password"
+msgstr "Подтвердите пароль"
+
+msgid "I accept the Privacy Policy and Terms of Service"
+msgstr "Я принимаю Политику конфиденциальности и Условия использования"
+
+msgid "You must accept the Privacy Policy and Terms of Service."
+msgstr "Необходимо принять Политику конфиденциальности и Условия использования."
+
+msgid "This Gmail address cannot be used to register."
+msgstr "Этот адрес Gmail нельзя использовать для регистрации."
+
+msgid "This FIN cannot be used to register."
+msgstr "Этот ФИН-код нельзя использовать для регистрации."
+
+msgid "The two passwords do not match."
+msgstr "Пароли не совпадают."
+
+msgid "Too many failed attempts. Please try again in 15 minutes."
+msgstr "Слишком много неудачных попыток. Попробуйте через 15 минут."
+
+msgid "Incorrect Gmail address or password."
+msgstr "Неверный адрес Gmail или пароль."
+
+msgid "Please verify your email first. Check your inbox for the verification link."
+msgstr "Сначала подтвердите email. Проверьте входящие сообщения."
+
+msgid "6-digit verification code"
+msgstr "6-значный код подтверждения"
+
+msgid "Enter the 6-digit code from your email."
+msgstr "Введите 6-значный код из письма."
+
+msgid "This username is already taken."
+msgstr "Это имя пользователя уже занято."
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Show me on the global leaderboard"
+msgstr "Показывать меня в глобальном рейтинге"
+
+msgid "Image must be 2 MB or smaller."
+msgstr "Размер изображения не должен превышать 2 МБ."
+
+msgid "Upload a valid JPG, PNG or WebP image."
+msgstr "Загрузите корректное изображение JPG, PNG или WebP."
+
+msgid "Only JPG, PNG or WebP images are allowed."
+msgstr "Разрешены только изображения JPG, PNG или WebP."
+
+msgid "Profile picture"
+msgstr "Фото профиля"
+
+msgid "Confirm your password"
+msgstr "Подтвердите пароль"
+
+msgid "Incorrect password."
+msgstr "Неверный пароль."
+
+msgid "Authenticator code or recovery code"
+msgstr "Код из приложения или резервный код"
+
+msgid "Current password"
+msgstr "Текущий пароль"
+
+msgid "Please enter a valid Gmail address ending in @gmail.com."
+msgstr "Введите корректный адрес Gmail, оканчивающийся на @gmail.com."
+
+msgid "FIN must be exactly 7 characters (letters and digits only)."
+msgstr "ФИН должен состоять ровно из 7 символов (только латинские буквы и цифры)."
+
+msgid "Full name must be between 2 and 100 characters."
+msgstr "Полное имя должно быть от 2 до 100 символов."
+
+msgid "Full name may contain only letters, spaces, hyphens and apostrophes."
+msgstr "Полное имя может содержать только буквы, пробелы, дефисы и апострофы."
+
+msgid "Please enter your first name and surname."
+msgstr "Пожалуйста, введите имя и фамилию."
+
+msgid "Username must be 3–30 characters: letters, digits and underscores only."
+msgstr "Имя пользователя: 3–30 символов (только буквы, цифры и подчёркивания)."
+
+msgid "Verify your Expense Splitter account (code: %(code)s)"
+msgstr "Подтвердите аккаунт Expense Splitter (код: %(code)s)"
+
+msgid "Your email is verified. Welcome!"
+msgstr "Ваш email подтверждён. Добро пожаловать!"
+
+msgid "Too many registration attempts. Please try again later."
+msgstr "Слишком много попыток регистрации. Попробуйте позже."
+
+msgid "Your account was created, but we could not send the email right now. Check SMTP settings and try resending."
+msgstr "Аккаунт создан, но письмо не удалось отправить. Проверьте настройки SMTP и отправьте повторно."
+
+msgid "Too many verification attempts. Please try again later."
+msgstr "Слишком много попыток подтверждения. Попробуйте позже."
+
+msgid "Invalid or expired verification code. Please check your email or request a new one."
+msgstr "Неверный или просроченный код. Проверьте почту или запросите новый."
+
+msgid "Could not send the email right now. Please check the server SMTP configuration."
+msgstr "Не удалось отправить письмо. Проверьте настройки SMTP на сервере."
+
+msgid "If that address needs verification, we sent a new code and link."
+msgstr "Если этот адрес требует подтверждения, мы отправили новый код и ссылку."
+
+msgid "Too many failed attempts. Please try again later."
+msgstr "Слишком много неудачных попыток. Попробуйте позже."
+
+msgid "Signed in with a one-time recovery code."
+msgstr "Вы вошли с помощью одноразового резервного кода."
+
+msgid "Invalid authenticator or recovery code."
+msgstr "Неверный код подтверждения или резервный код."
+
+msgid "Two-factor authentication is now enabled."
+msgstr "Двухфакторная аутентификация включена."
+
+msgid "That code did not match. Check your authenticator app and try again."
+msgstr "Код не подошёл. Проверьте приложение-аутентификатор и попробуйте снова."
+
+msgid "Two-factor authentication was disabled."
+msgstr "Двухфакторная аутентификация отключена."
+
+msgid "Profile picture saved."
+msgstr "Фото профиля сохранено."
+
+msgid "Username saved."
+msgstr "Имя пользователя сохранено."
+
+msgid "Username updated."
+msgstr "Имя пользователя обновлено."
+
+msgid "Preferences saved."
+msgstr "Настройки сохранены."
+
+msgid "Profile picture updated."
+msgstr "Фото профиля обновлено."
+
+msgid "Profile picture removed."
+msgstr "Фото профиля удалено."
+
+msgid "Password changed."
+msgstr "Пароль изменён."
+
+msgid "Your account was deleted."
+msgstr "Ваш аккаунт удалён."
+
+msgid "Receipt must be 5 MB or smaller."
+msgstr "Размер чека не должен превышать 5 МБ."
+
+msgid "Title"
+msgstr "Название"
+
+msgid "Amount"
+msgstr "Сумма"
+
+msgid "Currency"
+msgstr "Валюта"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Paid by"
+msgstr "Оплатил(а)"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Split method"
+msgstr "Способ разделения"
+
+msgid "Split equally between"
+msgstr "Разделить поровну между"
+
+msgid "Select at least one participant."
+msgstr "Выберите хотя бы одного участника."
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "Receipt (optional)"
+msgstr "Чек (необязательно)"
+
+msgid "Manual rate (optional)"
+msgstr "Курс вручную (необязательно)"
+
+msgid "Only needed if no automatic rate is available."
+msgstr "Нужно только если автоматический курс недоступен."
+
+msgid "Date cannot be in the future."
+msgstr "Дата не может быть в будущем."
+
+msgid "Enter valid numbers for custom shares."
+msgstr "Введите корректные числа для долей."
+
+msgid "Share values cannot be negative."
+msgstr "Доли не могут быть отрицательными."
+
+msgid "Enter a positive share for at least one member."
+msgstr "Укажите положительную долю хотя бы для одного участника."
+
+msgid "Exact shares must sum to %(amt)s."
+msgstr "Сумма точных долей должна равняться %(amt)s."
+
+msgid "Percentages must sum to 100%."
+msgstr "Сумма процентов должна составлять 100%."
+
+msgid "Paid to"
+msgstr "Кому оплачено"
+
+msgid "Add a comment"
+msgstr "Добавить комментарий"
+
+msgid "Write a note or question about this expense..."
+msgstr "Напишите заметку или вопрос по этому расходу..."
+
+msgid "e.g. Monthly Rent"
+msgstr "напр. Аренда за месяц"
+
+msgid "Frequency"
+msgstr "Периодичность"
+
+msgid "First / next date"
+msgstr "Первая / следующая дата"
+
+msgid "Expense added."
+msgstr "Расход добавлен."
+
+msgid "Add expense"
+msgstr "Добавить расход"
+
+msgid "Expense updated."
+msgstr "Расход обновлён."
+
+msgid "Edit expense"
+msgstr "Редактировать расход"
+
+msgid "Comment added."
+msgstr "Комментарий добавлен."
+
+msgid "Comment cannot be empty."
+msgstr "Комментарий не может быть пустым."
+
+msgid "Comment deleted."
+msgstr "Комментарий удалён."
+
+msgid "This group is archived and read-only."
+msgstr "Эта группа в архиве и доступна только для чтения."
+
+msgid "Recurring expense scheduled."
+msgstr "Повторяющийся расход запланирован."
+
+msgid "Recurring expense resumed."
+msgstr "Повторяющийся расход возобновлён."
+
+msgid "Recurring expense paused."
+msgstr "Повторяющийся расход приостановлен."
+
+msgid "Expense generated from schedule."
+msgstr "Расход создан по расписанию."
+
+msgid "Recurring schedule deleted."
+msgstr "Расписание удалено."
+
+msgid "Expense deleted."
+msgstr "Расход удалён."
+
+msgid "Settlement recorded. Waiting for the recipient to confirm."
+msgstr "Расчёт записан. Ожидается подтверждение получателя."
+
+msgid "Settlement confirmed. Balances updated."
+msgstr "Расчёт подтверждён. Балансы обновлены."
+
+msgid "Settlement rejected."
+msgstr "Расчёт отклонён."
+
+msgid "Group name"
+msgstr "Название группы"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Base currency"
+msgstr "Основная валюта"
+
+msgid "Username or Gmail"
+msgstr "Имя пользователя или Gmail"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Icon"
+msgstr "Иконка"
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Group created. Invite your friends!"
+msgstr "Группа создана. Пригласите друзей!"
+
+msgid "Create group"
+msgstr "Создать группу"
+
+msgid "Base currency cannot change once the group has expenses."
+msgstr "Основную валюту нельзя изменить после добавления расходов."
+
+msgid "Group updated."
+msgstr "Группа обновлена."
+
+msgid "Group restored."
+msgstr "Группа восстановлена."
+
+msgid "Group archived (read-only)."
+msgstr "Группа перенесена в архив (только чтение)."
+
+msgid "All balances must be settled before archiving."
+msgstr "Перед архивацией все балансы должны быть погашены."
+
+msgid "Group deleted."
+msgstr "Группа удалена."
+
+msgid "Group name did not match."
+msgstr "Название группы не совпало."
+
+msgid "Too many invitations. Try again later."
+msgstr "Слишком много приглашений. Попробуйте позже."
+
+msgid "If that user exists, an invitation was sent."
+msgstr "Если такой пользователь существует, приглашение отправлено."
+
+msgid "Member promoted to admin."
+msgstr "Участник назначен администратором."
+
+msgid "Use “Leave group” to remove yourself."
+msgstr "Используйте «Покинуть группу», чтобы выйти самостоятельно."
+
+msgid "That member has an unsettled balance. Settle first."
+msgstr "У участника есть непогашенный баланс. Сначала рассчитайтесь."
+
+msgid "Member removed."
+msgstr "Участник удалён."
+
+msgid "Your balance is not zero. Please settle up before leaving."
+msgstr "Ваш баланс не равен нулю. Сначала рассчитайтесь."
+
+msgid "Promote another admin before leaving."
+msgstr "Назначьте другого администратора перед выходом."
+
+msgid "You left the group."
+msgstr "Вы покинули группу."
+
+msgid "You joined %(g)s."
+msgstr "Вы присоединились к группе %(g)s."
+
+msgid "This group is archived."
+msgstr "Эта группа в архиве."
+
+msgid "Invite link regenerated. The old link no longer works."
+msgstr "Ссылка-приглашение обновлена. Старая ссылка больше не действует."
+
+msgid "Category added."
+msgstr "Категория добавлена."
+
+msgid "Invalid category."
+msgstr "Некорректная категория."
+
+msgid "Category updated."
+msgstr "Категория обновлена."
+
+msgid "Expense"
+msgstr "Расход"
+
+msgid "%(payer)s added “%(title)s” (%(amt)s %(cur)s)"
+msgstr "%(payer)s добавил(а) «%(title)s» (%(amt)s %(cur)s)"
+
+msgid "%(from_u)s → %(to_u)s: %(amt)s %(cur)s (%(status)s)"
+msgstr "%(from_u)s → %(to_u)s: %(amt)s %(cur)s (%(status)s)"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "%(author)s commented on “%(title)s”: %(snippet)s"
+msgstr "%(author)s прокомментировал(а) «%(title)s»: %(snippet)s"
+
+msgid "Subject"
+msgstr "Тема"
+
+msgid "How can we help?"
+msgstr "Чем мы можем помочь?"
+
+msgid "Thanks! Your message was sent to support."
+msgstr "Спасибо! Ваше сообщение отправлено в поддержку."
+
+msgid "Notify me about"
+msgstr "Уведомлять меня о"
+
+msgid "Quiet hours start"
+msgstr "Начало тихих часов"
+
+msgid "Quiet hours end"
+msgstr "Конец тихих часов"
+
+msgid "Notification preferences saved."
+msgstr "Настройки уведомлений сохранены."
+
+msgid "Delete account"
+msgstr "Удалить аккаунт"
+
+msgid "You still have an unsettled balance in one or more groups. Settle up first, then delete your account."
+msgstr "У вас есть непогашенный баланс в группах. Сначала рассчитайтесь, затем удалите аккаунт."
+
+msgid "Go to my groups"
+msgstr "Перейти к группам"
+
+msgid "This removes your personal details (name, FIN, email, picture). Expenses other members still need are kept, and you will appear as “Deleted user”. This cannot be undone."
+msgstr "Это удалит ваши личные данные (имя, ФИН, email, фото). Общие расходы сохранятся под именем «Deleted user». Действие необратимо."
+
+msgid "Permanently delete my account"
+msgstr "Удалить аккаунт навсегда"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Sign in"
+msgstr "Вход в аккаунт"
+
+msgid "Enter your Gmail address and password."
+msgstr "Введите ваш адрес Gmail и пароль."
+
+msgid "Forgot your password?"
+msgstr "Забыли пароль?"
+
+msgid "Resend verification email"
+msgstr "Отправить письмо повторно"
+
+msgid "New to Expense Splitter?"
+msgstr "Впервые в Expense Splitter?"
+
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+msgid "Set up your profile"
+msgstr "Настройте профиль"
+
+msgid "Personalize your username and picture before joining your first group."
+msgstr "Настройте имя пользователя и фото перед вступлением в первую группу."
+
+msgid "Display username"
+msgstr "Отображаемое имя пользователя"
+
+msgid "Save username"
+msgstr "Сохранить имя"
+
+msgid "Your current profile picture"
+msgstr "Ваше текущее фото профиля"
+
+msgid "JPG, PNG or WebP, up to 2 MB. Automatically cropped to 256×256."
+msgstr "JPG, PNG или WebP до 2 МБ. Автоматически обрезается до 256×256."
+
+msgid "Upload picture"
+msgstr "Загрузить фото"
+
+msgid "Next steps"
+msgstr "Следующие шаги"
+
+msgid "Create a group"
+msgstr "Создать группу"
+
+msgid "View invitations"
+msgstr "Посмотреть приглашения"
+
+msgid "Go to dashboard"
+msgstr "Перейти на главную"
+
+msgid "Have an invite link from a friend? Open it while signed in to join immediately."
+msgstr "Есть ссылка-приглашение? Откройте её после входа, чтобы сразу присоединиться."
+
+msgid "Change password"
+msgstr "Сменить пароль"
+
+msgid "Reset password"
+msgstr "Сброс пароля"
+
+msgid "Reset your password"
+msgstr "Сбросьте пароль"
+
+msgid "Email me a reset link"
+msgstr "Отправить ссылку для сброса"
+
+msgid "Password updated"
+msgstr "Пароль обновлён"
+
+msgid "Choose a new password"
+msgstr "Придумайте новый пароль"
+
+msgid "Save password"
+msgstr "Сохранить пароль"
+
+msgid "This reset link is invalid or has expired"
+msgstr "Ссылка для сброса недействительна или устарела"
+
+msgid "Request a new link"
+msgstr "Запросить новую ссылку"
+
+msgid "Check your email"
+msgstr "Проверьте почту"
+
+msgid "If an account exists for that address, we sent a password reset link."
+msgstr "Если аккаунт с этим адресом существует, мы отправили ссылку для сброса пароля."
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Profile & account"
+msgstr "Профиль и аккаунт"
+
+msgid "Manage your display profile, preferences, and security settings."
+msgstr "Управляйте профилем, настройками и безопасностью аккаунта."
+
+msgid "Verified identity"
+msgstr "Подтверждённая личность"
+
+msgid "Permanent"
+msgstr "Постоянно"
+
+msgid "Gmail"
+msgstr "Gmail"
+
+msgid "Your legal name and FIN cannot be edited. Only members of your shared groups see your legal name; your FIN is encrypted and never shown to others."
+msgstr "Имя и ФИН нельзя редактировать. Имя видят только участники общих групп; ФИН зашифрован и никому не показывается."
+
+msgid "JPG, PNG or WebP, up to 2 MB. Resized to 256×256 with metadata removed."
+msgstr "JPG, PNG или WebP до 2 МБ. Сжимается до 256×256 с очисткой метаданных."
+
+msgid "Upload"
+msgstr "Загрузить"
+
+msgid "Remove picture"
+msgstr "Удалить фото"
+
+msgid "Preferences"
+msgstr "Настройки"
+
+msgid "Save preferences"
+msgstr "Сохранить настройки"
+
+msgid "Earned badges"
+msgstr "Полученные значки"
+
+msgid "View all badges"
+msgstr "Все значки"
+
+msgid "No badges earned yet. Confirm your first settlement to unlock a badge."
+msgstr "Пока нет значков. Подтвердите первый расчёт, чтобы получить значок."
+
+msgid "Security & data"
+msgstr "Безопасность и данные"
+
+msgid "2FA enabled"
+msgstr "2FA включена"
+
+msgid "2FA off"
+msgstr "2FA выключена"
+
+msgid "Disable 2FA"
+msgstr "Отключить 2FA"
+
+msgid "Enable 2FA (TOTP)"
+msgstr "Включить 2FA (TOTP)"
+
+msgid "Notification preferences"
+msgstr "Настройки уведомлений"
+
+msgid "Export my data"
+msgstr "Экспорт данных"
+
+msgid "Sign up"
+msgstr "Регистрация"
+
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+msgid "Register with your Gmail and national FIN."
+msgstr "Зарегистрируйтесь с помощью Gmail и ФИН-кода."
+
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
+msgid "Terms of Service"
+msgstr "Условия использования"
+
+msgid "Already registered?"
+msgstr "Уже зарегистрированы?"
+
+msgid "Resend verification"
+msgstr "Повторная отправка"
+
+msgid "Resend verification link"
+msgstr "Отправить код и ссылку повторно"
+
+msgid "Send link"
+msgstr "Отправить"
+
+msgid "Disable two-factor authentication"
+msgstr "Отключить двухфакторную аутентификацию"
+
+msgid "Confirm your password and an authenticator or recovery code to turn off 2FA."
+msgstr "Подтвердите пароль и введите код из приложения или резервный код."
+
+msgid "Recovery codes"
+msgstr "Резервные коды"
+
+msgid "Save your recovery codes"
+msgstr "Сохраните резервные коды"
+
+msgid "Each code can be used once if you lose access to your authenticator app. They will not be shown again."
+msgstr "Каждый код можно использовать один раз при потере доступа к приложению. Они больше не будут показаны."
+
+msgid "I saved my codes"
+msgstr "Я сохранил(а) коды"
+
+msgid "Enable 2FA"
+msgstr "Включить 2FA"
+
+msgid "Scan with Google Authenticator, Authy, or 1Password."
+msgstr "Отсканируйте через Google Authenticator, Authy или 1Password."
+
+msgid "2FA setup QR code"
+msgstr "QR-код настройки 2FA"
+
+msgid "Manual setup key"
+msgstr "Ключ для ручного ввода"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Confirm & enable 2FA"
+msgstr "Подтвердить и включить 2FA"
+
+msgid "Two-factor verification"
+msgstr "Двухфакторная проверка"
+
+msgid "Two-factor check"
+msgstr "Двухфакторный вход"
+
+msgid "Enter the 6-digit code from your authenticator app or a recovery code."
+msgstr "Введите 6-значный код из приложения-аутентификатора или резервный код."
+
+msgid "Verify & sign in"
+msgstr "Подтвердить и войти"
+
+msgid "Back to login"
+msgstr "Назад ко входу"
+
+msgid "Link expired"
+msgstr "Ссылка устарела"
+
+msgid "This link is invalid or expired"
+msgstr "Эта ссылка недействительна или просрочена"
+
+msgid "Send a new verification link"
+msgstr "Отправить новую ссылку"
+
+msgid "Verify your email"
+msgstr "Подтвердите email"
+
+msgid "Check your Gmail"
+msgstr "Проверьте ваш Gmail"
+
+msgid "Enter the 6-digit code we sent you, or click the verification link in your inbox."
+msgstr "Введите 6-значный код из письма или перейдите по ссылке подтверждения."
+
+msgid "Local console email mode is active because EMAIL_HOST_USER and EMAIL_HOST_PASSWORD are empty in .env. Add your Gmail + Google App Password in .env and restart the server to send real emails."
+msgstr "Активен консольный режим почты (EMAIL_HOST_USER и EMAIL_HOST_PASSWORD пусты в .env). Укажите Gmail и пароль приложения Google в .env и перезапустите сервер."
+
+msgid "Verify account"
+msgstr "Подтвердить аккаунт"
+
+msgid "Didn't receive it? Check Spam or"
+msgstr "Не получили? Проверьте Спам или"
+
+msgid "resend the code & link"
+msgstr "отправьте код и ссылку повторно"
+
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+msgid "Open menu"
+msgstr "Открыть меню"
+
+msgid "Notifications (%(unread_count)s unread)"
+msgstr "Уведомления (%(unread_count)s непрочитанных)"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Toggle dark mode"
+msgstr "Переключить тему"
+
+msgid "Badge unlocked: %(name)s"
+msgstr "Получен значок: %(name)s"
+
+msgid "Help"
+msgstr "Помощь"
+
+msgid "Privacy"
+msgstr "Конфиденциальность"
+
+msgid "Terms"
+msgstr "Условия"
+
+msgid "Dashboard"
+msgstr "Главная"
+
+msgid "Welcome back, %(name)s"
+msgstr "С возвращением, %(name)s"
+
+msgid "Track balances, confirm settlements, and review your shared groups."
+msgstr "Отслеживайте балансы, подтверждайте расчёты и управляйте общими группами."
+
+msgid "Quick add expense"
+msgstr "Быстрый расход"
+
+msgid "New group"
+msgstr "Новая группа"
+
+msgid "You are owed"
+msgstr "Вам должны"
+
+msgid "You owe"
+msgstr "Вы должны"
+
+msgid "Net position"
+msgstr "Чистый баланс"
+
+msgid "Pending invitations"
+msgstr "Ожидающие приглашения"
+
+msgid "Review all"
+msgstr "Смотреть все"
+
+msgid "You have %(n)s pending group invitation waiting for your response."
+msgid_plural "You have %(n)s pending group invitations waiting for your response."
+msgstr[0] "У вас %(n)s ожидающее приглашение в группу."
+msgstr[1] "У вас %(n)s ожидающих приглашения в группы."
+msgstr[2] "У вас %(n)s ожидающих приглашений в группы."
+msgstr[3] "У вас %(n)s ожидающих приглашений в группы."
+
+msgid "Payments waiting for your confirmation"
+msgstr "Платежи, ожидающие подтверждения"
+
+msgid "you"
+msgstr "вы"
+
+msgid "Review"
+msgstr "Проверить"
+
+msgid "Your groups"
+msgstr "Ваши группы"
+
+msgid "active"
+msgstr "активных"
+
+msgid "Archived"
+msgstr "В архиве"
+
+msgid "Your balance"
+msgstr "Ваш баланс"
+
+msgid "Settled"
+msgstr "Погашено"
+
+msgid "No groups yet"
+msgstr "Групп пока нет"
+
+msgid "Create your first group or open an invite link from a friend to get started."
+msgstr "Создайте первую группу или перейдите по ссылке-приглашению от друга."
+
+msgid "Recent expenses across groups"
+msgstr "Последние расходы по группам"
+
+msgid "Group"
+msgstr "Группа"
+
+msgid "Verified shared expense ledger"
+msgstr "Надёжный учёт общих расходов"
+
+msgid "Split group costs cleanly. Settle with confidence."
+msgstr "Делите общие расходы точно. Рассчитывайтесь легко."
+
+msgid "Record shared expenses in under 30 seconds, convert multi-currency receipts automatically with frozen rates, and settle up in the fewest possible transfers."
+msgstr "Записывайте общие расходы за 30 секунд, автоматически конвертируйте валюты с фиксацией курса и закрывайте долги за минимум переводов."
+
+msgid "Get started"
+msgstr "Начать"
+
+msgid "Exact cent-level splits"
+msgstr "Точность до копейки"
+
+msgid "CBAR & live FX rates"
+msgstr "Курсы ЦБАР и онлайн-конвертация"
+
+msgid "Encrypted identity protection"
+msgstr "Шифрование личных данных"
+
+msgid "Structured groups"
+msgstr "Удобные группы"
+
+msgid "Organize roommates, trips, and office lunches with invite links, clear admin controls, and immutable identity."
+msgstr "Соседи, поездки и обеды с коллегами: ссылки-приглашения, QR-коды и контроль администратора."
+
+msgid "Multi-currency FX"
+msgstr "Мультивалютность"
+
+msgid "Record expenses in 20+ currencies. Exchange rates are frozen at creation so historical balances never shift."
+msgstr "Добавляйте расходы в 20+ валютах. Курс фиксируется при создании, чтобы прошлые балансы не менялись."
+
+msgid "Monthly statements"
+msgstr "Ежемесячные отчёты"
+
+msgid "Automatic monthly summaries per group and per user with category breakdowns, trends, PDF, and CSV exports."
+msgstr "Автоматические отчёты по группам и пользователям с графиками, трендами, PDF и CSV."
+
+msgid "Prompt-payer rewards"
+msgstr "Награды за своевременность"
+
+msgid "Earn leaderboard points and unlock achievement badges for confirming repayments quickly."
+msgstr "Зарабатывайте баллы в рейтинге и открывайте значки за быстрое погашение долгов."
+
+msgid "How it works"
+msgstr "Как это работает"
+
+msgid "Choose your base currency and invite members via secure invite link or username."
+msgstr "Выберите основную валюту и пригласите участников по ссылке, QR-коду или имени."
+
+msgid "Log shared costs"
+msgstr "Записывайте расходы"
+
+msgid "Enter the amount in any currency. Shares split equally to the exact cent with instant preview."
+msgstr "Введите сумму в любой валюте — поровну, точными суммами или в процентах с мгновенным предпросмотром."
+
+msgid "Confirm & settle"
+msgstr "Подтверждайте и рассчитывайтесь"
+
+msgid "Follow the minimized repayment plan. Balances update once the recipient confirms payment."
+msgstr "Следуйте оптимальному плану переводов. Балансы обновляются после подтверждения получателем."
+
+msgid "Delete expense"
+msgstr "Удалить расход"
+
+msgid "Delete expense?"
+msgstr "Удалить расход?"
+
+msgid "Affected members will be notified and the deletion is recorded in the audit log."
+msgstr "Затронутые участники получат уведомление, а удаление будет записано в журнал аудита."
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Paid by %(payer)s"
+msgstr "Оплатил(а): %(payer)s"
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Converted amount"
+msgstr "Конвертированная сумма"
+
+msgid "rate as of"
+msgstr "курс на"
+
+msgid "manual rate"
+msgstr "ручной курс"
+
+msgid "Receipt"
+msgstr "Чек"
+
+msgid "Receipt image"
+msgstr "Изображение чека"
+
+msgid "Shares"
+msgstr "Доли"
+
+msgid "Participant"
+msgstr "Участник"
+
+msgid "Share"
+msgstr "Доля"
+
+msgid "Comments"
+msgstr "Комментарии"
+
+msgid "Delete comment"
+msgstr "Удалить комментарий"
+
+msgid "No comments yet."
+msgstr "Комментариев пока нет."
+
+msgid "Post comment"
+msgstr "Отправить комментарий"
+
+msgid "Audit trail"
+msgstr "Журнал изменений"
+
+msgid "No history recorded."
+msgstr "Записей пока нет."
+
+msgid "Custom split per member"
+msgstr "Индивидуальная доля по участникам"
+
+msgid "Optional note, receipt & manual rate"
+msgstr "Заметка, чек и ручной курс (необязательно)"
+
+msgid "The exchange rate stays frozen unless you change the currency."
+msgstr "Курс остаётся зафиксированным, если не менять валюту."
+
+msgid "Save expense"
+msgstr "Сохранить расход"
+
+msgid "Recurring expenses"
+msgstr "Повторяющиеся расходы"
+
+msgid "Automate regular bills like rent, utilities, and subscriptions."
+msgstr "Автоматизируйте регулярные платежи: аренду, коммунальные услуги и подписки."
+
+msgid "Active & paused schedules"
+msgstr "Активные и приостановленные расписания"
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Paused"
+msgstr "На паузе"
+
+msgid "Next"
+msgstr "Следующий"
+
+msgid "Generate now"
+msgstr "Создать сейчас"
+
+msgid "Run now"
+msgstr "Создать"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Resume"
+msgstr "Возобновить"
+
+msgid "No recurring expenses scheduled yet."
+msgstr "Повторяющихся расходов пока нет."
+
+msgid "Schedule new recurring expense"
+msgstr "Запланировать новый расход"
+
+msgid "Create schedule"
+msgstr "Создать расписание"
+
+msgid "Record settlement"
+msgstr "Записать расчёт"
+
+msgid "Record a settlement"
+msgstr "Запись расчёта"
+
+msgid "The recipient must confirm before balances change."
+msgstr "Балансы обновятся только после подтверждения получателем."
+
+msgid "Record"
+msgstr "Записать"
+
+msgid "My badges"
+msgstr "Мои значки"
+
+msgid "Achievement badges"
+msgstr "Значки достижений"
+
+msgid "Unlock milestones by settling debts promptly and managing active groups."
+msgstr "Открывайте достижения, вовремя погашая долги и ведя активные группы."
+
+msgid "Leaderboard"
+msgstr "Рейтинг"
+
+msgid "Earned"
+msgstr "Получен"
+
+msgid "Locked"
+msgstr "Закрыт"
+
+msgid "Rankings based on confirmed settlements and repayment speed."
+msgstr "Рейтинг на основе подтверждённых расчётов и скорости погашения."
+
+msgid "Scope"
+msgstr "Область"
+
+msgid "Global"
+msgstr "Глобальный"
+
+msgid "Period"
+msgstr "Период"
+
+msgid "Member"
+msgstr "Участник"
+
+msgid "Points"
+msgstr "Баллы"
+
+msgid "Avg. settle time"
+msgstr "Ср. время оплаты"
+
+msgid "Badges"
+msgstr "Значки"
+
+msgid "days"
+msgstr "дн."
+
+msgid "No confirmed settlements in this period yet."
+msgstr "За этот период пока нет подтверждённых расчётов."
+
+msgid "Scoring: +10 per confirmed settlement, +5 within 3 days, +2 within 7 days, −1 per 14 days overdue. Ties are broken by faster average settlement time."
+msgstr "Начисление: +10 за подтверждённый расчёт, +5 за оплату за 3 дня, +2 за 7 дней, −1 за каждые 14 дней просрочки. При равенстве побеждает более быстрая средняя оплата."
+
+msgid "You can opt out of the global leaderboard in your profile settings."
+msgstr "Вы можете скрыть себя из глобального рейтинга в настройках профиля."
+
+msgid "Activity feed"
+msgstr "Лента активности"
+
+msgid "Group activity"
+msgstr "Активность группы"
+
+msgid "Recent expenses, settlements, comments, and member updates."
+msgstr "Последние расходы, расчёты, комментарии и изменения состава."
+
+msgid "No activity recorded in this group yet."
+msgstr "В этой группе пока нет активности."
+
+msgid "Delete group"
+msgstr "Удалить группу"
+
+msgid "This permanently deletes “%(name)s”, all its expenses and settlements. Type the group name to confirm."
+msgstr "Это навсегда удалит группу «%(name)s», все её расходы и расчёты. Введите название группы для подтверждения."
+
+msgid "Delete permanently"
+msgstr "Удалить навсегда"
+
+msgid "Archived (read-only)"
+msgstr "Архив (только чтение)"
+
+msgid "Members"
+msgstr "Участники"
+
+msgid "Recurring"
+msgstr "Регулярные"
+
+msgid "Group leaderboard"
+msgstr "Рейтинг группы"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Total group spend"
+msgstr "Общие расходы группы"
+
+msgid "members"
+msgstr "участн."
+
+msgid "Your net balance"
+msgstr "Ваш чистый баланс"
+
+msgid "All settled"
+msgstr "Всё погашено"
+
+msgid "Waiting for your confirmation"
+msgstr "Ожидают вашего подтверждения"
+
+msgid "recorded a payment of"
+msgstr "записал(а) платёж на сумму"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Awaiting recipient confirmation"
+msgstr "Ожидает подтверждения получателя"
+
+msgid "You"
+msgstr "Вы"
+
+msgid "Pending"
+msgstr "Ожидает"
+
+msgid "Member balances"
+msgstr "Балансы участников"
+
+msgid "Balance"
+msgstr "Баланс"
+
+msgid "Suggested repayments"
+msgstr "Рекомендуемые переводы"
+
+msgid "Settle"
+msgstr "Погасить"
+
+msgid "Everyone is settled up."
+msgstr "Все долги погашены."
+
+msgid "Archive group"
+msgstr "Архивировать группу"
+
+msgid "Expenses"
+msgstr "Расходы"
+
+msgid "Filter expenses"
+msgstr "Фильтр расходов"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "All members"
+msgstr "Все участники"
+
+msgid "All currencies"
+msgstr "Все валюты"
+
+msgid "From date"
+msgstr "С даты"
+
+msgid "To date"
+msgstr "По дату"
+
+msgid "Filter"
+msgstr "Применить"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "No expenses recorded yet."
+msgstr "Расходов пока нет."
+
+msgid "Recent confirmed settlements"
+msgstr "Последние подтверждённые расчёты"
+
+msgid "Monthly reports"
+msgstr "Месячные отчёты"
+
+msgid "Leave group"
+msgstr "Покинуть группу"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Join group"
+msgstr "Вступить в группу"
+
+msgid "Join “%(name)s”?"
+msgstr "Вступить в «%(name)s»?"
+
+msgid "Members of this group will see your username, picture and full legal name."
+msgstr "Участники этой группы увидят ваше имя пользователя, фото и полное имя."
+
+msgid "Accept invitation"
+msgstr "Принять приглашение"
+
+msgid "My groups"
+msgstr "Мои группы"
+
+msgid "Manage your active groups and respond to pending invitations."
+msgstr "Управляйте активными группами и отвечайте на приглашения."
+
+msgid "invited by %(u)s"
+msgstr "пригласил(а): %(u)s"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Decline"
+msgstr "Отклонить"
+
+msgid "Admin"
+msgstr "Админ"
+
+msgid "Create a group to start recording shared expenses."
+msgstr "Создайте группу, чтобы вести учёт общих расходов."
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Make admin"
+msgstr "Сделать админом"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Invite by username or Gmail"
+msgstr "Пригласить по имени или Gmail"
+
+msgid "Send invitation"
+msgstr "Отправить приглашение"
+
+msgid "Invite link & QR code"
+msgstr "Ссылка-приглашение и QR-код"
+
+msgid "Scan to join"
+msgstr "Сканируйте для входа"
+
+msgid "Share the link or let members scan the QR code. Invitees must sign in and confirm before joining."
+msgstr "Поделитесь ссылкой или покажите QR-код. Приглашённые должны войти и подтвердить участие."
+
+msgid "QR code to join %(name)s"
+msgstr "QR-код для входа в %(name)s"
+
+msgid "Invite link"
+msgstr "Ссылка-приглашение"
+
+msgid "Download QR"
+msgstr "Скачать QR"
+
+msgid "Regenerate link & QR"
+msgstr "Обновить ссылку и QR"
+
+msgid "Regenerating invalidates both the previous link and QR code."
+msgstr "Обновление делает недействительными прежнюю ссылку и QR-код."
+
+msgid "Group settings"
+msgstr "Настройки группы"
+
+msgid "Update group details, custom categories, and archive status."
+msgstr "Обновите данные группы, пользовательские категории и статус архива."
+
+msgid "Details"
+msgstr "Детали"
+
+msgid "The base currency can only be changed while the group has no expenses."
+msgstr "Основную валюту можно менять только пока в группе нет расходов."
+
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+msgid "Custom categories"
+msgstr "Свои категории"
+
+msgid "Category name"
+msgstr "Название категории"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Show"
+msgstr "Показать"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "No custom categories added yet."
+msgstr "Своих категорий пока нет."
+
+msgid "Add custom category"
+msgstr "Добавить категорию"
+
+msgid "Add category"
+msgstr "Добавить"
+
+msgid "Archive & delete"
+msgstr "Архив и удаление"
+
+msgid "Restore group"
+msgstr "Восстановить группу"
+
+msgid "Archiving becomes available once all balances are settled."
+msgstr "Архивация станет доступна после погашения всех балансов."
+
+msgid "Help center"
+msgstr "Центр помощи"
+
+msgid "Answers to common questions, step-by-step guides, glossary, and direct support."
+msgstr "Ответы на частые вопросы, руководства, глоссарий и поддержка."
+
+msgid "Frequently asked questions"
+msgstr "Частые вопросы"
+
+msgid "How-to guides"
+msgstr "Руководства"
+
+msgid "Glossary"
+msgstr "Глоссарий"
+
+msgid "Contact support"
+msgstr "Связаться с поддержкой"
+
+msgid "Send message"
+msgstr "Отправить сообщение"
+
+msgid "to contact support."
+msgstr "чтобы связаться с поддержкой."
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "In-app log of expenses, settlements, badges, and monthly reports."
+msgstr "Журнал уведомлений о расходах, расчётах, значках и отчётах."
+
+msgid "Mark all read"
+msgstr "Отметить все прочитанными"
+
+msgid "New"
+msgstr "Новое"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "All caught up"
+msgstr "Всё прочитано"
+
+msgid "You have no notifications yet."
+msgstr "У вас пока нет уведомлений."
+
+msgid "Browser notifications"
+msgstr "Уведомления браузера"
+
+msgid "Get alerts even when the app is closed. You choose when to turn this on; we never ask on page load."
+msgstr "Получайте оповещения даже при закрытой вкладке. Разрешение запрашивается только по вашему нажатию."
+
+msgid "Enable browser notifications"
+msgstr "Включить уведомления браузера"
+
+msgid "What to notify me about"
+msgstr "О чём уведомлять"
+
+msgid "Everything is always kept in your in-app notification center; these switches control browser (push) alerts."
+msgstr "Все уведомления сохраняются в приложении; эти настройки управляют push-оповещениями."
+
+msgid "No push alerts during quiet hours."
+msgstr "В тихие часы push-уведомления не приходят."
+
+msgid "Main menu"
+msgstr "Главное меню"
+
+msgid "Verified member"
+msgstr "Подтверждённый участник"
+
+msgid "Close menu"
+msgstr "Закрыть меню"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Groups"
+msgstr "Группы"
+
+msgid "All groups"
+msgstr "Все группы"
+
+msgid "Profile & identity"
+msgstr "Профиль и личность"
+
+msgid "Help & support"
+msgstr "Помощь и поддержка"
+
+msgid "Dark mode"
+msgstr "Тёмная тема"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "All reports"
+msgstr "Все отчёты"
+
+msgid "All figures shown in %(cur)s (group base currency). Original currencies are listed below."
+msgstr "Все суммы указаны в %(cur)s (основной валюте группы). Исходные валюты указаны ниже."
+
+msgid "Month"
+msgstr "Месяц"
+
+msgid "Previous month"
+msgstr "Предыдущий месяц"
+
+msgid "Next month"
+msgstr "Следующий месяц"
+
+msgid "Total spending"
+msgstr "Общие расходы"
+
+msgid "vs last month"
+msgstr "к прошлому месяцу"
+
+msgid "Your summary"
+msgstr "Ваша сводка"
+
+msgid "You paid"
+msgstr "Вы оплатили"
+
+msgid "Your share (owed)"
+msgstr "Ваша доля"
+
+msgid "Settlements paid"
+msgstr "Оплаченные расчёты"
+
+msgid "Settlements received"
+msgstr "Полученные расчёты"
+
+msgid "Net balance at month end"
+msgstr "Итоговый баланс на конец месяца"
+
+msgid "Spending by category"
+msgstr "Расходы по категориям"
+
+msgid "No expenses recorded this month."
+msgstr "За этот месяц расходов нет."
+
+msgid "Spending by member"
+msgstr "Расходы по участникам"
+
+msgid "Balances at month end"
+msgstr "Балансы на конец месяца"
+
+msgid "Largest expenses"
+msgstr "Крупнейшие расходы"
+
+msgid "Original"
+msgstr "Исходно"
+
+msgid "Settlements made"
+msgstr "Выполненные расчёты"
+
+msgid "No confirmed settlements this month."
+msgstr "За этот месяц нет подтверждённых расчётов."
+
+msgid "All expenses (detail view)"
+msgstr "Все расходы (подробно)"
+
+msgid "Generated automatically on the 1st of each month, and available anytime on demand."
+msgstr "Формируется автоматически 1-го числа каждого месяца и доступно в любое время."
+
+msgid "Personal monthly summary"
+msgstr "Личная месячная сводка"
+
+msgid "Consolidated view of your spending, shares, settlements, and balances across all groups."
+msgstr "Сводка ваших расходов, долей, расчётов и балансов по всем группам."
+
+msgid "Last month"
+msgstr "Прошлый месяц"
+
+msgid "This month"
+msgstr "Этот месяц"
+
+msgid "Group reports"
+msgstr "Отчёты по группам"
+
+msgid "Join or create a group to generate monthly reports."
+msgstr "Создайте или вступите в группу для просмотра отчётов."
+
+msgid "Personal report"
+msgstr "Личный отчёт"
+
+msgid "Summary of your activity across all groups."
+msgstr "Сводка вашей активности по всем группам."
+
+msgid "Totals in"
+msgstr "Итого в"
+
+msgid "By group"
+msgstr "По группам"
+
+msgid "Full group report"
+msgstr "Полный отчёт группы"
+
+msgid "Group total spending"
+msgstr "Общие расходы группы"
+
+msgid "Month-end balance"
+msgstr "Баланс на конец месяца"
+
+msgid "You are not in any group yet."
+msgstr "Вы пока не состоите ни в одной группе."

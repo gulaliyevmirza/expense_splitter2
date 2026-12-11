@@ -14,6 +14,9 @@ Configure via `cron` (least-privilege service user, BKP-8) or Celery Beat:
 # Daily payment reminders (throttled to max 1 per debt per 3 days, NOT-4)
 0 9 * * *  cd /app && ./venv/bin/python manage.py send_reminders
 
+# Daily recurring expenses check at 07:00
+0 7 * * *  cd /app && ./venv/bin/python manage.py run_recurring_expenses
+
 # Monthly reports on the 1st of each month at 06:00 (REP-1)
 0 6 1 * *  cd /app && ./venv/bin/python manage.py generate_monthly_reports
 

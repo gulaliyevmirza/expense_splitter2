@@ -33,6 +33,38 @@ class GroupAndHelpTests(BaseTest):
         self.client.post(url)
         self.assertTrue(Membership.objects.filter(group=self.group, user=self.member).exists())
 
+    def test_invite_qr_code_and_permissions(self):
+        qr_url = reverse("groups:invite_qr", args=[self.group.pk])
+        # Anonymous redirected
+        self.assertEqual(self.client.get(qr_url).status_code, 302)
+        # Non-member gets 404
+        self.client.force_login(self.member)
+        self.assertEqual(self.client.get(qr_url).status_code, 404)
+        # Non-admin member also gets 404
+        Membership.objects.create(group=self.group, user=self.member, role=Membership.MEMBER)
+        self.assertEqual(self.client.get(qr_url).status_code, 404)
+        # Admin gets crisp SVG with safe headers
+        self.client.force_login(self.admin)
+        resp = self.client.get(qr_url)
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp["Content-Type"], "image/svg+xml; charset=utf-8")
+        self.assertEqual(resp["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(resp["Cache-Control"], "no-store")
+        first_svg = resp.content.decode()
+        self.assertIn("<svg", first_svg)
+        self.assertIn("<path", first_svg)
+        # Download option sets attachment header
+        dl = self.client.get(qr_url + "?download=1")
+        self.assertEqual(dl.status_code, 200)
+        self.assertIn("attachment", dl["Content-Disposition"])
+        # Members page embeds the QR code
+        page = self.client.get(reverse("groups:members", args=[self.group.pk]))
+        self.assertContains(page, qr_url)
+        # Regenerating invite link produces a different QR code
+        self.client.post(reverse("groups:regenerate_link", args=[self.group.pk]))
+        second_svg = self.client.get(qr_url).content.decode()
+        self.assertNotEqual(first_svg, second_svg)
+
     def test_base_currency_locked_after_expense(self):
         self.client.force_login(self.admin)
         url = reverse("groups:settings", args=[self.group.pk])
@@ -73,3 +105,16 @@ class GroupAndHelpTests(BaseTest):
         self.assertEqual(resp.status_code, 200)
         self.admin.refresh_from_db()
         self.assertEqual(self.admin.theme, "dark")
+
+    def test_group_activity_feed_and_permissions(self):
+        services.create_expense(
+            self.group, self.admin, title="Coffee Run", amount=Decimal("15.00"), currency="AZN",
+            date=datetime.date.today(), payer=self.admin, category=default_category(), participants=[self.admin],
+        )
+        act_url = reverse("groups:activity", args=[self.group.pk])
+        self.client.force_login(self.member)
+        self.assertEqual(self.client.get(act_url).status_code, 404)
+        self.client.force_login(self.admin)
+        r = self.client.get(act_url)
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Coffee Run")

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Recurring expenses" %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'groups:detail' group.pk %}">{% icon "arrow-left" "ico-sm" %} {{ group.name }}</a>
+<div class="page-head">
+  <div>
+    <h1>{% trans "Recurring expenses" %}</h1>
+    <p class="page-sub">{% trans "Automate regular bills like rent, utilities, and subscriptions." %}</p>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h2>{% trans "Active & paused schedules" %}</h2>
+    {% if items %}
+    <div class="flow-list">
+      {% for r in items %}
+      <div class="flow-row">
+        <div>
+          <div class="row mb-1">
+            <strong>{{ r.title }}</strong>
+            <span class="pill">{{ r.get_frequency_display }}</span>
+            {% if r.active %}<span class="pill success">{% trans "Active" %}</span>{% else %}<span class="pill warn">{% trans "Paused" %}</span>{% endif %}
+          </div>
+          <div class="muted small amount">{{ r.amount|floatformat:2 }} {{ r.currency }} · {% trans "Paid by" %} {{ r.payer.display_name }} · {% trans "Next" %}: {{ r.next_run }}</div>
+        </div>
+        {% if r.can_manage and not group.archived %}
+        <form method="post" action="{% url 'expenses:recurring_action' r.pk %}" class="row">{% csrf_token %}
+          <button class="btn small" name="action" value="run_now" title="{% trans 'Generate now' %}">{% icon "play" "ico-sm" %} {% trans "Run now" %}</button>
+          <button class="btn secondary small" name="action" value="toggle">{% if r.active %}{% icon "pause" "ico-sm" %} {% trans "Pause" %}{% else %}{% icon "play" "ico-sm" %} {% trans "Resume" %}{% endif %}</button>
+          <button class="btn danger small" name="action" value="delete" aria-label="{% trans 'Delete' %}">{% icon "trash" "ico-sm" %}</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <span class="kpi-icon">{% icon "calendar" "ico-lg" %}</span>
+      <p class="small">{% trans "No recurring expenses scheduled yet." %}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if not group.archived %}
+  <div class="card">
+    <h2>{% trans "Schedule new recurring expense" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "partials/form_fields.html" %}
+      <button class="btn" type="submit">{% icon "plus" "ico-sm" %} {% trans "Create schedule" %}</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

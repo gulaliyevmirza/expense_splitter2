@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Activity feed" %} · {{ group.name }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'groups:detail' group.pk %}">{% icon "arrow-left" "ico-sm" %} {{ group.name }}</a>
+<div class="page-head">
+  <div>
+    <h1>{% trans "Group activity" %}</h1>
+    <p class="page-sub">{{ group.name }} · {% trans "Recent expenses, settlements, comments, and member updates." %}</p>
+  </div>
+</div>
+
+<div class="card">
+  {% if events %}
+  <div class="timeline">
+    {% for ev in events %}
+    <div class="timeline-item">
+      <span class="timeline-icon">{% icon ev.icon "ico-sm" %}</span>
+      <div class="grow">
+        <div class="row between">
+          <span class="pill">{{ ev.kind }}</span>
+          <span class="muted xs amount">{{ ev.at }}</span>
+        </div>
+        <div class="mt-1 small">
+          {% if ev.url %}<a href="{{ ev.url }}">{{ ev.text }}</a>{% else %}{{ ev.text }}{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="kpi-icon">{% icon "activity" "ico-lg" %}</span>
+    <p class="small">{% trans "No activity recorded in this group yet." %}</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

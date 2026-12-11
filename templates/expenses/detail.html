@@ -5,7 +5,10 @@
 <a class="back-link" href="{% url 'groups:detail' group.pk %}">{% icon "arrow-left" "ico-sm" %} {{ group.name }}</a>
 <div class="page-head">
   <div>
-    <h1>{{ expense.title }}</h1>
+    <div class="row mb-1">
+      <h1>{{ expense.title }}</h1>
+      <span class="pill">{{ expense.get_split_type_display }}</span>
+    </div>
     <p class="page-sub">{{ expense.date }} · {% blocktrans with payer=expense.payer.display_name %}Paid by {{ payer }}{% endblocktrans %}</p>
   </div>
   {% if can_edit and not group.archived %}
@@ -27,6 +30,7 @@
       </dd>
       {% endif %}
       <dt>{% trans "Category" %}</dt><dd><span class="cat-badge cat-c{{ expense.category.color }}">{% icon expense.category.icon "ico-sm" %} {{ expense.category.name }}</span></dd>
+      <dt>{% trans "Split method" %}</dt><dd>{{ expense.get_split_type_display }}</dd>
       <dt>{% trans "Paid by" %}</dt><dd>{{ expense.payer.display_name }}</dd>
       {% if expense.note %}<dt>{% trans "Note" %}</dt><dd>{{ expense.note }}</dd>{% endif %}
     </dl>
@@ -36,11 +40,41 @@
     {% endif %}
   </div>
   <div class="card">
-    <h2>{% trans "Equal split shares" %} ({{ group.base_currency }})</h2>
+    <h2>{% trans "Shares" %} ({{ group.base_currency }})</h2>
     <table><thead><tr><th>{% trans "Participant" %}</th><th class="right">{% trans "Share" %}</th></tr></thead><tbody>
       {% for s in shares %}<tr><td>{{ s.user.display_name }}</td><td class="right amount">{{ s.share_base|floatformat:2 }} {{ group.base_currency }}</td></tr>{% endfor %}
     </tbody></table>
   </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>{% icon "message-square" "ico-sm" %} {% trans "Comments" %}</h2>
+    <span class="pill">{{ comments|length }}</span>
+  </div>
+  <div class="stack mb-2">
+    {% for c in comments %}
+    <div class="comment-item">
+      <div class="row between mb-1">
+        <div class="member-cell">
+          <img class="avatar sm" src="{% url 'accounts:avatar' c.author.pk %}" alt="">
+          <strong>{{ c.author.display_name }}</strong>
+          <span class="muted xs">{{ c.created_at }}</span>
+        </div>
+        {% if c.can_delete %}
+        <form method="post" action="{% url 'expenses:comment_delete' c.pk %}">{% csrf_token %}<button class="btn ghost small" type="submit" aria-label="{% trans 'Delete comment' %}">{% icon "trash" "ico-sm" %}</button></form>
+        {% endif %}
+      </div>
+      <p class="text-2 small">{{ c.body }}</p>
+    </div>
+    {% empty %}<p class="muted small">{% trans "No comments yet." %}</p>{% endfor %}
+  </div>
+  {% if not group.archived %}
+  <form method="post" action="{% url 'expenses:comment_add' expense.pk %}" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" with form=comment_form %}
+    <button class="btn small" type="submit">{% icon "message-square" "ico-sm" %} {% trans "Post comment" %}</button>
+  </form>
+  {% endif %}
 </div>
 
 <div class="card">

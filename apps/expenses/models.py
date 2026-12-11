@@ -35,10 +35,18 @@ def receipt_path(instance, filename):
 
 
 class Expense(models.Model):
+    SPLIT_EQUAL, SPLIT_EXACT, SPLIT_PERCENT = "equal", "exact", "percentage"
+    SPLIT_TYPES = [
+        (SPLIT_EQUAL, "Equal"),
+        (SPLIT_EXACT, "Exact amounts"),
+        (SPLIT_PERCENT, "Percentages"),
+    ]
+
     group = models.ForeignKey("groups.Group", on_delete=models.CASCADE, related_name="expenses")
     title = models.CharField(max_length=120)
     amount = models.DecimalField(max_digits=14, decimal_places=2)  # in `currency`
     currency = models.CharField(max_length=3)
+    split_type = models.CharField(max_length=12, choices=SPLIT_TYPES, default=SPLIT_EQUAL)
     date = models.DateField()
     payer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="paid_expenses")
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="expenses")
@@ -92,3 +100,41 @@ class Settlement(models.Model):
 
     class Meta:
         ordering = ["-date", "-id"]
+
+
+class ExpenseComment(models.Model):
+    expense = models.ForeignKey(Expense, on_delete=models.CASCADE, related_name="comments")
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="expense_comments")
+    body = models.TextField(max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+
+class RecurringExpense(models.Model):
+    WEEKLY, MONTHLY, YEARLY = "weekly", "monthly", "yearly"
+    FREQUENCIES = [(WEEKLY, "Weekly"), (MONTHLY, "Monthly"), (YEARLY, "Yearly")]
+
+    group = models.ForeignKey("groups.Group", on_delete=models.CASCADE, related_name="recurring_expenses")
+    title = models.CharField(max_length=120)
+    amount = models.DecimalField(max_digits=14, decimal_places=2)
+    currency = models.CharField(max_length=3)
+    payer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="recurring_payer")
+    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="recurring_expenses")
+    participants = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name="recurring_participations")
+    note = models.CharField(max_length=500, blank=True)
+    frequency = models.CharField(max_length=10, choices=FREQUENCIES, default=MONTHLY)
+    next_run = models.DateField(db_index=True)
+    last_run = models.DateField(null=True, blank=True)
+    active = models.BooleanField(default=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="created_recurring"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-active", "next_run", "id"]
+
+    def __str__(self):
+        return f"{self.title} ({self.get_frequency_display()})"

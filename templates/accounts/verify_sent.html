@@ -1,10 +1,24 @@
 {% extends "base.html" %}
-{% load i18n %}
-{% block title %}{% trans "Check your inbox" %}{% endblock %}
+{% load i18n icons %}
+{% block title %}{% trans "Verify your email" %}{% endblock %}
 {% block content %}
 <div class="card auth">
-  <h1>{% trans "Check your inbox" %}</h1>
-  <p>{% trans "We sent a verification link to your Gmail address. It expires in 24 hours. You can log in once your email is verified." %}</p>
-  <p><a href="{% url 'accounts:resend_verification' %}">{% trans "Resend the link" %}</a></p>
+  <div class="auth-brand">
+    <span class="brand-mark">{% icon "mail" %}</span>
+    <div>
+      <h1 class="mb-1">{% trans "Check your Gmail" %}</h1>
+      <p class="muted small">{% trans "Enter the 6-digit code we sent you, or click the verification link in your inbox." %}</p>
+    </div>
+  </div>
+  {% if is_console_email %}
+  <div class="msg warning mb-2">
+    {% trans "Local console email mode is active because EMAIL_HOST_USER and EMAIL_HOST_PASSWORD are empty in .env. Add your Gmail + Google App Password in .env and restart the server to send real emails." %}
+  </div>
+  {% endif %}
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn lg" type="submit">{% icon "check" "ico-sm" %} {% trans "Verify account" %}</button>
+  </form>
+  <p class="small mt-2 muted">{% trans "Didn't receive it? Check Spam or" %} <a href="{% url 'accounts:resend_verification' %}">{% trans "resend the code & link" %}</a>.</p>
 </div>
 {% endblock %}

@@ -4,12 +4,13 @@ from django.db import models
 
 class Notification(models.Model):
     BADGE, GROUP_ADDED, EXPENSE_NEW, EXPENSE_EDITED, EXPENSE_DELETED = "badge", "group_added", "expense_new", "expense_edited", "expense_deleted"
-    SETTLE_REQ, SETTLE_CONF, REMINDER, REPORT = "settlement_requested", "settlement_confirmed", "reminder", "report_ready"
+    SETTLE_REQ, SETTLE_CONF, REMINDER, REPORT, COMMENT = "settlement_requested", "settlement_confirmed", "reminder", "report_ready", "expense_comment"
     KINDS = [
         (GROUP_ADDED, "Added to a group"),
         (EXPENSE_NEW, "New expense involving me"),
         (EXPENSE_EDITED, "Expense edited"),
         (EXPENSE_DELETED, "Expense deleted"),
+        (COMMENT, "New comment on an expense"),
         (SETTLE_REQ, "Settlement requested"),
         (SETTLE_CONF, "Settlement confirmed"),
         (REMINDER, "Payment reminder"),

@@ -17,6 +17,8 @@
     <a class="btn secondary" href="{% url 'expenses:settlement_add' group.pk %}">{% icon "repeat" "ico-sm" %} {% trans "Record settlement" %}</a>
     {% endif %}
     <a class="btn secondary" href="{% url 'groups:members' group.pk %}">{% icon "users" "ico-sm" %} {% trans "Members" %}</a>
+    <a class="btn secondary" href="{% url 'expenses:recurring_list' group.pk %}">{% icon "calendar" "ico-sm" %} {% trans "Recurring" %}</a>
+    <a class="icon-btn" href="{% url 'groups:activity' group.pk %}" title="{% trans 'Activity feed' %}" aria-label="{% trans 'Activity feed' %}">{% icon "activity" %}</a>
     <a class="icon-btn" href="{% url 'gamification:leaderboard' %}?group={{ group.pk }}" title="{% trans 'Group leaderboard' %}" aria-label="{% trans 'Group leaderboard' %}">{% icon "trophy" %}</a>
     {% if membership.is_admin %}<a class="btn secondary" href="{% url 'groups:settings' group.pk %}">{% icon "settings" "ico-sm" %} {% trans "Settings" %}</a>{% endif %}
   </div>
