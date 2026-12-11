@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Group settings" %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'groups:detail' group.pk %}">{% icon "arrow-left" "ico-sm" %} {{ group.name }}</a>
+<div class="page-head">
+  <div>
+    <h1>{% trans "Group settings" %}</h1>
+    <p class="page-sub">{% trans "Update group details, custom categories, and archive status." %}</p>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card"><h2>{% trans "Details" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "partials/form_fields.html" %}
+      <p class="help">{% trans "The base currency can only be changed while the group has no expenses." %}</p>
+      <button class="btn" type="submit">{% trans "Save changes" %}</button>
+    </form>
+  </div>
+  <div class="card"><h2>{% trans "Custom categories" %}</h2>
+    <div class="stack mb-2">
+      {% for c in custom_categories %}
+      <form method="post" action="{% url 'groups:categories' group.pk %}" class="row">{% csrf_token %}
+        <input type="hidden" name="category_id" value="{{ c.pk }}">
+        <span class="cat-badge cat-c{{ c.color }}">{% icon c.icon "ico-sm" %}</span>
+        <input class="input grow" name="name" value="{{ c.name }}" aria-label="{% trans 'Category name' %}">
+        <button class="btn small" name="action" value="rename">{% trans "Rename" %}</button>
+        <button class="btn secondary small" name="action" value="toggle">{% if c.hidden %}{% trans "Show" %}{% else %}{% trans "Hide" %}{% endif %}</button>
+      </form>
+      {% empty %}<p class="muted small">{% trans "No custom categories added yet." %}</p>{% endfor %}
+    </div>
+    <h3>{% trans "Add custom category" %}</h3>
+    <form method="post" action="{% url 'groups:categories' group.pk %}">{% csrf_token %}<input type="hidden" name="action" value="add">
+      {% include "partials/form_fields.html" with form=category_form %}
+      <button class="btn" type="submit">{% icon "plus" "ico-sm" %} {% trans "Add category" %}</button>
+    </form>
+  </div>
+</div>
+<div class="card"><h2>{% trans "Archive & delete" %}</h2>
+  <div class="row">
+    {% if group.archived %}
+    <form method="post" action="{% url 'groups:archive' group.pk %}">{% csrf_token %}<button class="btn secondary">{% trans "Restore group" %}</button></form>
+    {% elif can_archive %}
+    <form method="post" action="{% url 'groups:archive' group.pk %}">{% csrf_token %}<button class="btn secondary">{% icon "archive" "ico-sm" %} {% trans "Archive group" %}</button></form>
+    {% else %}<span class="muted small">{% trans "Archiving becomes available once all balances are settled." %}</span>{% endif %}
+    <a class="btn danger" href="{% url 'groups:delete' group.pk %}">{% icon "trash" "ico-sm" %} {% trans "Delete group" %}</a>
+  </div>
+</div>
+{% endblock %}

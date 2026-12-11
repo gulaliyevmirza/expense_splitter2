@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Notification preferences" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Notification preferences" %}</h1>
+<div class="card"><h2>{% trans "Browser notifications" %}</h2>
+  <p class="muted">{% trans "Get alerts even when the app is closed. You choose when to turn this on; we never ask on page load." %}</p>
+  <button id="push-toggle" class="btn" type="button" data-key="{{ vapid_public_key }}" data-sub="{% url 'notifications:push_subscribe' %}" data-unsub="{% url 'notifications:push_unsubscribe' %}">{% trans "Enable browser notifications" %}</button>
+  <p id="push-status" class="small muted" role="status"></p>
+</div>
+<div class="card"><h2>{% trans "What to notify me about" %}</h2>
+  <form method="post" novalidate>{% csrf_token %}
+    <div class="field"><fieldset><legend>{{ form.enabled.label }}</legend>{{ form.enabled }}</fieldset>
+      <p class="help">{% trans "Everything is always kept in your in-app notification center; these switches control browser (push) alerts." %}</p></div>
+    <div class="grid grid-2">{% include "partials/field.html" with field=form.quiet_start %}{% include "partials/field.html" with field=form.quiet_end %}</div>
+    <p class="help">{% trans "No push alerts during quiet hours." %}</p>
+    <button class="btn" type="submit">{% trans "Save" %}</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/push.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Sign up" %}{% endblock %}
+{% block content %}
+<div class="card auth">
+  <div class="auth-brand">
+    <span class="brand-mark">{% icon "logo" %}</span>
+    <div>
+      <h1 class="mb-1">{% trans "Create account" %}</h1>
+      <p class="muted small">{% trans "Register with your Gmail and national FIN." %}</p>
+    </div>
+  </div>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn lg" type="submit">{% trans "Create account" %}</button>
+  </form>
+  <p class="small muted mt-2"><a href="{% url 'core:privacy' %}" target="_blank" rel="noopener">{% trans "Privacy Policy" %}</a> · <a href="{% url 'core:terms' %}" target="_blank" rel="noopener">{% trans "Terms of Service" %}</a></p>
+  <p class="small muted">{% trans "Already registered?" %} <a href="{% url 'accounts:login' %}">{% trans "Log in" %}</a></p>
+</div>
+{% endblock %}

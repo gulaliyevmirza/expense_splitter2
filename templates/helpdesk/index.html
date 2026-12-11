@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Help" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Help center" %}</h1>
+    <p class="page-sub">{% trans "Answers to common questions, step-by-step guides, glossary, and direct support." %}</p>
+  </div>
+</div>
+
+<div class="card"><h2>{% trans "Frequently asked questions" %}</h2>
+  {% for q, a in faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+<div class="grid grid-2">
+  <div class="card"><h2>{% trans "How-to guides" %}</h2>{% for t, d in guides %}<h3 class="mt-2">{{ t }}</h3><p class="muted small">{{ d }}</p>{% endfor %}</div>
+  <div class="card"><h2>{% trans "Glossary" %}</h2><dl>{% for t, d in glossary %}<dt>{{ t }}</dt><dd class="text-2 small">{{ d }}</dd>{% endfor %}</dl></div>
+</div>
+<div class="card"><h2>{% trans "Contact support" %}</h2>
+  {% if user.is_authenticated %}
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn" type="submit">{% icon "mail" "ico-sm" %} {% trans "Send message" %}</button>
+  </form>
+  {% else %}<p class="muted small"><a href="{% url 'accounts:login' %}">{% trans "Log in" %}</a> {% trans "to contact support." %}</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Check your inbox" %}{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h1>{% trans "Check your inbox" %}</h1>
+  <p>{% trans "We sent a verification link to your Gmail address. It expires in 24 hours. You can log in once your email is verified." %}</p>
+  <p><a href="{% url 'accounts:resend_verification' %}">{% trans "Resend the link" %}</a></p>
+</div>
+{% endblock %}

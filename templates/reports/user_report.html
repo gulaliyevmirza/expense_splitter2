@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Personal report" %} — {{ month_name }}{% endblock %}
+{% block content %}
+<a class="back-link no-print" href="{% url 'reports:index' %}">{% icon "arrow-left" "ico-sm" %} {% trans "All reports" %}</a>
+<div class="page-head">
+  <div>
+    <h1>{% trans "Personal report" %} · {{ month_name }}</h1>
+    <p class="page-sub">{% trans "Summary of your activity across all groups." %}</p>
+  </div>
+  <div class="row no-print">
+    <a class="btn secondary small" href="{% url 'reports:user_csv' year month %}">{% icon "download" "ico-sm" %} CSV</a>
+    <a class="btn secondary small" href="{% url 'reports:user_pdf' year month %}">{% icon "download" "ico-sm" %} PDF</a>
+  </div>
+</div>
+
+<nav class="tabs no-print" aria-label="{% trans 'Month' %}">
+  <a href="{% url 'reports:user' prev.0 prev.1 %}">{% icon "arrow-left" "ico-sm" %} {% trans "Previous month" %}</a>
+  <a href="{% url 'reports:user' next.0 next.1 %}">{% trans "Next month" %} {% icon "arrow-right" "ico-sm" %}</a>
+</nav>
+
+{% if totals %}
+<div class="grid grid-2 mb-2">
+  {% for cur, t in totals %}
+  <div class="card">
+    <h2>{% trans "Totals in" %} {{ cur }}</h2>
+    <table><tbody>
+      <tr><td>{% trans "You paid" %}</td><td class="right amount">{{ t.paid|floatformat:2 }} {{ cur }}</td></tr>
+      <tr><td>{% trans "Your share (owed)" %}</td><td class="right amount">{{ t.owed|floatformat:2 }} {{ cur }}</td></tr>
+      <tr><td>{% trans "Settlements paid" %}</td><td class="right amount">{{ t.settled_out|floatformat:2 }} {{ cur }}</td></tr>
+      <tr><td>{% trans "Settlements received" %}</td><td class="right amount">{{ t.settled_in|floatformat:2 }} {{ cur }}</td></tr>
+      <tr><td><strong>{% trans "Net balance at month end" %}</strong></td><td class="right amount {% if t.balance_end > 0 %}pos{% elif t.balance_end < 0 %}neg{% endif %}"><strong>{{ t.balance_end|floatformat:2 }} {{ cur }}</strong></td></tr>
+    </tbody></table>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="section-head"><h2>{% trans "By group" %}</h2></div>
+{% for g in groups %}
+<div class="card">
+  <div class="row between mb-1">
+    <div class="row"><h3><a href="{% url 'reports:group' g.group.pk year month %}">{{ g.group.name }}</a></h3> <span class="pill">{{ g.group.base_currency }}</span></div>
+    <a class="btn secondary small no-print" href="{% url 'reports:group' g.group.pk year month %}">{% trans "Full group report" %}</a>
+  </div>
+  <div class="table-wrap"><table><tbody>
+    <tr><td>{% trans "Group total spending" %}</td><td class="right amount">{{ g.total_group|floatformat:2 }} {{ g.group.base_currency }}</td></tr>
+    <tr><td>{% trans "You paid" %}</td><td class="right amount">{{ g.me.paid|floatformat:2 }} {{ g.group.base_currency }}</td></tr>
+    <tr><td>{% trans "Your share (owed)" %}</td><td class="right amount">{{ g.me.owed|floatformat:2 }} {{ g.group.base_currency }}</td></tr>
+    <tr><td><strong>{% trans "Month-end balance" %}</strong></td><td class="right amount {% if g.me.balance_end > 0 %}pos{% elif g.me.balance_end < 0 %}neg{% endif %}"><strong>{{ g.me.balance_end|floatformat:2 }} {{ g.group.base_currency }}</strong></td></tr>
+  </tbody></table></div>
+</div>
+{% empty %}<div class="card"><p class="muted">{% trans "You are not in any group yet." %}</p></div>{% endfor %}
+{% endblock %}

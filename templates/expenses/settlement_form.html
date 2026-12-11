@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Record settlement" %}{% endblock %}
+{% block content %}
+<div class="card auth"><h1>{% trans "Record a settlement" %}</h1>
+  <p class="muted">{% trans "The recipient must confirm before balances change." %}</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn" type="submit">{% trans "Record" %}</button> <a class="btn secondary" href="{% url 'groups:detail' group.pk %}">{% trans "Cancel" %}</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card auth"><h1>{{ title }}</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "partials/form_fields.html" %}
+    <button class="btn" type="submit">{% trans "Save" %}</button>
+  </form>
+</div>
+{% endblock %}

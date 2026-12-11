@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Delete account" %}{% endblock %}
+{% block content %}
+<div class="card auth"><h1>{% trans "Delete account" %}</h1>
+  {% if blocked %}
+    <p class="msg warning">{% trans "You still have an unsettled balance in one or more groups. Settle up first, then delete your account." %}</p>
+    <a class="btn" href="{% url 'groups:list' %}">{% trans "Go to my groups" %}</a>
+  {% else %}
+    <p>{% trans "This removes your personal details (name, FIN, email, picture). Expenses other members still need are kept, and you will appear as “Deleted user”. This cannot be undone." %}</p>
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "partials/form_fields.html" %}
+      <button class="btn danger" type="submit">{% trans "Permanently delete my account" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

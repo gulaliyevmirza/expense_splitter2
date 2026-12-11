@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Notifications" %}</h1>
+    <p class="page-sub">{% trans "In-app log of expenses, settlements, badges, and monthly reports." %}</p>
+  </div>
+  <div class="row">
+    <form method="post" action="{% url 'notifications:mark_all_read' %}">{% csrf_token %}<button class="btn secondary small">{% icon "check" "ico-sm" %} {% trans "Mark all read" %}</button></form>
+    <a class="btn secondary small" href="{% url 'notifications:preferences' %}">{% icon "settings" "ico-sm" %} {% trans "Preferences" %}</a>
+  </div>
+</div>
+
+{% for n in notifications %}
+<div class="card notif {% if not n.read %}unread{% endif %}">
+  <div class="row between mb-1">
+    <strong>{{ n.title }}</strong>
+    {% if not n.read %}<span class="pill primary">{% trans "New" %}</span>{% endif %}
+  </div>
+  {% if n.body %}<p class="text-2 small">{{ n.body }}</p>{% endif %}
+  <div class="muted xs">{{ n.created_at }}{% if n.url %} · <a href="{% url 'notifications:open' n.pk %}">{% trans "Open" %}</a>{% endif %}</div>
+</div>
+{% empty %}
+<div class="card empty-state">
+  <span class="kpi-icon">{% icon "bell" "ico-lg" %}</span>
+  <h3>{% trans "All caught up" %}</h3>
+  <p class="small">{% trans "You have no notifications yet." %}</p>
+</div>
+{% endfor %}
+{% endblock %}

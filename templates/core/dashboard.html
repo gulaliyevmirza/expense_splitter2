@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% blocktrans with name=user.username %}Welcome back, {{ name }}{% endblocktrans %}</h1>
+    <p class="page-sub">{% trans "Track balances, confirm settlements, and review your shared groups." %}</p>
+  </div>
+  <a class="btn" href="{% url 'groups:create' %}">{% icon "plus" "ico-sm" %} {% trans "New group" %}</a>
+</div>
+
+{% if invitations %}
+<div class="card">
+  <div class="card-header">
+    <h2>{% trans "Pending invitations" %}</h2>
+    <a class="btn secondary small" href="{% url 'groups:list' %}">{% trans "Review all" %}</a>
+  </div>
+  <p class="muted small">{% blocktrans count n=invitations|length %}You have {{ n }} pending group invitation waiting for your response.{% plural %}You have {{ n }} pending group invitations waiting for your response.{% endblocktrans %}</p>
+</div>
+{% endif %}
+
+{% if pending_in %}
+<div class="card">
+  <div class="card-header"><h2>{% trans "Payments waiting for your confirmation" %}</h2></div>
+  <div class="flow-list">
+    {% for s in pending_in %}
+    <div class="flow-row">
+      <div class="flow-party">
+        <strong>{{ s.from_user.display_name }}</strong>
+        <span class="flow-arrow">{% icon "arrow-right" "ico-sm" %}</span>
+        <strong>{% trans "you" %}</strong>
+        <span class="pill primary amount">{{ s.amount|floatformat:2 }} {{ s.currency }}</span>
+        <span class="muted small">{{ s.group.name }}</span>
+      </div>
+      <a class="btn small" href="{% url 'groups:detail' s.group_id %}">{% trans "Review" %}</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="section-head">
+  <h2>{% trans "Your groups" %}</h2>
+  <span class="muted small">{{ rows|length }} {% trans "active" %}</span>
+</div>
+
+{% if rows %}
+<div class="grid grid-2">
+  {% for r in rows %}
+  <a class="card group-card" href="{% url 'groups:detail' r.group.pk %}">
+    <div class="group-card-top">
+      <div>
+        <h3>{{ r.group.name }}</h3>
+        {% if r.group.description %}<p class="muted small">{{ r.group.description }}</p>{% endif %}
+      </div>
+      <div class="row">
+        <span class="pill">{{ r.group.base_currency }}</span>
+        {% if r.group.archived %}<span class="pill warn">{% trans "Archived" %}</span>{% endif %}
+      </div>
+    </div>
+    <div class="group-card-bal">
+      <div>
+        <div class="muted xs">{% trans "Your balance" %}</div>
+        <div class="stat amount {% if r.balance > 0 %}pos{% elif r.balance < 0 %}neg{% endif %}">{% if r.balance > 0 %}+{% endif %}{{ r.balance|floatformat:2 }} {{ r.group.base_currency }}</div>
+      </div>
+      {% if r.balance > 0 %}<span class="pill success">{% trans "You are owed" %}</span>
+      {% elif r.balance < 0 %}<span class="pill danger">{% trans "You owe" %}</span>
+      {% else %}<span class="pill">{% trans "Settled" %}</span>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty-state">
+  <span class="kpi-icon">{% icon "users" "ico-lg" %}</span>
+  <h3>{% trans "No groups yet" %}</h3>
+  <p class="small">{% trans "Create your first group or open an invite link from a friend to get started." %}</p>
+  <p class="mt-2"><a class="btn" href="{% url 'groups:create' %}">{% icon "plus" "ico-sm" %} {% trans "Create group" %}</a></p>
+</div>
+{% endif %}
+{% endblock %}

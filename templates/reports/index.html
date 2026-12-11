@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Monthly reports" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Monthly reports" %}</h1>
+    <p class="page-sub">{% trans "Generated automatically on the 1st of each month, and available anytime on demand." %}</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row between">
+    <div>
+      <h2>{% trans "Personal monthly summary" %}</h2>
+      <p class="muted small">{% trans "Consolidated view of your spending, shares, settlements, and balances across all groups." %}</p>
+    </div>
+    <div class="row">
+      <a class="btn small" href="{% url 'reports:user' year month %}">{% icon "bar-chart" "ico-sm" %} {% trans "Last month" %}</a>
+      <a class="btn secondary small" href="{% url 'reports:user' cur_year cur_month %}">{% trans "This month" %}</a>
+    </div>
+  </div>
+</div>
+
+<div class="section-head"><h2>{% trans "Group reports" %}</h2></div>
+<div class="grid grid-2">
+  {% for m in memberships %}
+  <div class="card">
+    <div class="row between mb-1">
+      <h3>{{ m.group.name }}</h3>
+      <span class="pill">{{ m.group.base_currency }}</span>
+    </div>
+    <div class="row mt-2">
+      <a class="btn small" href="{% url 'reports:group' m.group.pk year month %}">{% trans "Last month" %}</a>
+      <a class="btn secondary small" href="{% url 'reports:group' m.group.pk cur_year cur_month %}">{% trans "This month" %}</a>
+    </div>
+  </div>
+  {% empty %}
+  <div class="card empty-state">
+    <span class="kpi-icon">{% icon "bar-chart" "ico-lg" %}</span>
+    <p class="small">{% trans "Join or create a group to generate monthly reports." %}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block content %}
+<section class="hero-grid">
+  <div>
+    <div class="hero-eyebrow">{% icon "shield" "ico-sm" %} {% trans "Verified shared expense ledger" %}</div>
+    <h1 class="hero-title">{% trans "Split group costs cleanly. Settle with confidence." %}</h1>
+    <p class="hero-lead">{% trans "Record shared expenses in under 30 seconds, convert multi-currency receipts automatically with frozen rates, and settle up in the fewest possible transfers." %}</p>
+    <div class="row">
+      <a class="btn lg" href="{% url 'accounts:register' %}">{% trans "Get started" %} {% icon "arrow-right" "ico-sm" %}</a>
+      <a class="btn secondary lg" href="{% url 'accounts:login' %}">{% trans "Log in" %}</a>
+    </div>
+    <div class="hero-trust">
+      <span>{% icon "check-circle" "ico-sm" %} {% trans "Exact cent-level splits" %}</span>
+      <span>{% icon "globe" "ico-sm" %} {% trans "CBAR & live FX rates" %}</span>
+      <span>{% icon "lock" "ico-sm" %} {% trans "Encrypted identity protection" %}</span>
+    </div>
+  </div>
+  <div class="preview-card" aria-hidden="true">
+    <div class="preview-head">
+      <div>
+        <strong>Baku Weekend</strong>
+        <div class="muted xs">4 members · Base currency AZN</div>
+      </div>
+      <span class="pill primary">Live balance</span>
+    </div>
+    <div class="preview-item">
+      <div><strong>Old City Dinner</strong><div class="muted xs">Paid by Aysel · Food &amp; Dining</div></div>
+      <div class="right amount"><strong>100.00 AZN</strong></div>
+    </div>
+    <div class="preview-item">
+      <div><strong>Airport Transfer</strong><div class="muted xs">Paid by Rustam · 20.00 EUR locked</div></div>
+      <div class="right amount"><strong>36.96 AZN</strong></div>
+    </div>
+    <div class="preview-item">
+      <div><strong>Hotel Deposit</strong><div class="muted xs">Paid by Leyla · Accommodation</div></div>
+      <div class="right amount"><strong>240.00 AZN</strong></div>
+    </div>
+    <div class="preview-settle">
+      <span>Suggested: Rustam → Leyla</span>
+      <span class="amount">57.28 AZN</span>
+    </div>
+  </div>
+</section>
+
+<section class="grid grid-4">
+  <div class="card feature-card">
+    <span class="feature-icon">{% icon "users" %}</span>
+    <h3>{% trans "Structured groups" %}</h3>
+    <p class="muted small">{% trans "Organize roommates, trips, and office lunches with invite links, clear admin controls, and immutable identity." %}</p>
+  </div>
+  <div class="card feature-card">
+    <span class="feature-icon">{% icon "globe" %}</span>
+    <h3>{% trans "Multi-currency FX" %}</h3>
+    <p class="muted small">{% trans "Record expenses in 20+ currencies. Exchange rates are frozen at creation so historical balances never shift." %}</p>
+  </div>
+  <div class="card feature-card">
+    <span class="feature-icon">{% icon "bar-chart" %}</span>
+    <h3>{% trans "Monthly statements" %}</h3>
+    <p class="muted small">{% trans "Automatic monthly summaries per group and per user with category breakdowns, trends, PDF, and CSV exports." %}</p>
+  </div>
+  <div class="card feature-card">
+    <span class="feature-icon">{% icon "trophy" %}</span>
+    <h3>{% trans "Prompt-payer rewards" %}</h3>
+    <p class="muted small">{% trans "Earn leaderboard points and unlock achievement badges for confirming repayments quickly." %}</p>
+  </div>
+</section>
+
+<section class="steps-strip">
+  <div class="section-head"><h2>{% trans "How it works" %}</h2></div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="step-num">1</div>
+      <h3>{% trans "Create a group" %}</h3>
+      <p class="muted small">{% trans "Choose your base currency and invite members via secure invite link or username." %}</p>
+    </div>
+    <div class="card">
+      <div class="step-num">2</div>
+      <h3>{% trans "Log shared costs" %}</h3>
+      <p class="muted small">{% trans "Enter the amount in any currency. Shares split equally to the exact cent with instant preview." %}</p>
+    </div>
+    <div class="card">
+      <div class="step-num">3</div>
+      <h3>{% trans "Confirm & settle" %}</h3>
+      <p class="muted small">{% trans "Follow the minimized repayment plan. Balances update once the recipient confirms payment." %}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

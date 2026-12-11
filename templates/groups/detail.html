@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{{ group.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="row mb-1">
+      <h1>{{ group.name }}</h1>
+      <span class="pill">{{ group.base_currency }}</span>
+      {% if group.archived %}<span class="pill warn">{% icon "archive" "ico-sm" %} {% trans "Archived (read-only)" %}</span>{% endif %}
+    </div>
+    {% if group.description %}<p class="page-sub">{{ group.description }}</p>{% endif %}
+  </div>
+  <div class="row">
+    {% if not group.archived %}
+    <a class="btn" href="{% url 'expenses:add' group.pk %}">{% icon "plus" "ico-sm" %} {% trans "Add expense" %}</a>
+    <a class="btn secondary" href="{% url 'expenses:settlement_add' group.pk %}">{% icon "repeat" "ico-sm" %} {% trans "Record settlement" %}</a>
+    {% endif %}
+    <a class="btn secondary" href="{% url 'groups:members' group.pk %}">{% icon "users" "ico-sm" %} {% trans "Members" %}</a>
+    <a class="icon-btn" href="{% url 'gamification:leaderboard' %}?group={{ group.pk }}" title="{% trans 'Group leaderboard' %}" aria-label="{% trans 'Group leaderboard' %}">{% icon "trophy" %}</a>
+    {% if membership.is_admin %}<a class="btn secondary" href="{% url 'groups:settings' group.pk %}">{% icon "settings" "ico-sm" %} {% trans "Settings" %}</a>{% endif %}
+  </div>
+</div>
+
+<div class="grid grid-2 mb-2">
+  <div class="card kpi-card">
+    <div>
+      <div class="kpi-label">{% trans "Total group spend" %}</div>
+      <div class="kpi-value amount">{{ total|floatformat:2 }} {{ group.base_currency }}</div>
+      <div class="muted small">{{ members|length }} {% trans "members" %}</div>
+    </div>
+    <span class="kpi-icon">{% icon "wallet" "ico-lg" %}</span>
+  </div>
+  <div class="card kpi-card">
+    <div>
+      <div class="kpi-label">{% trans "Your net balance" %}</div>
+      <div class="kpi-value amount {% if my_balance > 0 %}pos{% elif my_balance < 0 %}neg{% endif %}">{% if my_balance > 0 %}+{% endif %}{{ my_balance|floatformat:2 }} {{ group.base_currency }}</div>
+      <div class="small">{% if my_balance > 0 %}<span class="pill success">{% trans "You are owed" %}</span>{% elif my_balance < 0 %}<span class="pill danger">{% trans "You owe" %}</span>{% else %}<span class="pill">{% trans "All settled" %}</span>{% endif %}</div>
+    </div>
+    <span class="kpi-icon {% if my_balance > 0 %}pos-icon{% elif my_balance < 0 %}neg-icon{% endif %}">{% icon "check-circle" "ico-lg" %}</span>
+  </div>
+</div>
+
+{% if pending_in %}
+<div class="card">
+  <div class="card-header"><h2>{% trans "Waiting for your confirmation" %}</h2></div>
+  <div class="flow-list">
+    {% for s in pending_in %}
+    <div class="flow-row">
+      <div>
+        <strong>{{ s.from_user.display_name }}</strong> {% trans "recorded a payment of" %}
+        <span class="pill primary amount">{{ s.amount|floatformat:2 }} {{ s.currency }}</span>
+        <span class="muted small">({{ s.date }}){% if s.note %} · {{ s.note }}{% endif %}</span>
+      </div>
+      <form method="post" action="{% url 'expenses:settlement_action' s.pk %}" class="row">{% csrf_token %}
+        <button class="btn small" name="action" value="confirm">{% icon "check" "ico-sm" %} {% trans "Confirm" %}</button>
+        <button class="btn danger small" name="action" value="reject">{% trans "Reject" %}</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if pending_out %}
+<div class="card">
+  <div class="card-header"><h2>{% trans "Awaiting recipient confirmation" %}</h2></div>
+  <div class="flow-list">
+    {% for s in pending_out %}
+    <div class="flow-row">
+      <div class="flow-party">{% trans "You" %} <span class="flow-arrow">{% icon "arrow-right" "ico-sm" %}</span> <strong>{{ s.to_user.display_name }}</strong> <span class="amount">{{ s.amount|floatformat:2 }} {{ s.currency }}</span></div>
+      <span class="pill warn">{% trans "Pending" %}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h2>{% trans "Member balances" %}</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>{% trans "Member" %}</th><th class="right">{% trans "Balance" %}</th></tr></thead><tbody>
+      {% for r in rows %}
+      <tr>
+        <td><div class="member-cell"><img class="avatar sm" src="{% url 'accounts:avatar' r.user.pk %}" alt=""><div><div class="member-name">{{ r.user.display_name }}</div><div class="member-legal">{{ r.user.full_name }}</div></div></div></td>
+        <td class="right amount {% if r.balance > 0 %}pos{% elif r.balance < 0 %}neg{% endif %}">{% if r.balance > 0 %}+{% endif %}{{ r.balance|floatformat:2 }} {{ group.base_currency }}</td>
+      </tr>
+      {% endfor %}
+    </tbody></table></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h2>{% trans "Suggested repayments" %}</h2></div>
+    {% if plan %}
+    <div class="flow-list">
+      {% for p in plan %}
+      <div class="flow-row">
+        <div class="flow-party">
+          <strong>{{ p.debtor.display_name }}</strong>
+          <span class="flow-arrow">{% icon "arrow-right" "ico-sm" %}</span>
+          <strong>{{ p.creditor.display_name }}</strong>
+          <span class="pill amount">{{ p.amount|floatformat:2 }} {{ group.base_currency }}</span>
+        </div>
+        {% if p.debtor.pk == user.pk and not group.archived %}<a class="btn small" href="{% url 'expenses:settlement_add' group.pk %}?to={{ p.creditor.pk }}&amp;amount={{ p.amount }}">{% trans "Settle" %}</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <span class="kpi-icon pos-icon">{% icon "check-circle" %}</span>
+      <p class="small">{% trans "Everyone is settled up." %}</p>
+    </div>
+    {% endif %}
+    {% if can_archive and membership.is_admin %}
+    <form method="post" action="{% url 'groups:archive' group.pk %}" class="mt-2">{% csrf_token %}<button class="btn secondary small" type="submit">{% icon "archive" "ico-sm" %} {% trans "Archive group" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="section-head">
+  <h2>{% trans "Expenses" %}</h2>
+</div>
+<form method="get" class="card filter-bar" aria-label="{% trans 'Filter expenses' %}">
+  <select class="input" name="category" aria-label="{% trans 'Category' %}"><option value="">{% trans "All categories" %}</option>
+    {% for c in categories %}<option value="{{ c.pk }}" {% if filters.category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  <select class="input" name="member" aria-label="{% trans 'Member' %}"><option value="">{% trans "All members" %}</option>
+    {% for m in members %}<option value="{{ m.user_id }}" {% if filters.member == m.user_id|stringformat:"s" %}selected{% endif %}>{{ m.user.display_name }}</option>{% endfor %}</select>
+  <select class="input" name="currency" aria-label="{% trans 'Currency' %}"><option value="">{% trans "All currencies" %}</option>
+    {% for c in currencies %}<option value="{{ c }}" {% if filters.currency == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <input class="input" type="date" name="from" value="{{ filters.from }}" aria-label="{% trans 'From date' %}">
+  <input class="input" type="date" name="to" value="{{ filters.to }}" aria-label="{% trans 'To date' %}">
+  <div class="filter-actions">
+    <button class="btn small grow" type="submit">{% icon "filter" "ico-sm" %} {% trans "Filter" %}</button>
+    <a class="btn secondary small" href="{% url 'groups:detail' group.pk %}">{% trans "Reset" %}</a>
+  </div>
+</form>
+
+<div class="card table-wrap"><table>
+  <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Expense" %}</th><th>{% trans "Category" %}</th><th>{% trans "Paid by" %}</th><th class="right">{% trans "Amount" %}</th></tr></thead>
+  <tbody>
+  {% for e in page %}
+  <tr>
+    <td class="muted small amount">{{ e.date }}</td>
+    <td><a href="{% url 'expenses:detail' e.pk %}"><strong>{{ e.title }}</strong></a></td>
+    <td><span class="cat-badge cat-c{{ e.category.color }}">{% icon e.category.icon "ico-sm" %} {{ e.category.name }}</span></td>
+    <td>{{ e.payer.display_name }}</td>
+    <td class="right amount"><strong>{{ e.amount|floatformat:2 }} {{ e.currency }}</strong>{% if e.currency != group.base_currency %}<br><span class="muted xs">≈ {{ e.amount_base|floatformat:2 }} {{ group.base_currency }}</span>{% endif %}</td>
+  </tr>
+  {% empty %}<tr><td colspan="5" class="muted center">{% trans "No expenses recorded yet." %}</td></tr>{% endfor %}
+  </tbody></table>
+  {% if page.has_other_pages %}<div class="row mt-2">
+    {% if page.has_previous %}<a class="btn secondary small" href="?{% if filter_qs %}{{ filter_qs }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" "ico-sm" %}</a>{% endif %}
+    <span class="muted small">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn secondary small" href="?{% if filter_qs %}{{ filter_qs }}&amp;{% endif %}page={{ page.next_page_number }}">{% icon "arrow-right" "ico-sm" %}</a>{% endif %}</div>{% endif %}
+</div>
+
+{% if recent_settlements %}
+<div class="section-head"><h2>{% trans "Recent confirmed settlements" %}</h2></div>
+<div class="card">
+  <div class="flow-list">
+    {% for s in recent_settlements %}
+    <div class="flow-row">
+      <div class="flow-party"><span class="muted small">{{ s.date }}</span> <strong>{{ s.from_user.display_name }}</strong> <span class="flow-arrow">{% icon "arrow-right" "ico-sm" %}</span> <strong>{{ s.to_user.display_name }}</strong></div>
+      <span class="pill success amount">{{ s.amount|floatformat:2 }} {{ s.currency }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="row mt-3">
+  <a class="btn secondary small" href="{% url 'reports:index' %}">{% icon "bar-chart" "ico-sm" %} {% trans "Monthly reports" %}</a>
+  <form method="post" action="{% url 'groups:leave' group.pk %}">{% csrf_token %}<button class="btn danger small" type="submit">{% icon "log-out" "ico-sm" %} {% trans "Leave group" %}</button></form>
+</div>
+{% endblock %}

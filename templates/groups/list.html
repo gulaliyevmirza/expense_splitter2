@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "My groups" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "My groups" %}</h1>
+    <p class="page-sub">{% trans "Manage your active groups and respond to pending invitations." %}</p>
+  </div>
+  <a class="btn" href="{% url 'groups:create' %}">{% icon "plus" "ico-sm" %} {% trans "Create group" %}</a>
+</div>
+
+{% if invitations %}
+<div class="card">
+  <div class="card-header"><h2>{% trans "Pending invitations" %}</h2></div>
+  <div class="flow-list">
+    {% for inv in invitations %}
+    <div class="flow-row">
+      <div><strong>{{ inv.group.name }}</strong> {% if inv.invited_by %}<span class="muted small">· {% blocktrans with u=inv.invited_by.display_name %}invited by {{ u }}{% endblocktrans %}</span>{% endif %}</div>
+      <form method="post" action="{% url 'groups:invitation' inv.pk %}" class="row">{% csrf_token %}
+        <button class="btn small" name="action" value="accept">{% icon "check" "ico-sm" %} {% trans "Accept" %}</button>
+        <button class="btn secondary small" name="action" value="decline">{% trans "Decline" %}</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if memberships %}
+<div class="grid grid-2">
+  {% for m in memberships %}
+  <a class="card group-card" href="{% url 'groups:detail' m.group.pk %}">
+    <div class="group-card-top">
+      <div>
+        <h3>{{ m.group.name }}</h3>
+        {% if m.group.description %}<p class="muted small">{{ m.group.description }}</p>{% endif %}
+      </div>
+      <span class="pill">{{ m.group.base_currency }}</span>
+    </div>
+    <div class="row">
+      {% if m.is_admin %}<span class="pill primary">{% trans "Admin" %}</span>{% else %}<span class="pill">{% trans "Member" %}</span>{% endif %}
+      {% if m.group.archived %}<span class="pill warn">{% trans "Archived" %}</span>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty-state">
+  <span class="kpi-icon">{% icon "users" "ico-lg" %}</span>
+  <h3>{% trans "No groups yet" %}</h3>
+  <p class="small">{% trans "Create a group to start recording shared expenses." %}</p>
+</div>
+{% endif %}
+{% endblock %}

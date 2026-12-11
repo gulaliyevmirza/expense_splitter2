@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Members" %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'groups:detail' group.pk %}">{% icon "arrow-left" "ico-sm" %} {{ group.name }}</a>
+<div class="page-head">
+  <div>
+    <h1>{% trans "Members" %}</h1>
+    <p class="page-sub">{{ group.name }} · {{ memberships|length }} {% trans "members" %}</p>
+  </div>
+</div>
+
+<div class="card table-wrap"><table>
+  <thead><tr><th>{% trans "Member" %}</th><th>{% trans "Role" %}</th><th class="right">{% trans "Balance" %}</th><th></th></tr></thead><tbody>
+  {% for m in memberships %}
+  <tr>
+    <td><div class="member-cell"><img class="avatar sm" src="{% url 'accounts:avatar' m.user.pk %}" alt=""><div><div class="member-name">{{ m.user.display_name }}</div><div class="member-legal">{{ m.user.full_name }}</div></div></div></td>
+    <td>{% if m.is_admin %}<span class="pill primary">{{ m.get_role_display }}</span>{% else %}<span class="pill">{{ m.get_role_display }}</span>{% endif %}</td>
+    <td class="right amount {% if m.balance > 0 %}pos{% elif m.balance < 0 %}neg{% endif %}">{{ m.balance|floatformat:2 }} {{ group.base_currency }}</td>
+    <td class="right">{% if membership.is_admin and m.user_id != user.pk %}
+      <form method="post" action="{% url 'groups:member_action' group.pk m.user_id %}" class="row">{% csrf_token %}
+        {% if not m.is_admin %}<button class="btn secondary small" name="action" value="promote">{% trans "Make admin" %}</button>{% endif %}
+        <button class="btn danger small" name="action" value="remove">{% trans "Remove" %}</button></form>{% endif %}</td>
+  </tr>
+  {% endfor %}</tbody></table></div>
+
+{% if membership.is_admin %}
+<div class="grid grid-2">
+  <div class="card"><h2>{% trans "Invite by username or Gmail" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "partials/form_fields.html" %}
+      <button class="btn" type="submit">{% icon "mail" "ico-sm" %} {% trans "Send invitation" %}</button>
+    </form>
+    {% if pending %}
+    <h3 class="mt-2">{% trans "Pending invitations" %}</h3>
+    <div class="row mt-1">{% for p in pending %}<span class="pill">{{ p.invitee.display_name }}</span>{% endfor %}</div>
+    {% endif %}
+  </div>
+  <div class="card"><h2>{% trans "Invite link" %}</h2>
+    <p class="small muted">{% trans "Anyone with this link can join after signing in and confirming." %}</p>
+    <div class="copy-group mb-2">
+      <input id="invite-link-input" class="input" readonly value="{{ invite_url }}" aria-label="{% trans 'Invite link' %}">
+      <button type="button" class="btn secondary" data-copy-target="invite-link-input">{% icon "copy" "ico-sm" %} <span data-copy-label>{% trans "Copy" %}</span></button>
+    </div>
+    <form method="post" action="{% url 'groups:regenerate_link' group.pk %}">{% csrf_token %}<button class="btn secondary small" type="submit">{% icon "repeat" "ico-sm" %} {% trans "Regenerate link" %}</button></form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

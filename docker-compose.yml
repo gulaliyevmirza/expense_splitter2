@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: expense_splitter
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me-db-password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d expense_splitter"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DB_NAME: expense_splitter
+      DB_USER: app
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-db-password}
+      DB_HOST: db
+      DB_PORT: 5432
+      REDIS_URL: redis://redis:6379/1
+      MEDIA_ROOT: /data/media
+      BACKUP_DIR: /data/backups
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - media_data:/data/media
+      - backup_data:/data/backups
+
+volumes:
+  pg_data:
+  media_data:
+  backup_data:

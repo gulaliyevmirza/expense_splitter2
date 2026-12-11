@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Link expired" %}{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h1>{% trans "This link is invalid or expired" %}</h1>
+  <p><a class="btn" href="{% url 'accounts:resend_verification' %}">{% trans "Send a new verification link" %}</a></p>
+</div>
+{% endblock %}

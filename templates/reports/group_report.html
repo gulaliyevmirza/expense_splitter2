@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{{ group.name }} — {{ month_name }}{% endblock %}
+{% block content %}
+<a class="back-link no-print" href="{% url 'reports:index' %}">{% icon "arrow-left" "ico-sm" %} {% trans "All reports" %}</a>
+<div class="page-head">
+  <div>
+    <h1>{{ group.name }} · {{ month_name }}</h1>
+    <p class="page-sub">{% blocktrans with cur=group.base_currency %}All figures shown in {{ cur }} (group base currency). Original currencies are listed below.{% endblocktrans %}</p>
+  </div>
+  <div class="row no-print">
+    <a class="btn secondary small" href="{% url 'reports:csv' group.pk year month %}">{% icon "download" "ico-sm" %} CSV</a>
+    <a class="btn secondary small" href="{% url 'reports:pdf' group.pk year month %}">{% icon "download" "ico-sm" %} PDF</a>
+  </div>
+</div>
+
+<nav class="tabs no-print" aria-label="{% trans 'Month' %}">
+  <a href="{% url 'reports:group' group.pk prev.0 prev.1 %}">{% icon "arrow-left" "ico-sm" %} {% trans "Previous month" %}</a>
+  <a href="{% url 'reports:group' group.pk next.0 next.1 %}">{% trans "Next month" %} {% icon "arrow-right" "ico-sm" %}</a>
+</nav>
+
+<div class="grid grid-2 mb-2">
+  <div class="card kpi-card">
+    <div>
+      <div class="kpi-label">{% trans "Total spending" %}</div>
+      <div class="kpi-value amount">{{ total|floatformat:2 }} {{ group.base_currency }}</div>
+      {% if total_change is not None %}<span class="pill {% if total_change > 0 %}warn{% else %}success{% endif %}">{% if total_change > 0 %}+{% endif %}{{ total_change }}% {% trans "vs last month" %}</span>{% endif %}
+    </div>
+    <span class="kpi-icon">{% icon "bar-chart" "ico-lg" %}</span>
+  </div>
+  {% if me %}
+  <div class="card"><h2>{% trans "Your summary" %}</h2>
+    <table><tbody>
+      <tr><td>{% trans "You paid" %}</td><td class="right amount">{{ me.paid|floatformat:2 }}</td></tr>
+      <tr><td>{% trans "Your share (owed)" %}</td><td class="right amount">{{ me.owed|floatformat:2 }}</td></tr>
+      <tr><td>{% trans "Settlements paid" %}</td><td class="right amount">{{ me.settled_out|floatformat:2 }}</td></tr>
+      <tr><td>{% trans "Settlements received" %}</td><td class="right amount">{{ me.settled_in|floatformat:2 }}</td></tr>
+      <tr><td><strong>{% trans "Net balance at month end" %}</strong></td><td class="right amount {% if me.balance_end > 0 %}pos{% elif me.balance_end < 0 %}neg{% endif %}"><strong>{{ me.balance_end|floatformat:2 }} {{ group.base_currency }}</strong></td></tr>
+    </tbody></table>
+  </div>
+  {% endif %}
+</div>
+
+<div class="card"><h2>{% trans "Spending by category" %}</h2>
+  {% for c in categories %}
+  <div class="cat-chart-row">
+    <div class="row between">
+      <span class="cat-badge cat-c{{ c.color }}">{% icon c.icon "ico-sm" %} {{ c.name }}</span>
+      <span class="amount small"><strong>{{ c.total|floatformat:2 }} {{ group.base_currency }}</strong> <span class="muted">({{ c.share_pct }}%)</span>{% if c.change is not None %} · <span class="pill">{% if c.change > 0 %}+{% endif %}{{ c.change }}%</span>{% endif %}</span>
+    </div>
+    <svg class="bar" role="img" aria-label="{{ c.name }}: {{ c.share_pct }}%" viewBox="0 0 100 4" preserveAspectRatio="none"><rect class="track" width="100" height="4" rx="2"/><rect class="fill" width="{{ c.bar_pct }}" height="4" rx="2"/></svg>
+  </div>
+  {% empty %}<p class="muted small">{% trans "No expenses recorded this month." %}</p>{% endfor %}
+</div>
+
+<div class="grid grid-2">
+  <div class="card"><h2>{% trans "Spending by member" %}</h2>
+    <table><tbody>{% for u, amt in members %}<tr><td>{{ u.display_name }}</td><td class="right amount">{{ amt|floatformat:2 }} {{ group.base_currency }}</td></tr>{% empty %}<tr><td class="muted">—</td></tr>{% endfor %}</tbody></table></div>
+  <div class="card"><h2>{% trans "Balances at month end" %}</h2>
+    <table><tbody>{% for u, bal in balances %}<tr><td>{{ u.display_name }}</td><td class="right amount {% if bal > 0 %}pos{% elif bal < 0 %}neg{% endif %}">{% if bal > 0 %}+{% endif %}{{ bal|floatformat:2 }} {{ group.base_currency }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+
+<div class="card table-wrap"><h2>{% trans "Largest expenses" %}</h2>
+  <table><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Expense" %}</th><th class="right">{% trans "Original" %}</th><th class="right">{{ group.base_currency }}</th></tr></thead><tbody>
+  {% for e in largest %}<tr><td class="muted small amount">{{ e.date }}</td><td><a href="{% url 'expenses:detail' e.pk %}">{{ e.title }}</a></td><td class="right amount">{{ e.amount|floatformat:2 }} {{ e.currency }}</td><td class="right amount"><strong>{{ e.amount_base|floatformat:2 }}</strong></td></tr>{% empty %}<tr><td colspan="4" class="muted">—</td></tr>{% endfor %}
+  </tbody></table></div>
+
+<div class="card"><h2>{% trans "Settlements made" %}</h2>
+  <div class="flow-list">
+    {% for s in settlements %}
+    <div class="flow-row">
+      <div class="flow-party"><span class="muted small">{{ s.date }}</span> <strong>{{ s.from_user.display_name }}</strong> <span class="flow-arrow">{% icon "arrow-right" "ico-sm" %}</span> <strong>{{ s.to_user.display_name }}</strong></div>
+      <span class="pill success amount">{{ s.amount|floatformat:2 }} {{ s.currency }}</span>
+    </div>
+    {% empty %}<p class="muted small">{% trans "No confirmed settlements this month." %}</p>{% endfor %}
+  </div>
+</div>
+
+<div class="card table-wrap"><h2>{% trans "All expenses (detail view)" %}</h2>
+  <table><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Title" %}</th><th>{% trans "Paid by" %}</th><th class="right">{% trans "Original" %}</th><th class="right">{{ group.base_currency }}</th></tr></thead><tbody>
+  {% for e in expenses %}<tr><td class="muted small amount">{{ e.date }}</td><td>{{ e.title }}</td><td>{{ e.payer.display_name }}</td><td class="right amount">{{ e.amount|floatformat:2 }} {{ e.currency }}</td><td class="right amount">{{ e.amount_base|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="5" class="muted">—</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}

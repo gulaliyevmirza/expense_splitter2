@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Delete group" %}{% endblock %}
+{% block content %}
+<div class="card auth"><h1>{% trans "Delete group" %}</h1>
+  <p>{% blocktrans with name=group.name %}This permanently deletes “{{ name }}”, all its expenses and settlements. Type the group name to confirm.{% endblocktrans %}</p>
+  <form method="post">{% csrf_token %}
+    <div class="field"><label for="confirm">{% trans "Group name" %}</label><input class="input" id="confirm" name="confirm" autocomplete="off"></div>
+    <button class="btn danger" type="submit">{% trans "Delete permanently" %}</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n static icons %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'groups:detail' group.pk %}">{% icon "arrow-left" "ico-sm" %} {{ group.name }}</a>
+<div class="page-head">
+  <div>
+    <h1>{{ title }}</h1>
+    <p class="page-sub">{{ group.name }} · {% trans "Base currency" %}: {{ group.base_currency }}</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="post" enctype="multipart/form-data" id="expense-form" novalidate
+        data-base="{{ group.base_currency }}" data-rate-url="{% url 'fx:rate' %}">{% csrf_token %}
+    {% if form.non_field_errors %}<ul class="errors msg error" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    <div class="grid grid-2">
+      <div>{% include "partials/field.html" with field=form.title %}</div>
+      <div>{% include "partials/field.html" with field=form.amount %}</div>
+      <div>{% include "partials/field.html" with field=form.currency %}
+        <div id="fx-widget" class="fx-widget" aria-live="polite"></div></div>
+      <div>{% include "partials/field.html" with field=form.date %}</div>
+      <div>{% include "partials/field.html" with field=form.payer %}</div>
+      <div>{% include "partials/field.html" with field=form.category %}</div>
+    </div>
+    <div class="field{% if form.participants.errors %} invalid{% endif %}">
+      <fieldset><legend>{{ form.participants.label }}</legend>
+        {{ form.participants }}
+      </fieldset>
+      {% if form.participants.errors %}<ul class="errors" role="alert">{% for e in form.participants.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    <div id="split-preview" class="preview" aria-live="polite"></div>
+    <details><summary>{% trans "Optional note, receipt & manual rate" %}</summary>
+      <div class="mt-2">
+        {% include "partials/field.html" with field=form.note %}
+        {% include "partials/field.html" with field=form.receipt %}
+        {% include "partials/field.html" with field=form.manual_rate %}
+      </div>
+    </details>
+    {% if expense %}<p class="help">{% trans "The exchange rate stays frozen unless you change the currency." %}</p>{% endif %}
+    <div class="row mt-2">
+      <button class="btn" type="submit">{% icon "check" "ico-sm" %} {% trans "Save expense" %}</button>
+      <a class="btn secondary" href="{% url 'groups:detail' group.pk %}">{% trans "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/expense-form.js' %}" defer></script>{% endblock %}

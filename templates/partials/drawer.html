@@ -1,0 +1,39 @@
+{% load i18n icons %}
+{% with url_name=request.resolver_match.view_name %}
+<nav id="drawer" class="drawer" aria-label="{% trans 'Main menu' %}">
+  <div class="drawer-user">
+    <img class="avatar" src="{% url 'accounts:avatar' user.pk %}" alt="">
+    <div class="drawer-user-info">
+      <div class="drawer-user-name">{{ user.username }}</div>
+      <div class="drawer-user-sub">{% trans "Verified member" %}</div>
+    </div>
+    <button id="drawer-close" class="icon-btn drawer-close" type="button" aria-label="{% trans 'Close menu' %}">{% icon "x" %}</button>
+  </div>
+
+  <h2>{% trans "Overview" %}</h2>
+  <a href="{% url 'core:dashboard' %}"{% if url_name == "core:dashboard" %} aria-current="page"{% endif %}>{% icon "home" %} {% trans "Dashboard" %}</a>
+  <a href="{% url 'gamification:leaderboard' %}"{% if url_name == "gamification:leaderboard" %} aria-current="page"{% endif %}>{% icon "trophy" %} {% trans "Leaderboard" %}</a>
+  <a href="{% url 'gamification:badges' %}"{% if url_name == "gamification:badges" %} aria-current="page"{% endif %}>{% icon "award" %} {% trans "My badges" %}</a>
+  <a href="{% url 'reports:index' %}"{% if "reports:" in url_name %} aria-current="page"{% endif %}>{% icon "bar-chart" %} {% trans "Monthly reports" %}</a>
+  <a href="{% url 'notifications:list' %}"{% if url_name == "notifications:list" %} aria-current="page"{% endif %}>{% icon "bell" %} {% trans "Notifications" %}{% if unread_count %}<span class="pill primary drawer-pill">{{ unread_count }}</span>{% endif %}</a>
+
+  <h2>{% trans "Groups" %}</h2>
+  <a href="{% url 'groups:list' %}"{% if url_name == "groups:list" %} aria-current="page"{% endif %}>{% icon "users" %} {% trans "All groups" %}{% if pending_invites %}<span class="pill warn drawer-pill">{{ pending_invites }}</span>{% endif %}</a>
+  <a href="{% url 'groups:create' %}"{% if url_name == "groups:create" %} aria-current="page"{% endif %}>{% icon "plus" %} {% trans "Create group" %}</a>
+  {% for g in drawer_groups %}
+  <a class="drawer-group-link" href="{% url 'groups:detail' g.pk %}"{% if url_name == "groups:detail" and group and group.pk == g.pk %} aria-current="page"{% endif %}><span class="group-dot" aria-hidden="true"></span> {{ g.name }}</a>
+  {% endfor %}
+
+  <h2>{% trans "Settings" %}</h2>
+  <a href="{% url 'accounts:profile' %}"{% if url_name == "accounts:profile" %} aria-current="page"{% endif %}>{% icon "user" %} {% trans "Profile & identity" %}</a>
+  <a href="{% url 'notifications:preferences' %}"{% if url_name == "notifications:preferences" %} aria-current="page"{% endif %}>{% icon "bell-off" %} {% trans "Notification preferences" %}</a>
+  <a href="{% url 'helpdesk:index' %}"{% if url_name == "helpdesk:index" %} aria-current="page"{% endif %}>{% icon "help-circle" %} {% trans "Help & support" %}</a>
+
+  <div class="drawer-footer">
+    <button type="button" class="linklike" data-theme-toggle aria-pressed="false">{% icon "moon" "ico-moon" %}{% icon "sun" "ico-sun" %} <span class="theme-label">{% trans "Dark mode" %}</span></button>
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+      <button type="submit" class="linklike">{% icon "log-out" %} {% trans "Log out" %}</button>
+    </form>
+  </div>
+</nav>
+{% endwith %}

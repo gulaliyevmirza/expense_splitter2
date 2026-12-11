@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{{ expense.title }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'groups:detail' group.pk %}">{% icon "arrow-left" "ico-sm" %} {{ group.name }}</a>
+<div class="page-head">
+  <div>
+    <h1>{{ expense.title }}</h1>
+    <p class="page-sub">{{ expense.date }} · {% blocktrans with payer=expense.payer.display_name %}Paid by {{ payer }}{% endblocktrans %}</p>
+  </div>
+  {% if can_edit and not group.archived %}
+  <div class="row">
+    <a class="btn secondary" href="{% url 'expenses:edit' expense.pk %}">{% icon "edit" "ico-sm" %} {% trans "Edit" %}</a>
+    <a class="btn danger" href="{% url 'expenses:delete' expense.pk %}">{% icon "trash" "ico-sm" %} {% trans "Delete" %}</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <dl>
+      <dt>{% trans "Amount" %}</dt><dd class="stat amount">{{ expense.amount|floatformat:2 }} {{ expense.currency }}</dd>
+      {% if expense.currency != group.base_currency %}
+      <dt>{% trans "Converted amount" %}</dt>
+      <dd class="amount"><strong>{{ expense.amount_base|floatformat:2 }} {{ group.base_currency }}</strong>
+        <div class="muted small">1 {{ expense.currency }} = {{ expense.fx_rate|floatformat:"-8" }} {{ group.base_currency }} · {{ expense.fx_source }}{% if expense.fx_timestamp %} · {% trans "rate as of" %} {{ expense.fx_timestamp }}{% endif %}{% if expense.fx_manual %} ({% trans "manual rate" %}){% endif %}</div>
+      </dd>
+      {% endif %}
+      <dt>{% trans "Category" %}</dt><dd><span class="cat-badge cat-c{{ expense.category.color }}">{% icon expense.category.icon "ico-sm" %} {{ expense.category.name }}</span></dd>
+      <dt>{% trans "Paid by" %}</dt><dd>{{ expense.payer.display_name }}</dd>
+      {% if expense.note %}<dt>{% trans "Note" %}</dt><dd>{{ expense.note }}</dd>{% endif %}
+    </dl>
+    {% if expense.receipt %}
+    <h3 class="mt-2">{% trans "Receipt" %}</h3>
+    <a href="{% url 'expenses:receipt' expense.pk %}"><img class="receipt-thumb mt-1" src="{% url 'expenses:receipt' expense.pk %}" alt="{% trans 'Receipt image' %}"></a>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>{% trans "Equal split shares" %} ({{ group.base_currency }})</h2>
+    <table><thead><tr><th>{% trans "Participant" %}</th><th class="right">{% trans "Share" %}</th></tr></thead><tbody>
+      {% for s in shares %}<tr><td>{{ s.user.display_name }}</td><td class="right amount">{{ s.share_base|floatformat:2 }} {{ group.base_currency }}</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>{% trans "Audit trail" %}</h2>
+  {% for a in audit_trail %}
+  <div class="audit-item">
+    <span class="muted small amount">{{ a.created_at }}</span> · <strong>{{ a.actor.display_name|default:"—" }}</strong> · <span class="pill">{{ a.action }}</span>
+    {% if a.details.changes %}<ul>{% for field, ch in a.details.changes.items %}<li><strong>{{ field }}:</strong> {{ ch.from }} → {{ ch.to }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% empty %}<p class="muted small">{% trans "No history recorded." %}</p>{% endfor %}
+</div>
+{% endblock %}

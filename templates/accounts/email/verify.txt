@@ -1,0 +1,7 @@
+Hi {{ user.username }},
+
+Welcome to Expense Splitter! Please verify your Gmail address by opening this link (valid for 24 hours):
+
+{{ link }}
+
+If you did not create this account, you can ignore this email.

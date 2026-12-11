@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Leaderboard" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Leaderboard" %}</h1>
+    <p class="page-sub">{% trans "Rankings based on confirmed settlements and repayment speed." %}</p>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="{% trans 'Scope' %}">
+  <a href="?group=global&amp;period={{ period }}" {% if scope == "global" %}aria-current="true"{% endif %}>{% icon "globe" "ico-sm" %} {% trans "Global" %}</a>
+  {% for m in memberships %}<a href="?group={{ m.group.pk }}&amp;period={{ period }}" {% if scope == m.group.pk|stringformat:"s" %}aria-current="true"{% endif %}>{{ m.group.name }}</a>{% endfor %}
+</nav>
+<nav class="tabs" aria-label="{% trans 'Period' %}">
+  {% for key, label in periods %}<a href="?group={{ scope }}&amp;period={{ key }}" {% if period == key %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+
+<div class="card table-wrap"><table>
+  <thead><tr><th>#</th><th>{% trans "Member" %}</th><th class="right">{% trans "Points" %}</th><th>{% trans "Avg. settle time" %}</th><th>{% trans "Badges" %}</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td><span class="rank-badge {% if r.rank <= 3 %}rank-{{ r.rank }}{% endif %}">{{ r.rank }}</span></td>
+    <td><div class="member-cell"><img class="avatar sm" src="{% url 'accounts:avatar' r.user.pk %}" alt=""><span class="member-name">{{ r.user.display_name }}</span></div></td>
+    <td class="right amount"><strong>{{ r.points }}</strong></td>
+    <td class="amount">{% if r.avg_delay is not None %}{{ r.avg_delay|floatformat:1 }} {% trans "days" %}{% else %}—{% endif %}</td>
+    <td><div class="row">{% for b in r.badges %}<span class="badge-chip" title="{{ b.name }} ({{ b.earned_at|date:'Y-m-d' }}): {{ b.desc }}" aria-label="{{ b.name }}">{% icon b.icon "ico-sm" %}</span>{% endfor %}</div></td>
+  </tr>
+  {% empty %}<tr><td colspan="5" class="muted center">{% trans "No confirmed settlements in this period yet." %}</td></tr>{% endfor %}
+  </tbody></table></div>
+<p class="muted small">{% trans "Scoring: +10 per confirmed settlement, +5 within 3 days, +2 within 7 days, −1 per 14 days overdue. Ties are broken by faster average settlement time." %} {% if scope == "global" %}{% trans "You can opt out of the global leaderboard in your profile settings." %}{% endif %}</p>
+{% endblock %}

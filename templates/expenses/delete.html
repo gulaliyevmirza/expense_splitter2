@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Delete expense" %}{% endblock %}
+{% block content %}
+<div class="card auth"><h1>{% trans "Delete expense?" %}</h1>
+  <p><strong>{{ expense.title }}</strong> — {{ expense.amount|floatformat:2 }} {{ expense.currency }}. {% trans "Affected members will be notified and the deletion is recorded in the audit log." %}</p>
+  <form method="post">{% csrf_token %}<button class="btn danger" type="submit">{% trans "Delete" %}</button> <a class="btn secondary" href="{% url 'expenses:detail' expense.pk %}">{% trans "Cancel" %}</a></form>
+</div>
+{% endblock %}

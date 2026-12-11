@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Profile" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Profile & account" %}</h1>
+    <p class="page-sub">{% trans "Manage your display profile, preferences, and security settings." %}</p>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header">
+      <h2>{% trans "Verified identity" %}</h2>
+      <span class="pill">{% icon "lock" "ico-sm" %} {% trans "Permanent" %}</span>
+    </div>
+    <dl>
+      <dt>{% trans "Full legal name" %}</dt><dd>{{ user.full_name }}</dd>
+      <dt>{% trans "FIN" %}</dt><dd class="amount">{{ user.masked_fin }}</dd>
+      <dt>{% trans "Gmail" %}</dt><dd>{{ user.email }}</dd>
+    </dl>
+    <p class="help mt-2">{% trans "Your legal name and FIN cannot be edited. Only members of your shared groups see your legal name; your FIN is encrypted and never shown to others." %}</p>
+  </div>
+
+  <div class="card">
+    <h2>{% trans "Profile picture" %}</h2>
+    <div class="row mb-2">
+      <img class="avatar lg" src="{% url 'accounts:avatar' user.pk %}" alt="{% trans 'Your current profile picture' %}">
+      <div class="muted small">{% trans "JPG, PNG or WebP, up to 2 MB. Resized to 256×256 with metadata removed." %}</div>
+    </div>
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+      <input type="hidden" name="action" value="avatar">
+      {% include "partials/form_fields.html" with form=avatar_form %}
+      <div class="row">
+        <button class="btn" type="submit">{% trans "Upload" %}</button>
+      </div>
+    </form>
+    {% if user.avatar %}
+    <form method="post" class="mt-1">{% csrf_token %}<input type="hidden" name="action" value="remove_avatar"><button class="btn danger small" type="submit">{% icon "trash" "ico-sm" %} {% trans "Remove picture" %}</button></form>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>{% trans "Display username" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="username">
+      {% include "partials/form_fields.html" with form=username_form %}
+      <button class="btn" type="submit">{% trans "Save username" %}</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>{% trans "Preferences" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="preferences">
+      {% include "partials/form_fields.html" with form=prefs_form %}
+      <button class="btn" type="submit">{% trans "Save preferences" %}</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>{% trans "Earned badges" %}</h2>
+    <a class="btn secondary small" href="{% url 'gamification:badges' %}">{% icon "award" "ico-sm" %} {% trans "View all badges" %}</a>
+  </div>
+  {% if earned_badges %}
+  <div class="row">
+    {% for b in earned_badges %}
+    <span class="pill primary" title="{{ b.desc }}">{% icon b.icon "ico-sm" %} <strong>{{ b.name }}</strong> · {{ b.earned_at|date:"Y-m-d" }}</span>
+    {% endfor %}
+  </div>
+  {% else %}<p class="muted small">{% trans "No badges earned yet. Confirm your first settlement to unlock a badge." %}</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>{% trans "Security & data" %}</h2>
+  <div class="row">
+    <a class="btn secondary" href="{% url 'accounts:password_change' %}">{% icon "lock" "ico-sm" %} {% trans "Change password" %}</a>
+    <a class="btn secondary" href="{% url 'notifications:preferences' %}">{% icon "bell" "ico-sm" %} {% trans "Notification preferences" %}</a>
+    <a class="btn secondary" href="{% url 'accounts:export' %}">{% icon "download" "ico-sm" %} {% trans "Export my data" %}</a>
+    <a class="btn danger" href="{% url 'accounts:delete' %}">{% icon "trash" "ico-sm" %} {% trans "Delete account" %}</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "Welcome" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Set up your profile" %}</h1>
+    <p class="page-sub">{% trans "Personalize your username and picture before joining your first group." %}</p>
+  </div>
+</div>
+<div class="grid grid-2">
+  <div class="card"><h2>{% trans "Display username" %}</h2>
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "partials/form_fields.html" %}
+      <button class="btn" type="submit">{% trans "Save username" %}</button>
+    </form>
+  </div>
+  <div class="card"><h2>{% trans "Profile picture" %}</h2>
+    <div class="row mb-2">
+      <img class="avatar lg" src="{% url 'accounts:avatar' user.pk %}" alt="{% trans 'Your current profile picture' %}">
+      <div class="muted small">{% trans "JPG, PNG or WebP, up to 2 MB. Automatically cropped to 256×256." %}</div>
+    </div>
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+      {% include "partials/form_fields.html" with form=avatar_form %}
+      <button class="btn" type="submit">{% trans "Upload picture" %}</button>
+    </form>
+  </div>
+</div>
+<div class="card"><h2>{% trans "Next steps" %}</h2>
+  <div class="row">
+    <a class="btn" href="{% url 'groups:create' %}">{% icon "plus" "ico-sm" %} {% trans "Create a group" %}</a>
+    <a class="btn secondary" href="{% url 'groups:list' %}">{% icon "users" "ico-sm" %} {% trans "View invitations" %}</a>
+    <a class="btn ghost" href="{% url 'core:dashboard' %}">{% trans "Go to dashboard" %}</a>
+  </div>
+  <p class="help">{% trans "Have an invite link from a friend? Open it while signed in to join immediately." %}</p>
+</div>
+{% endblock %}

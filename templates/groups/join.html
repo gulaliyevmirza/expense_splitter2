@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Join group" %}{% endblock %}
+{% block content %}
+<div class="card auth"><h1>{% blocktrans with name=group.name %}Join “{{ name }}”?{% endblocktrans %}</h1>
+  <p>{% trans "Members of this group will see your username, picture and full legal name." %}</p>
+  <form method="post">{% csrf_token %}<button class="btn" type="submit">{% trans "Accept invitation" %}</button>
+  <a class="btn secondary" href="{% url 'core:dashboard' %}">{% trans "Cancel" %}</a></form>
+</div>
+{% endblock %}

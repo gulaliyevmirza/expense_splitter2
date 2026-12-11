@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n icons %}
+{% block title %}{% trans "My badges" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Achievement badges" %}</h1>
+    <p class="page-sub">{% trans "Unlock milestones by settling debts promptly and managing active groups." %}</p>
+  </div>
+  <a class="btn secondary" href="{% url 'gamification:leaderboard' %}">{% icon "trophy" "ico-sm" %} {% trans "Leaderboard" %}</a>
+</div>
+
+<div class="badge-grid">
+  {% for b in items %}
+  <div class="card badge-card {% if b.earned %}earned{% else %}locked{% endif %}">
+    <span class="badge-medallion">{% icon b.icon "ico-lg" %}</span>
+    <h3>{{ b.name }}</h3>
+    <p class="muted small">{{ b.desc }}</p>
+    {% if b.earned %}<span class="pill success">{% icon "check" "ico-sm" %} {% trans "Earned" %} {{ b.earned.earned_at|date:"Y-m-d" }}</span>{% else %}<span class="pill">{% icon "lock" "ico-sm" %} {% trans "Locked" %}</span>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+<div class="field{% if field.errors %} invalid{% endif %}">
+  {% if field.field.widget.input_type == "checkbox" %}
+    <label for="{{ field.id_for_label }}" class="row">{{ field }} <span>{{ field.label }}</span></label>
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+  {% endif %}
+  {% if field.help_text %}<div class="help" id="help-{{ field.id_for_label }}">{{ field.help_text }}</div>{% endif %}
+  {% if field.errors %}<ul class="errors" role="alert">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+</div>
