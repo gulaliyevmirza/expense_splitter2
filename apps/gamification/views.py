@@ -1,12 +1,13 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
+from django.utils.translation import gettext_lazy as _
 
 from apps.groups.models import Membership
 
 from .models import UserBadge
 from .services import BADGES, leaderboard
 
-PERIODS = [("month", "This month"), ("year", "This year"), ("all", "All time")]
+PERIODS = [("month", _("This month")), ("year", _("This year")), ("all", _("All time"))]
 
 
 @login_required

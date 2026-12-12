@@ -29,11 +29,11 @@ def _by_category(group, year, month):
     start, end = month_bounds(year, month)
     rows = (
         Expense.objects.filter(group=group, date__range=(start, end))
-        .values("category__name", "category__icon", "category__color")
+        .values("category_id", "category__name", "category__icon", "category__color")
         .annotate(total=Sum("amount_base"))
         .order_by("-total")
     )
-    return {r["category__name"]: r for r in rows}
+    return {r["category_id"]: r for r in rows}
 
 
 def build_group_report(group, year, month, user=None):
@@ -46,13 +46,14 @@ def build_group_report(group, year, month, user=None):
     prev_cats = _by_category(group, py, pm)
     max_cat = max((c["total"] for c in cats.values()), default=ZERO) or Decimal(1)
     category_rows = []
-    for name, c in cats.items():
-        prev_total = prev_cats.get(name, {}).get("total")
+    for cat_id, c in cats.items():
+        prev_total = prev_cats.get(cat_id, {}).get("total")
         change = None
         if prev_total:
             change = ((c["total"] - prev_total) / prev_total * 100).quantize(Decimal("0.1"))
         category_rows.append({
-            "name": name, "icon": c["category__icon"], "color": c["category__color"], "total": c["total"],
+            "id": cat_id, "name": c["category__name"], "icon": c["category__icon"], "color": c["category__color"],
+            "total": c["total"],
             "share_pct": (c["total"] / total * 100).quantize(Decimal("0.1")) if total else ZERO,
             "bar_pct": int(c["total"] / max_cat * 100), "change": change,
         })

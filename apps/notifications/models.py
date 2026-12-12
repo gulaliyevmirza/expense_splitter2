@@ -1,21 +1,22 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Notification(models.Model):
     BADGE, GROUP_ADDED, EXPENSE_NEW, EXPENSE_EDITED, EXPENSE_DELETED = "badge", "group_added", "expense_new", "expense_edited", "expense_deleted"
     SETTLE_REQ, SETTLE_CONF, REMINDER, REPORT, COMMENT = "settlement_requested", "settlement_confirmed", "reminder", "report_ready", "expense_comment"
     KINDS = [
-        (GROUP_ADDED, "Added to a group"),
-        (EXPENSE_NEW, "New expense involving me"),
-        (EXPENSE_EDITED, "Expense edited"),
-        (EXPENSE_DELETED, "Expense deleted"),
-        (COMMENT, "New comment on an expense"),
-        (SETTLE_REQ, "Settlement requested"),
-        (SETTLE_CONF, "Settlement confirmed"),
-        (REMINDER, "Payment reminder"),
-        (REPORT, "Monthly report ready"),
-        (BADGE, "Badge earned"),
+        (GROUP_ADDED, _("Added to a group")),
+        (EXPENSE_NEW, _("New expense involving me")),
+        (EXPENSE_EDITED, _("Expense edited")),
+        (EXPENSE_DELETED, _("Expense deleted")),
+        (COMMENT, _("New comment on an expense")),
+        (SETTLE_REQ, _("Settlement requested")),
+        (SETTLE_CONF, _("Settlement confirmed")),
+        (REMINDER, _("Payment reminder")),
+        (REPORT, _("Monthly report ready")),
+        (BADGE, _("Badge earned")),
     ]
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications")

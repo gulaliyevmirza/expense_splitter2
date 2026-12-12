@@ -16,6 +16,25 @@
   var base = form.dataset.base;
   var rate = base ? 1 : null;
   var boxes = form.querySelectorAll('input[name="participants"]');
+  var d = form.dataset;
+  var t = {
+    pctLegend: d.i18nPctLegend || "Percentage per member (must total 100%)",
+    exactLegend: d.i18nExactLegend || "Exact amount per member in",
+    enterAmount: d.i18nEnterAmount || "Enter an amount to preview the split.",
+    waitingRate: d.i18nWaitingRate || "Waiting for exchange rate…",
+    selectParticipant: d.i18nSelectParticipant || "Select at least one participant to preview the split.",
+    equalSplit: d.i18nEqualSplit || "Equal split in",
+    total: d.i18nTotal || "total",
+    entered: d.i18nEntered || "Entered",
+    ready: d.i18nReady || "Ready to save",
+    remaining: d.i18nRemaining || "remaining",
+    totalPct: d.i18nTotalPct || "Total percentage",
+    loadingRate: d.i18nLoadingRate || "Loading rate…",
+    noRate: d.i18nNoRate || "No automatic rate available. Enter a manual rate below.",
+    rateAsOf: d.i18nRateAsOf || "rate as of",
+    stale: d.i18nStale || "rate may be outdated",
+    rateError: d.i18nRateError || "Could not load rate. Enter a manual rate."
+  };
 
   function names() {
     return Array.prototype.filter.call(boxes, function (b) { return b.checked; })
@@ -29,8 +48,8 @@
     if (customBox) customBox.hidden = mode === "equal";
     if (customLegend) {
       customLegend.textContent = mode === "percentage"
-        ? "Percentage per member (must total 100%)"
-        : "Exact amount per member in " + currency.value;
+        ? t.pctLegend
+        : t.exactLegend + " " + currency.value;
     }
     render();
   }
@@ -40,20 +59,20 @@
     var r = rate;
     if (manual && manual.value) r = parseFloat(manual.value);
     if (!amt || amt <= 0) {
-      preview.textContent = "Enter an amount to preview the split.";
+      preview.textContent = t.enterAmount;
       return;
     }
     var totalBase = Math.round(amt * 100);
     if (currency.value !== base) {
-      if (!r) { preview.textContent = "Waiting for exchange rate…"; return; }
+      if (!r) { preview.textContent = t.waitingRate; return; }
       totalBase = Math.round(totalBase * r);
     }
     if (mode === "equal") {
       var people = names();
-      if (!people.length) { preview.textContent = "Select at least one participant to preview the split."; return; }
+      if (!people.length) { preview.textContent = t.selectParticipant; return; }
       var each = Math.floor(totalBase / people.length), rem = totalBase % people.length;
       var parts = people.map(function (p, i) { return p.name + ": " + fmt(each + (i < rem ? 1 : 0)); });
-      preview.textContent = "Equal split in " + base + " — " + parts.join(" · ") + " (total " + fmt(totalBase) + ")";
+      preview.textContent = t.equalSplit + " " + base + " — " + parts.join(" · ") + " (" + t.total + " " + fmt(totalBase) + ")";
       return;
     }
     var sum = 0, entered = [];
@@ -63,30 +82,30 @@
     });
     if (mode === "exact") {
       var diff = (amt - sum).toFixed(2);
-      preview.textContent = "Entered: " + sum.toFixed(2) + " / " + amt.toFixed(2) + " " + currency.value +
-        (Math.abs(amt - sum) < 0.005 ? " — Ready to save" : " (remaining: " + diff + " " + currency.value + ")");
+      preview.textContent = t.entered + ": " + sum.toFixed(2) + " / " + amt.toFixed(2) + " " + currency.value +
+        (Math.abs(amt - sum) < 0.005 ? " — " + t.ready : " (" + t.remaining + ": " + diff + " " + currency.value + ")");
     } else {
       var pctDiff = (100 - sum).toFixed(2);
-      preview.textContent = "Total percentage: " + sum.toFixed(2) + "% / 100%" +
-        (Math.abs(100 - sum) < 0.005 ? " — Ready to save (" + fmt(totalBase) + " " + base + ")" : " (remaining: " + pctDiff + "%)");
+      preview.textContent = t.totalPct + ": " + sum.toFixed(2) + "% / 100%" +
+        (Math.abs(100 - sum) < 0.005 ? " — " + t.ready + " (" + fmt(totalBase) + " " + base + ")" : " (" + t.remaining + ": " + pctDiff + "%)");
     }
   }
   function loadRate() {
     if (currency.value === base) { rate = 1; widget.textContent = ""; widget.className = "fx-widget"; syncBoxes(); return; }
-    widget.textContent = "Loading rate…";
+    widget.textContent = t.loadingRate;
     fetch(form.dataset.rateUrl + "?from=" + currency.value + "&to=" + base, { credentials: "same-origin" })
       .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (!d.ok) { rate = null; widget.className = "fx-widget stale"; widget.textContent = "No automatic rate available. Enter a manual rate below."; }
+      .then(function (data) {
+        if (!data.ok) { rate = null; widget.className = "fx-widget stale"; widget.textContent = t.noRate; }
         else {
-          rate = parseFloat(d.rate);
-          var when = new Date(d.timestamp).toLocaleString();
-          widget.className = "fx-widget" + (d.stale ? " stale" : "");
-          widget.textContent = "1 " + currency.value + " = " + d.rate + " " + base + " (" + d.source + ", rate as of " + when + ")" + (d.stale ? " — rate may be outdated" : "");
+          rate = parseFloat(data.rate);
+          var when = new Date(data.timestamp).toLocaleString();
+          widget.className = "fx-widget" + (data.stale ? " stale" : "");
+          widget.textContent = "1 " + currency.value + " = " + data.rate + " " + base + " (" + data.source + ", " + t.rateAsOf + " " + when + ")" + (data.stale ? " — " + t.stale : "");
         }
         syncBoxes();
       })
-      .catch(function () { rate = null; widget.className = "fx-widget stale"; widget.textContent = "Could not load rate. Enter a manual rate."; syncBoxes(); });
+      .catch(function () { rate = null; widget.className = "fx-widget stale"; widget.textContent = t.rateError; syncBoxes(); });
   }
   [amount, manual].forEach(function (el) { if (el) el.addEventListener("input", render); });
   boxes.forEach(function (b) { b.addEventListener("change", render); });

@@ -77,10 +77,27 @@ class TemplateRenderTests(BaseTest):
         self.assertContains(az_home, 'lang="az"')
         self.assertContains(az_home, "Qeydiyyat")
         self.assertContains(az_home, 'value="az" class="lang-btn active"')
+        az_help = self.client.get(reverse("helpdesk:index"))
+        self.assertContains(az_help, "Xərc necə əlavə olunur?")
+        # Authenticated AZ badges & split choices
+        u = make_user("i18nuser01")
+        g = make_group(u)
+        self.client.force_login(u)
+        self.assertContains(self.client.get(reverse("gamification:badges")), "İlk Ödəniş")
+        az_exp = self.client.get(reverse("expenses:add", args=[g.pk]))
+        self.assertContains(az_exp, "Dəqiq məbləğlər")
+        self.assertContains(az_exp, "Bölgünü görmək üçün məbləğ daxil edin.")
         # Switch to Russian
         self.client.post(reverse("set_language"), {"language": "ru", "next": "/"})
+        ru_help = self.client.get(reverse("helpdesk:index"))
+        self.assertContains(ru_help, 'lang="ru"')
+        self.assertContains(ru_help, "Как добавить расход?")
+        self.assertContains(self.client.get(reverse("gamification:badges")), "Первый расчёт")
+        ru_exp = self.client.get(reverse("expenses:add", args=[g.pk]))
+        self.assertContains(ru_exp, "Точные суммы")
+        self.assertContains(ru_exp, "Введите сумму для предпросмотра разделения.")
+        self.client.post(reverse("accounts:logout"))
         ru_home = self.client.get(reverse("core:home"))
-        self.assertContains(ru_home, 'lang="ru"')
         self.assertContains(ru_home, "Регистрация")
         self.assertContains(ru_home, 'value="ru" class="lang-btn active"')
         # Switch back to English even when browser prefers AZ
@@ -88,3 +105,19 @@ class TemplateRenderTests(BaseTest):
         en_home = self.client.get(reverse("core:home"), HTTP_ACCEPT_LANGUAGE="az-AZ,az;q=0.9")
         self.assertContains(en_home, 'lang="en"')
         self.assertContains(en_home, "Sign up")
+
+
+class CryptoTests(BaseTest):
+    def test_production_requires_explicit_fin_keys(self):
+        from django.test import override_settings
+        from apps.core import crypto
+
+        with override_settings(DEBUG=False, FIN_ENCRYPTION_KEY="", FIN_HMAC_KEY=""):
+            with self.assertRaises(RuntimeError):
+                crypto.encrypt_text("ABC1234")
+            with self.assertRaises(RuntimeError):
+                crypto.keyed_hash("ABC1234")
+        with override_settings(DEBUG=True, FIN_ENCRYPTION_KEY="", FIN_HMAC_KEY=""):
+            token = crypto.encrypt_text("ABC1234")
+            self.assertEqual(crypto.decrypt_text(token), "ABC1234")
+            self.assertEqual(len(crypto.keyed_hash("ABC1234")), 64)

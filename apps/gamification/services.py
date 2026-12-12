@@ -1,12 +1,12 @@
 """Points, leaderboard and badges. Everything derives from CONFIRMED settlements only (GAM-1)."""
 
 from collections import defaultdict
-from datetime import date, timedelta
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.expenses.models import Expense, ExpenseShare, Settlement
 from apps.expenses.services import compute_balances, group_is_settled
@@ -17,13 +17,13 @@ from apps.notifications.services import notify
 from .models import UserBadge
 
 BADGES = {
-    "first_settle": ("First Settle", "Confirm your first settlement", "check-circle"),
-    "quick_payer": ("Quick Payer", "Settle 5 debts within 3 days", "zap"),
-    "debt_free": ("Debt-Free", "Reach a zero balance in all groups", "shield"),
-    "streak_keeper": ("Streak Keeper", "Settle on time for 3 consecutive months", "flame"),
-    "reliable_friend": ("Reliable Friend", "20 confirmed settlements with no overdue debt", "handshake"),
-    "group_hero": ("Group Hero", "Create a group that completes 50 settled expenses", "crown"),
-    "globetrotter": ("Globetrotter", "Add expenses in 5 or more currencies", "globe"),
+    "first_settle": (_("First Settle"), _("Confirm your first settlement"), "check-circle"),
+    "quick_payer": (_("Quick Payer"), _("Settle 5 debts within 3 days"), "zap"),
+    "debt_free": (_("Debt-Free"), _("Reach a zero balance in all groups"), "shield"),
+    "streak_keeper": (_("Streak Keeper"), _("Settle on time for 3 consecutive months"), "flame"),
+    "reliable_friend": (_("Reliable Friend"), _("20 confirmed settlements with no overdue debt"), "handshake"),
+    "group_hero": (_("Group Hero"), _("Create a group that completes 50 settled expenses"), "crown"),
+    "globetrotter": (_("Globetrotter"), _("Add expenses in 5 or more currencies"), "globe"),
 }
 
 OVERDUE_DAYS = 14
@@ -69,7 +69,7 @@ def group_events(group):
         paid_so_far[key] += s.amount_base
     penalties = defaultdict(int)
     balances = compute_balances(group)
-    today = date.today()
+    today = timezone.localdate()
     for (debtor, creditor), entries in pairs.items():
         total = sum(e[2] for e in entries)
         if total > paid_so_far[(debtor, creditor)] and balances.get(debtor, 0) < 0:
@@ -221,7 +221,7 @@ def check_badges(user):
             if created:
                 earned.append(code)
                 name, desc, icon = BADGES[code]
-                notify(user, Notification.BADGE, f"Badge earned: {name}", desc, "/gamification/badges/")
+                notify(user, Notification.BADGE, f"Badge earned: {name}", str(desc), "/gamification/badges/")
     return earned
 
 

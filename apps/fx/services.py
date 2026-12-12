@@ -97,5 +97,11 @@ def get_rate(from_cur: str, to_cur: str, refresh: bool = True):
 
 
 def convert(amount, from_cur, to_cur, rate=None):
-    rate = Decimal(rate) if rate is not None else get_rate(from_cur, to_cur).rate
-    return money(Decimal(amount) * rate)
+    if rate is not None:
+        fx_rate = Decimal(rate)
+    else:
+        res = get_rate(from_cur, to_cur)
+        if res is None:
+            raise ValueError(f"No exchange rate available for {from_cur} -> {to_cur}.")
+        fx_rate = res.rate
+    return money(Decimal(amount) * fx_rate)

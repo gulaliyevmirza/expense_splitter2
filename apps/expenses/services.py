@@ -200,11 +200,17 @@ def create_expense(group, actor, *, title, amount, currency, date, payer, catego
         if not participant_ids:
             raise ServiceError("At least one participant must have a positive share.")
     _validate_members(group, participant_ids + [payer.pk])
+    amount = money(amount)
+    if amount <= 0:
+        raise ServiceError("Amount must be positive.")
     rate, source, ts, manual = resolve_rate(group.base_currency, currency, manual_rate)
+    amount_base = money(amount * rate)
+    if amount_base <= 0:
+        raise ServiceError("Converted amount is too small in the group's base currency.")
     expense = Expense.objects.create(
-        group=group, title=title, amount=money(amount), currency=currency, split_type=split_type,
+        group=group, title=title, amount=amount, currency=currency, split_type=split_type,
         date=date, payer=payer, category=category, note=note, created_by=actor, fx_rate=rate,
-        fx_source=source, fx_timestamp=ts, fx_manual=manual, amount_base=money(Decimal(money(amount)) * rate),
+        fx_source=source, fx_timestamp=ts, fx_manual=manual, amount_base=amount_base,
     )
     if receipt:
         expense.receipt.save("receipt.jpg", receipt, save=True)
@@ -249,15 +255,20 @@ def update_expense(expense, actor, *, title, amount, currency, date, payer, cate
         "category": expense.category.name, "note": expense.note, "participants": sorted(old_ids),
     }
     amount = money(amount)
+    if amount <= 0:
+        raise ServiceError("Amount must be positive.")
     if currency == expense.currency and not manual_rate:
         rate, source, ts, manual = expense.fx_rate, expense.fx_source, expense.fx_timestamp, expense.fx_manual  # keep frozen
     else:
         rate, source, ts, manual = resolve_rate(expense.group.base_currency, currency, manual_rate)
+    amount_base = money(amount * rate)
+    if amount_base <= 0:
+        raise ServiceError("Converted amount is too small in the group's base currency.")
     expense.title, expense.amount, expense.currency, expense.date = title, amount, currency, date
     expense.split_type = split_type
     expense.payer, expense.category, expense.note = payer, category, note
     expense.fx_rate, expense.fx_source, expense.fx_timestamp, expense.fx_manual = rate, source, ts, manual
-    expense.amount_base = money(amount * rate)
+    expense.amount_base = amount_base
     if receipt:
         if expense.receipt:
             expense.receipt.delete(save=False)
@@ -310,9 +321,12 @@ def request_settlement(group, actor, *, to_user, amount, currency, date, note=""
     if amount <= 0:
         raise ServiceError("Amount must be positive.")
     rate, source, _ts, _manual = resolve_rate(group.base_currency, currency, manual_rate)
+    amount_base = money(amount * rate)
+    if amount_base <= 0:
+        raise ServiceError("Converted amount is too small in the group's base currency.")
     s = Settlement.objects.create(
         group=group, from_user=actor, to_user=to_user, amount=amount, currency=currency, date=date, note=note,
-        fx_rate=rate, fx_source=source, amount_base=money(amount * rate),
+        fx_rate=rate, fx_source=source, amount_base=amount_base,
     )
     audit(actor, "settlement.request", s.pk, {"to": to_user.pk, "amount": str(amount), "currency": currency})
     notify(to_user, Notification.SETTLE_REQ, f"Settlement requested in {group.name}",
@@ -322,6 +336,8 @@ def request_settlement(group, actor, *, to_user, amount, currency, date, note=""
 
 @transaction.atomic
 def confirm_settlement(settlement, actor):
+    settlement = Settlement.objects.select_for_update().select_related("group", "from_user", "to_user").get(pk=settlement.pk)
+    _assert_writable(settlement.group)
     if settlement.to_user_id != actor.pk:
         raise ServiceError("Only the recipient can confirm a settlement.")
     if settlement.status != Settlement.PENDING:
@@ -340,6 +356,8 @@ def confirm_settlement(settlement, actor):
 
 @transaction.atomic
 def reject_settlement(settlement, actor):
+    settlement = Settlement.objects.select_for_update().select_related("group", "from_user", "to_user").get(pk=settlement.pk)
+    _assert_writable(settlement.group)
     if settlement.to_user_id != actor.pk:
         raise ServiceError("Only the recipient can reject a settlement.")
     if settlement.status != Settlement.PENDING:
@@ -377,6 +395,7 @@ def can_delete_comment(user, comment) -> bool:
 
 @transaction.atomic
 def delete_comment(comment, actor):
+    _assert_writable(comment.expense.group)
     if not can_delete_comment(actor, comment):
         raise ServiceError("You cannot delete this comment.")
     audit(actor, "expense.comment_delete", comment.expense_id, {"comment_id": comment.pk})

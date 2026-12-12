@@ -4,7 +4,11 @@ from django.views.debug import SafeExceptionReporterFilter
 
 
 class SafeFinExceptionReporterFilter(SafeExceptionReporterFilter):
-    SENSITIVE_KEYS = frozenset({"fin", "fin_encrypted", "fin_hash", "password", "password1", "password2"})
+    SENSITIVE_KEYS = frozenset({
+        "fin", "fin_encrypted", "fin_hash",
+        "password", "password1", "password2",
+        "code", "totp_secret_encrypted", "totp_recovery_hashes",
+    })
 
     def get_post_parameters(self, request):
         params = super().get_post_parameters(request)

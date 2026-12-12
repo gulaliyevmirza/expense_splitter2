@@ -47,8 +47,16 @@ def expense_edit(request, pk):
         raise Http404
     existing_shares = list(expense.shares.select_related("user"))
     custom_preset = {}
-    if expense.split_type == Expense.SPLIT_EXACT and expense.currency == group.base_currency:
-        custom_preset = {s.user_id: s.share_base for s in existing_shares}
+    if expense.split_type == Expense.SPLIT_EXACT:
+        if expense.currency == group.base_currency:
+            custom_preset = {s.user_id: s.share_base for s in existing_shares}
+        else:
+            weights = {s.user_id: s.share_base for s in existing_shares if s.share_base > 0}
+            if weights:
+                custom_preset = {
+                    uid: services.money(v)
+                    for uid, v in services._allocate_weighted(expense.amount, weights).items()
+                }
     elif expense.split_type == Expense.SPLIT_PERCENT and expense.amount_base:
         custom_preset = {
             s.user_id: (s.share_base / expense.amount_base * 100).quantize(expense.amount_base.__class__("0.01"))
@@ -153,6 +161,9 @@ def recurring_action(request, pk):
     group, membership = member_or_404(request, rec.group_id)
     if not (membership.is_admin or rec.created_by_id == request.user.pk):
         raise Http404
+    if group.archived:
+        messages.error(request, _("This group is archived and read-only."))
+        return redirect("expenses:recurring_list", group_id=group.pk)
     action = request.POST.get("action")
     if action == "toggle":
         rec.active = not rec.active
@@ -192,7 +203,11 @@ def receipt(request, pk):
     expense, _g, _m = _expense_or_404(request, pk)
     if not expense.receipt:
         raise Http404
-    resp = FileResponse(expense.receipt.open("rb"), content_type="image/jpeg")
+    try:
+        fh = expense.receipt.open("rb")
+    except FileNotFoundError:
+        raise Http404
+    resp = FileResponse(fh, content_type="image/jpeg")
     resp["X-Content-Type-Options"] = "nosniff"
     resp["Cache-Control"] = "private, max-age=300"
     return resp

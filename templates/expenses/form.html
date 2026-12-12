@@ -12,7 +12,23 @@
 
 <div class="card">
   <form method="post" enctype="multipart/form-data" id="expense-form" novalidate
-        data-base="{{ group.base_currency }}" data-rate-url="{% url 'fx:rate' %}">{% csrf_token %}
+        data-base="{{ group.base_currency }}" data-rate-url="{% url 'fx:rate' %}"
+        data-i18n-pct-legend="{% trans 'Percentage per member (must total 100%)' %}"
+        data-i18n-exact-legend="{% trans 'Exact amount per member in' %}"
+        data-i18n-enter-amount="{% trans 'Enter an amount to preview the split.' %}"
+        data-i18n-waiting-rate="{% trans 'Waiting for exchange rate…' %}"
+        data-i18n-select-participant="{% trans 'Select at least one participant to preview the split.' %}"
+        data-i18n-equal-split="{% trans 'Equal split in' %}"
+        data-i18n-total="{% trans 'total' %}"
+        data-i18n-entered="{% trans 'Entered' %}"
+        data-i18n-ready="{% trans 'Ready to save' %}"
+        data-i18n-remaining="{% trans 'remaining' %}"
+        data-i18n-total-pct="{% trans 'Total percentage' %}"
+        data-i18n-loading-rate="{% trans 'Loading rate…' %}"
+        data-i18n-no-rate="{% trans 'No automatic rate available. Enter a manual rate below.' %}"
+        data-i18n-rate-as-of="{% trans 'rate as of' %}"
+        data-i18n-stale="{% trans 'rate may be outdated' %}"
+        data-i18n-rate-error="{% trans 'Could not load rate. Enter a manual rate.' %}">{% csrf_token %}
     {% if form.non_field_errors %}<ul class="errors msg error" role="alert">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
     <div class="grid grid-2">
       <div>{% include "partials/field.html" with field=form.title %}</div>
@@ -63,4 +79,4 @@
   </form>
 </div>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/expense-form.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/expense-form.js' %}?v=4" defer></script>{% endblock %}

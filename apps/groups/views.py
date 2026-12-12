@@ -108,7 +108,7 @@ def group_detail(request, pk):
         "currencies": settings.SUPPORTED_CURRENCIES, "filters": f, "filter_qs": params.urlencode(),
         "pending_in": pending_in, "pending_out": pending_out, "recent_settlements": recent_settlements,
         "my_balance": balances.get(request.user.pk, Decimal("0.00")),
-        "can_archive": (not group.archived) and group_is_settled(group),
+        "can_archive": (not group.archived) and all(b == 0 for b in balances.values()),
     })
 
 
@@ -187,6 +187,9 @@ def members(request, pk):
     group, membership = member_or_404(request, pk)
     form = InviteForm(request.POST or None)
     if request.method == "POST" and membership.is_admin and form.is_valid():
+        if group.archived:
+            messages.error(request, _("This group is archived and read-only."))
+            return redirect("groups:members", pk=group.pk)
         ident = request.user.pk
         if ratelimit.is_limited("invite", ident, settings.INVITE_RATE_LIMIT):
             messages.error(request, _("Too many invitations. Try again later."))
@@ -237,6 +240,9 @@ def invite_qr(request, pk):
 @require_POST
 def member_action(request, pk, user_id):
     group, membership = admin_or_404(request, pk)
+    if group.archived:
+        messages.error(request, _("This group is archived and read-only."))
+        return redirect("groups:members", pk=group.pk)
     target = get_object_or_404(Membership, group=group, user_id=user_id)
     action = request.POST.get("action")
     if action == "promote":
@@ -275,8 +281,14 @@ def leave(request, pk):
 @login_required
 @require_POST
 def invitation_respond(request, invitation_id):
-    inv = get_object_or_404(Invitation, pk=invitation_id, invitee=request.user, status=Invitation.PENDING)
+    inv = get_object_or_404(
+        Invitation.objects.select_related("group", "invited_by"),
+        pk=invitation_id, invitee=request.user, status=Invitation.PENDING,
+    )
     if request.POST.get("action") == "accept":
+        if inv.group.archived:
+            messages.error(request, _("This group is archived and read-only."))
+            return redirect("groups:list")
         Membership.objects.get_or_create(group=inv.group, user=request.user)
         inv.status = Invitation.ACCEPTED
         if inv.invited_by:
@@ -313,6 +325,9 @@ def regenerate_link(request, pk):
     import uuid
 
     group, _m = admin_or_404(request, pk)
+    if group.archived:
+        messages.error(request, _("This group is archived and read-only."))
+        return redirect("groups:members", pk=group.pk)
     group.invite_token = uuid.uuid4()
     group.save(update_fields=["invite_token"])
     messages.success(request, _("Invite link regenerated. The old link no longer works."))
@@ -332,7 +347,10 @@ def category_action(request, pk):
         else:
             messages.error(request, _("Invalid category."))
     else:
-        cat = get_object_or_404(Category, pk=request.POST.get("category_id") or 0, group=group)
+        raw_id = request.POST.get("category_id", "")
+        if not raw_id.isdigit():
+            raise Http404
+        cat = get_object_or_404(Category, pk=int(raw_id), group=group)
         if action == "rename" and request.POST.get("name", "").strip():
             cat.name = request.POST["name"].strip()[:40]
         elif action == "toggle":
@@ -346,7 +364,7 @@ def category_action(request, pk):
 def group_activity(request, pk):
     group, membership = member_or_404(request, pk)
     events = []
-    for e in Expense.objects.filter(group=group).select_related("payer", "category")[:30]:
+    for e in Expense.objects.filter(group=group).select_related("payer", "category").order_by("-created_at")[:30]:
         events.append({
             "at": e.created_at, "icon": "receipt", "kind": _("Expense"),
             "text": _("%(payer)s added “%(title)s” (%(amt)s %(cur)s)") % {
@@ -354,7 +372,7 @@ def group_activity(request, pk):
             },
             "url": reverse("expenses:detail", args=[e.pk]),
         })
-    for s in Settlement.objects.filter(group=group).select_related("from_user", "to_user")[:20]:
+    for s in Settlement.objects.filter(group=group).select_related("from_user", "to_user").order_by("-created_at")[:20]:
         events.append({
             "at": s.confirmed_at or s.created_at, "icon": "repeat", "kind": s.get_status_display(),
             "text": _("%(from_u)s → %(to_u)s: %(amt)s %(cur)s (%(status)s)") % {
@@ -363,7 +381,7 @@ def group_activity(request, pk):
             },
             "url": reverse("groups:detail", args=[group.pk]),
         })
-    for c in ExpenseComment.objects.filter(expense__group=group).select_related("author", "expense")[:20]:
+    for c in ExpenseComment.objects.filter(expense__group=group).select_related("author", "expense").order_by("-created_at")[:20]:
         events.append({
             "at": c.created_at, "icon": "message-square", "kind": _("Comment"),
             "text": _("%(author)s commented on “%(title)s”: %(snippet)s") % {
@@ -371,7 +389,7 @@ def group_activity(request, pk):
             },
             "url": reverse("expenses:detail", args=[c.expense_id]),
         })
-    for a in AuditLog.objects.filter(target=str(group.pk), action__startswith="group.").select_related("actor")[:20]:
+    for a in AuditLog.objects.filter(target=str(group.pk), action__startswith="group.").select_related("actor").order_by("-created_at")[:20]:
         events.append({
             "at": a.created_at, "icon": "activity", "kind": a.action,
             "text": f"{a.actor.display_name if a.actor else 'System'} · {a.action}",

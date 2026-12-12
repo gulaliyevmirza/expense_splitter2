@@ -39,6 +39,8 @@ class RateServiceTests(BaseTest):
 
     def test_missing_currency_returns_none(self):
         self.assertIsNone(services.get_rate("XYZ", "AZN"))
+        with self.assertRaises(ValueError):
+            services.convert(Decimal("10"), "XYZ", "AZN")
 
     def test_fallback_to_second_provider(self):
         ExchangeRate.objects.filter(source="cbar", currency="EUR").delete()

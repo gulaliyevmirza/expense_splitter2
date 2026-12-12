@@ -103,13 +103,17 @@ class LoginForm(forms.Form):
         password = data.get("password")
         if not email or not password:
             return data
-        ident = f"{email}|{ratelimit.client_ip(self.request)}"
+        ip = ratelimit.client_ip(self.request)
+        email_key = v.normalize_gmail(email) if email.endswith("@gmail.com") else email
+        ident = f"{email_key}|{ip}"
         limit = settings.LOGIN_RATE_LIMIT
-        if ratelimit.is_limited("login", ident, limit):
+        ip_limit = getattr(settings, "LOGIN_IP_RATE_LIMIT", (30, 15 * 60))
+        if ratelimit.is_limited("login", ident, limit) or ratelimit.is_limited("login_ip", ip, ip_limit):
             raise ValidationError(_("Too many failed attempts. Please try again in 15 minutes."), code="ratelimited")
         user = authenticate(self.request, username=email, password=password)
         if user is None:
             ratelimit.hit("login", ident, limit)
+            ratelimit.hit("login_ip", ip, ip_limit)
             raise ValidationError(_("Incorrect Gmail address or password."), code="invalid_login")
         if not user.email_verified:
             self.unverified_user = user
@@ -133,13 +137,13 @@ class VerifyCodeForm(forms.Form):
     )
     code = forms.CharField(
         label=_("6-digit verification code"),
-        max_length=6,
+        max_length=12,
         min_length=6,
         widget=forms.TextInput(
             attrs=_attrs(
                 inputmode="numeric",
                 autocomplete="one-time-code",
-                maxlength="6",
+                maxlength="12",
                 placeholder="123456",
             )
         ),

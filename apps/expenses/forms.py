@@ -167,6 +167,12 @@ class SettlementForm(forms.Form):
             self.initial.setdefault("currency", group.base_currency)
             self.initial.setdefault("date", timezone.localdate())
 
+    def clean_date(self):
+        d = self.cleaned_data["date"]
+        if d > timezone.localdate() + datetime.timedelta(days=1):
+            raise ValidationError(_("Date cannot be in the future."))
+        return d
+
 
 class CommentForm(forms.Form):
     body = forms.CharField(

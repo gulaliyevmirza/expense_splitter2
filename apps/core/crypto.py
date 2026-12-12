@@ -16,6 +16,8 @@ def _fernet() -> Fernet:
     key = settings.FIN_ENCRYPTION_KEY
     if key:
         return Fernet(key.encode() if isinstance(key, str) else key)
+    if not settings.DEBUG:
+        raise RuntimeError("FIN_ENCRYPTION_KEY is required when DEBUG is off.")
     return Fernet(base64.urlsafe_b64encode(_derive("fin-encryption")))
 
 
@@ -28,5 +30,10 @@ def decrypt_text(token: str) -> str:
 
 
 def keyed_hash(value: str) -> str:
-    key = settings.FIN_HMAC_KEY.encode() if settings.FIN_HMAC_KEY else _derive("fin-hmac")
+    if settings.FIN_HMAC_KEY:
+        key = settings.FIN_HMAC_KEY.encode()
+    elif not settings.DEBUG:
+        raise RuntimeError("FIN_HMAC_KEY is required when DEBUG is off.")
+    else:
+        key = _derive("fin-hmac")
     return hmac.new(key, value.encode(), hashlib.sha256).hexdigest()

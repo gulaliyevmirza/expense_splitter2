@@ -22,7 +22,17 @@ class GroupAndHelpTests(BaseTest):
         self.client.post(reverse("groups:members", args=[self.group.pk]), {"query": self.member.username})
         inv = Invitation.objects.get(group=self.group, invitee=self.member)
         self.assertFalse(Membership.objects.filter(group=self.group, user=self.member).exists())
+        # Cannot accept invitation while group is archived
+        self.group.archived = True
+        self.group.save(update_fields=["archived"])
         self.client.force_login(self.member)
+        self.client.post(reverse("groups:invitation", args=[inv.pk]), {"action": "accept"})
+        self.assertFalse(Membership.objects.filter(group=self.group, user=self.member).exists())
+        inv.refresh_from_db()
+        self.assertEqual(inv.status, Invitation.PENDING)
+        # Unarchive and accept succeeds
+        self.group.archived = False
+        self.group.save(update_fields=["archived"])
         self.client.post(reverse("groups:invitation", args=[inv.pk]), {"action": "accept"})
         self.assertTrue(Membership.objects.filter(group=self.group, user=self.member).exists())
 
@@ -91,6 +101,10 @@ class GroupAndHelpTests(BaseTest):
         })
         cat.refresh_from_db()
         self.assertTrue(cat.hidden)
+        bad_id = self.client.post(reverse("groups:categories", args=[self.group.pk]), {
+            "action": "toggle", "category_id": "abc",
+        })
+        self.assertEqual(bad_id.status_code, 404)
         self.client.post(reverse("groups:archive", args=[self.group.pk]))
         self.group.refresh_from_db()
         self.assertTrue(self.group.archived)
@@ -107,10 +121,12 @@ class GroupAndHelpTests(BaseTest):
         self.assertEqual(self.admin.theme, "dark")
 
     def test_group_activity_feed_and_permissions(self):
-        services.create_expense(
+        exp = services.create_expense(
             self.group, self.admin, title="Coffee Run", amount=Decimal("15.00"), currency="AZN",
             date=datetime.date.today(), payer=self.admin, category=default_category(), participants=[self.admin],
         )
+        for i in range(1, 23):
+            services.add_comment(exp, self.admin, f"Comment #{i:02d}")
         act_url = reverse("groups:activity", args=[self.group.pk])
         self.client.force_login(self.member)
         self.assertEqual(self.client.get(act_url).status_code, 404)
@@ -118,3 +134,15 @@ class GroupAndHelpTests(BaseTest):
         r = self.client.get(act_url)
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "Coffee Run")
+        self.assertContains(r, "Comment #22")
+        self.assertNotContains(r, "Comment #01")
+
+    def test_group_detail_computes_balances_once(self):
+        from unittest import mock
+        from apps.groups import views as group_views
+
+        self.client.force_login(self.admin)
+        with mock.patch("apps.groups.views.compute_balances", wraps=group_views.compute_balances) as spy:
+            r = self.client.get(reverse("groups:detail", args=[self.group.pk]))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(spy.call_count, 1)

@@ -18,6 +18,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_POST
@@ -27,6 +28,7 @@ from apps.core.models import audit
 
 from . import forms as f, totp
 from .models import User
+from .validators import normalize_gmail
 
 log = logging.getLogger(__name__)
 SALT = "accounts.email-verification"
@@ -134,6 +136,13 @@ def register(request):
     return render(request, "accounts/register.html", {"form": form})
 
 
+def _lookup_by_email(email, **extra):
+    email = (email or "").strip().lower()
+    if email.endswith("@gmail.com"):
+        return User.objects.filter(email_normalized=normalize_gmail(email), **extra).first()
+    return User.objects.filter(email=email, **extra).first()
+
+
 def verify_sent(request):
     pending_email = request.session.get("pending_verification_email", "")
     initial = {"email": pending_email} if pending_email else None
@@ -145,7 +154,7 @@ def verify_sent(request):
         elif form.is_valid():
             email = form.cleaned_data["email"].strip().lower()
             code = form.cleaned_data["code"]
-            user = User.objects.filter(email=email, email_verified=False).first()
+            user = _lookup_by_email(email, email_verified=False)
             if user and check_verification_code(user, code):
                 ratelimit.reset("verify_code", ip)
                 return _activate_and_login(request, user)
@@ -165,6 +174,11 @@ def verify_email(request, token):
         user = User.objects.get(pk=data["uid"])
     except (signing.BadSignature, User.DoesNotExist):
         return render(request, "accounts/verify_failed.html", status=400)
+    if not user.is_active or user.is_deleted:
+        return render(request, "accounts/verify_failed.html", status=400)
+    if user.email_verified:
+        messages.info(request, _("Your email is already verified. Please log in."))
+        return redirect("accounts:login")
     return _activate_and_login(request, user)
 
 
@@ -175,7 +189,7 @@ def resend_verification(request):
         email = form.cleaned_data["email"].strip().lower()
         if not ratelimit.is_limited("resend", ip, settings.PASSWORD_RESET_RATE_LIMIT):
             ratelimit.hit("resend", ip, settings.PASSWORD_RESET_RATE_LIMIT)
-            user = User.objects.filter(email=email, email_verified=False).first()
+            user = _lookup_by_email(email, email_verified=False)
             if user:
                 sent = send_verification_email(user, request=request)
                 request.session["pending_verification_email"] = user.email
@@ -197,7 +211,11 @@ def login_view(request):
     form = f.LoginForm(request, request.POST or None)
     if request.method == "POST" and form.is_valid():
         nxt = request.GET.get("next", "")
-        safe_next = nxt if nxt.startswith("/") and not nxt.startswith("//") else ""
+        safe_next = (
+            nxt
+            if nxt and url_has_allowed_host_and_scheme(nxt, allowed_hosts=None, require_https=request.is_secure())
+            else ""
+        )
         if form.user.totp_enabled:
             request.session["pending_2fa_uid"] = form.user.pk
             request.session["pending_2fa_at"] = timezone.now().timestamp()
@@ -214,9 +232,12 @@ def _verify_user_2fa(user, code):
     if not (user.totp_enabled and user.totp_secret_encrypted):
         return False, False
     secret = crypto.decrypt_text(user.totp_secret_encrypted)
-    if totp.verify_totp(secret, code):
+    cleaned = (code or "").strip().replace(" ", "")
+    if totp.verify_totp(secret, cleaned):
+        if not cache.add(f"totp_used:{user.pk}:{cleaned}", 1, 90):
+            return False, False
         return True, False
-    normalized = code.upper().replace("-", "")
+    normalized = cleaned.upper().replace("-", "")
     hashed = crypto.keyed_hash(f"recovery:{user.pk}:{normalized}")
     if hashed in user.totp_recovery_hashes:
         remaining = [h for h in user.totp_recovery_hashes if h != hashed]
@@ -249,6 +270,8 @@ def two_factor_verify(request):
             if ok:
                 ratelimit.reset("2fa", ident)
                 nxt = request.session.pop("pending_2fa_next", "")
+                if nxt and not url_has_allowed_host_and_scheme(nxt, allowed_hosts=None, require_https=request.is_secure()):
+                    nxt = ""
                 request.session.pop("pending_2fa_uid", None)
                 request.session.pop("pending_2fa_at", None)
                 login(request, user, backend="apps.accounts.backends.EmailBackend")
@@ -272,7 +295,9 @@ def two_factor_setup(request):
         request.session["setup_totp_secret"] = secret
     form = f.TotpCodeForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        if totp.verify_totp(secret, form.cleaned_data["code"]):
+        cleaned = form.cleaned_data["code"].strip().replace(" ", "")
+        if totp.verify_totp(secret, cleaned):
+            cache.add(f"totp_used:{request.user.pk}:{cleaned}", 1, 90)
             codes = totp.generate_recovery_codes()
             request.user.totp_secret_encrypted = crypto.encrypt_text(secret)
             request.user.totp_enabled = True
@@ -309,17 +334,25 @@ def two_factor_disable(request):
     if not request.user.totp_enabled:
         return redirect("accounts:profile")
     form = f.Disable2faForm(request.user, request.POST or None)
-    if request.method == "POST" and form.is_valid():
-        ok, _rec = _verify_user_2fa(request.user, form.cleaned_data["code"])
-        if ok:
-            request.user.totp_secret_encrypted = ""
-            request.user.totp_enabled = False
-            request.user.totp_recovery_hashes = []
-            request.user.save(update_fields=["totp_secret_encrypted", "totp_enabled", "totp_recovery_hashes"])
-            audit(request.user, "account.2fa_disable", request.user.pk, request=request)
-            messages.info(request, _("Two-factor authentication was disabled."))
-            return redirect("accounts:profile")
-        form.add_error("code", _("Invalid authenticator or recovery code."))
+    if request.method == "POST":
+        ident = f"2fa_disable:{request.user.pk}|{ratelimit.client_ip(request)}"
+        if ratelimit.is_limited("2fa_disable", ident, settings.LOGIN_RATE_LIMIT):
+            form.add_error(None, _("Too many failed attempts. Please try again later."))
+        elif form.is_valid():
+            ok, _rec = _verify_user_2fa(request.user, form.cleaned_data["code"])
+            if ok:
+                ratelimit.reset("2fa_disable", ident)
+                request.user.totp_secret_encrypted = ""
+                request.user.totp_enabled = False
+                request.user.totp_recovery_hashes = []
+                request.user.save(update_fields=["totp_secret_encrypted", "totp_enabled", "totp_recovery_hashes"])
+                audit(request.user, "account.2fa_disable", request.user.pk, request=request)
+                messages.info(request, _("Two-factor authentication was disabled."))
+                return redirect("accounts:profile")
+            ratelimit.hit("2fa_disable", ident, settings.LOGIN_RATE_LIMIT)
+            form.add_error("code", _("Invalid authenticator or recovery code."))
+        else:
+            ratelimit.hit("2fa_disable", ident, settings.LOGIN_RATE_LIMIT)
     return render(request, "accounts/two_factor_disable.html", {"form": form})
 
 
@@ -364,12 +397,14 @@ def profile(request):
             username_form = f.UsernameForm(request.POST, instance=request.user)
             if username_form.is_valid():
                 username_form.save()
+                cache.delete_many([f"lb:global:{p}" for p in ("month", "year", "all")])
                 messages.success(request, _("Username updated."))
                 return redirect("accounts:profile")
         elif action == "preferences":
             prefs_form = f.PreferencesForm(request.POST, instance=request.user)
             if prefs_form.is_valid():
                 prefs_form.save()
+                cache.delete_many([f"lb:global:{p}" for p in ("month", "year", "all")])
                 messages.success(request, _("Preferences saved."))
                 return redirect("accounts:profile")
         elif action == "avatar":
@@ -418,21 +453,41 @@ def password_change(request):
 @login_required
 @sensitive_post_parameters("password")
 def delete_account(request):
+    from django.db import transaction
+    from django.db.models import Q
+    from apps.expenses.models import RecurringExpense, Settlement
     from apps.expenses.services import user_has_open_balance
+    from apps.groups.models import Invitation, Membership
 
-    blocked = user_has_open_balance(request.user)
+    blocked_balance = user_has_open_balance(request.user)
+    sole_admin_groups = [
+        m.group
+        for m in Membership.objects.filter(user=request.user, role=Membership.ADMIN).select_related("group")
+        if m.group.memberships.count() > 1 and m.group.memberships.filter(role=Membership.ADMIN).count() == 1
+    ]
+    blocked = blocked_balance or bool(sole_admin_groups)
     form = f.DeleteAccountForm(request.user, request.POST or None)
     if request.method == "POST" and not blocked and form.is_valid():
-        from apps.groups.models import Membership
-
         user = request.user
-        audit(user, "account.delete", user.pk, request=request)
-        Membership.objects.filter(user=user).delete()
+        with transaction.atomic():
+            audit(user, "account.delete", user.pk, request=request)
+            Settlement.objects.filter(status=Settlement.PENDING).filter(
+                Q(from_user=user) | Q(to_user=user)
+            ).update(status=Settlement.REJECTED)
+            Invitation.objects.filter(status=Invitation.PENDING).filter(
+                Q(invitee=user) | Q(invited_by=user)
+            ).update(status=Invitation.DECLINED)
+            RecurringExpense.objects.filter(payer=user, active=True).update(active=False)
+            for rec in RecurringExpense.objects.filter(participants=user):
+                rec.participants.remove(user)
+            Membership.objects.filter(user=user).delete()
+            user.anonymize()
         logout(request)
-        user.anonymize()
         messages.info(request, _("Your account was deleted."))
         return redirect("core:home")
-    return render(request, "accounts/delete_account.html", {"form": form, "blocked": blocked})
+    return render(request, "accounts/delete_account.html", {
+        "form": form, "blocked": blocked, "blocked_balance": blocked_balance, "sole_admin_groups": sole_admin_groups,
+    })
 
 
 @login_required

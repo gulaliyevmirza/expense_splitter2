@@ -1,6 +1,8 @@
 import csv
 import io
 from datetime import date
+from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -47,7 +49,7 @@ def group_report_csv(request, group_id, year, month):
     w = csv.writer(buf)
     w.writerow(["Date", "Title", "Category", "Paid by", "Original amount", "Currency", "Rate", f"Amount ({group.base_currency})"])
     for e in report["expenses"]:
-        w.writerow([e.date, _safe(e.title), e.category.name, e.payer.display_name, e.amount, e.currency, e.fx_rate, e.amount_base])
+        w.writerow([e.date, _safe(e.title), _safe(e.category.name), _safe(e.payer.display_name), e.amount, e.currency, e.fx_rate, e.amount_base])
     w.writerow([])
     w.writerow(["Total", "", "", "", "", "", "", report["total"]])
     resp = HttpResponse(buf.getvalue(), content_type="text/csv; charset=utf-8")
@@ -57,30 +59,57 @@ def group_report_csv(request, group_id, year, month):
 
 def _safe(text):
     """Neutralize spreadsheet formula injection."""
-    return "'" + text if text[:1] in ("=", "+", "-", "@") else text
+    text = str(text or "")
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
+
+
+def _pdf_fonts():
+    """Register DejaVuSans for Azerbaijani/Cyrillic UTF-8 support; fall back to Helvetica."""
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+
+    reg = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    bold = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    if reg.exists() and bold.exists():
+        if "DejaVuSans" not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont("DejaVuSans", str(reg)))
+            pdfmetrics.registerFont(TTFont("DejaVuSans-Bold", str(bold)))
+        return "DejaVuSans", "DejaVuSans-Bold"
+    return "Helvetica", "Helvetica-Bold"
+
+
+def _pdf_styles(font_regular, font_bold):
+    from reportlab.lib.styles import getSampleStyleSheet
+
+    styles = getSampleStyleSheet()
+    for key in ("Normal", "Title", "Heading2", "Heading3"):
+        styles[key].fontName = font_bold if key != "Normal" else font_regular
+    return styles
 
 
 @login_required
 def group_report_pdf(request, group_id, year, month):
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
-    from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     group, _m = member_or_404(request, group_id)
     year, month = _period(year, month)
     r = build_group_report(group, year, month, request.user)
     cur = group.base_currency
-    styles = getSampleStyleSheet()
+    font_reg, font_bold = _pdf_fonts()
+    styles = _pdf_styles(font_reg, font_bold)
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, title=f"{group.name} report")
-    story = [Paragraph(f"{group.name} — {date(year, month, 1):%B %Y}", styles["Title"]),
-             Paragraph(f"Total spending: {r['total']} {cur}", styles["Heading3"]), Spacer(1, 8)]
+    story = [Paragraph(xml_escape(f"{group.name} — {date(year, month, 1):%B %Y}"), styles["Title"]),
+             Paragraph(xml_escape(f"Total spending: {r['total']} {cur}"), styles["Heading3"]), Spacer(1, 8)]
 
     def table(rows, header):
         t = Table([header] + rows, hAlign="LEFT")
         t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e3a8a")),
                                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                               ("FONTNAME", (0, 0), (-1, 0), font_bold),
+                               ("FONTNAME", (0, 1), (-1, -1), font_reg),
                                ("GRID", (0, 0), (-1, -1), 0.3, colors.grey)]))
         return t
 
@@ -131,17 +160,17 @@ def user_report_csv(request, year, month):
 def user_report_pdf(request, year, month):
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
-    from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     year, month = _period(year, month)
     r = build_user_report(request.user, year, month)
-    styles = getSampleStyleSheet()
+    font_reg, font_bold = _pdf_fonts()
+    styles = _pdf_styles(font_reg, font_bold)
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, title=f"Personal report {year}-{month:02d}")
     story = [
-        Paragraph(f"Personal Monthly Report — {date(year, month, 1):%B %Y}", styles["Title"]),
-        Paragraph(f"User: {request.user.display_name}", styles["Heading3"]),
+        Paragraph(xml_escape(f"Personal Monthly Report — {date(year, month, 1):%B %Y}"), styles["Title"]),
+        Paragraph(xml_escape(f"User: {request.user.display_name}"), styles["Heading3"]),
         Spacer(1, 8),
     ]
     rows = [
@@ -152,6 +181,8 @@ def user_report_pdf(request, year, month):
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e3a8a")),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 0), font_bold),
+        ("FONTNAME", (0, 1), (-1, -1), font_reg),
         ("GRID", (0, 0), (-1, -1), 0.3, colors.grey),
     ]))
     story.append(t)

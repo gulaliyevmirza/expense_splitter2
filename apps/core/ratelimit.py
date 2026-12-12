@@ -1,9 +1,18 @@
 """Simple cache-based rate limiting (SEC-6)."""
 
+from django.conf import settings
 from django.core.cache import cache
 
 
 def client_ip(request) -> str:
+    if request is None:
+        return "unknown"
+    trusted_proxies = getattr(settings, "TRUSTED_PROXY_COUNT", 0)
+    if trusted_proxies > 0:
+        xff = request.META.get("HTTP_X_FORWARDED_FOR", "")
+        parts = [p.strip() for p in xff.split(",") if p.strip()]
+        if len(parts) >= trusted_proxies:
+            return parts[-trusted_proxies]
     return request.META.get("REMOTE_ADDR", "unknown")
 
 

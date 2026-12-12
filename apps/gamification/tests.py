@@ -72,12 +72,16 @@ class PointsTests(BaseTest):
         self.assertEqual(rows[0]["points"], rows[1]["points"])
 
     def test_global_leaderboard_respects_opt_out(self):
+        from django.urls import reverse
+
         expense(self.g, self.a, [self.a, self.b])
         settle(self.g, self.b, self.a, "50.00")
-        self.assertIn(self.b.pk, [r["user"].pk for r in gam.compute_leaderboard(None, "all")])
-        self.b.show_in_global_leaderboard = False
-        self.b.save()
-        self.assertNotIn(self.b.pk, [r["user"].pk for r in gam.compute_leaderboard(None, "all")])
+        # Populate global leaderboard cache
+        self.assertIn(self.b.pk, [r["user"].pk for r in gam.leaderboard(None, "all")])
+        # Opt out via profile view -> cache must be invalidated immediately
+        self.client.force_login(self.b)
+        self.client.post(reverse("accounts:profile"), {"action": "preferences", "theme": self.b.theme})
+        self.assertNotIn(self.b.pk, [r["user"].pk for r in gam.leaderboard(None, "all")])
 
 
 class BadgeTests(BaseTest):

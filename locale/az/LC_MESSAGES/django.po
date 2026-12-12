@@ -93,6 +93,15 @@ msgstr "Authenticator kodu və ya ehtiyat kod"
 msgid "Current password"
 msgstr "Cari şifrə"
 
+msgid "System"
+msgstr "Sistem"
+
+msgid "Light"
+msgstr "İşıqlı"
+
+msgid "Dark"
+msgstr "Tünd"
+
 msgid "Please enter a valid Gmail address ending in @gmail.com."
 msgstr "@gmail.com ilə bitən etibarlı Gmail ünvanı daxil edin."
 
@@ -128,6 +137,9 @@ msgstr "Çox sayda təsdiq cəhdi. Daha sonra yenidən cəhd edin."
 
 msgid "Invalid or expired verification code. Please check your email or request a new one."
 msgstr "Təsdiq kodu yanlışdır və ya vaxtı bitib. Emailinizi yoxlayın və ya yenisini istəyin."
+
+msgid "Your email is already verified. Please log in."
+msgstr "Emailiniz artıq təsdiqlənib. Zəhmət olmasa daxil olun."
 
 msgid "Could not send the email right now. Please check the server SMTP configuration."
 msgstr "Hazırda email göndərilə bilmədi. Serverin SMTP ayarlarını yoxlayın."
@@ -255,6 +267,75 @@ msgstr "Tezlik"
 msgid "First / next date"
 msgstr "İlk / növbəti tarix"
 
+msgid "Tag"
+msgstr "Teq"
+
+msgid "Dining"
+msgstr "Yemək"
+
+msgid "Groceries"
+msgstr "Ərzaq"
+
+msgid "Transport"
+msgstr "Nəqliyyat"
+
+msgid "Accommodation"
+msgstr "Yerləşmə"
+
+msgid "Utilities"
+msgstr "Kommunal"
+
+msgid "Rent / Home"
+msgstr "Kirayə / Ev"
+
+msgid "Entertainment"
+msgstr "Əyləncə"
+
+msgid "Shopping"
+msgstr "Alış-veriş"
+
+msgid "Health"
+msgstr "Sağlamlıq"
+
+msgid "Travel"
+msgstr "Səyahət"
+
+msgid "Coffee"
+msgstr "Qəhvə"
+
+msgid "Bills"
+msgstr "Hesablar"
+
+msgid "Finance"
+msgstr "Maliyyə"
+
+msgid "Equal"
+msgstr "Bərabər"
+
+msgid "Exact amounts"
+msgstr "Dəqiq məbləğlər"
+
+msgid "Percentages"
+msgstr "Faizlərlə"
+
+msgid "Pending"
+msgstr "Gözləyir"
+
+msgid "Confirmed"
+msgstr "Təsdiqlənib"
+
+msgid "Rejected"
+msgstr "Rədd edilib"
+
+msgid "Weekly"
+msgstr "Həftəlik"
+
+msgid "Monthly"
+msgstr "Aylıq"
+
+msgid "Yearly"
+msgstr "İllik"
+
 msgid "Expense added."
 msgstr "Xərc əlavə edildi."
 
@@ -306,6 +387,57 @@ msgstr "Ödəniş təsdiqləndi. Balanslar yeniləndi."
 msgid "Settlement rejected."
 msgstr "Ödəniş rədd edildi."
 
+msgid "First Settle"
+msgstr "İlk Ödəniş"
+
+msgid "Confirm your first settlement"
+msgstr "İlk ödənişinizi təsdiqləyin"
+
+msgid "Quick Payer"
+msgstr "Sürətli Ödəyici"
+
+msgid "Settle 5 debts within 3 days"
+msgstr "5 borcu 3 gün ərzində bağlayın"
+
+msgid "Debt-Free"
+msgstr "Borcsuz"
+
+msgid "Reach a zero balance in all groups"
+msgstr "Bütün qruplarda sıfır balansa çatın"
+
+msgid "Streak Keeper"
+msgstr "Ardıcıllıq Ustası"
+
+msgid "Settle on time for 3 consecutive months"
+msgstr "3 ay ardıcıl vaxtında hesablaşın"
+
+msgid "Reliable Friend"
+msgstr "Etibarlı Dost"
+
+msgid "20 confirmed settlements with no overdue debt"
+msgstr "Gecikmiş borc olmadan 20 təsdiqlənmiş ödəniş"
+
+msgid "Group Hero"
+msgstr "Qrup Qəhrəmanı"
+
+msgid "Create a group that completes 50 settled expenses"
+msgstr "50 hesablaşmış xərci tamamlayan qrup yaradın"
+
+msgid "Globetrotter"
+msgstr "Səyyah"
+
+msgid "Add expenses in 5 or more currencies"
+msgstr "5 və ya daha çox valyutada xərc əlavə edin"
+
+msgid "This month"
+msgstr "Bu ay"
+
+msgid "This year"
+msgstr "Bu il"
+
+msgid "All time"
+msgstr "Bütün dövr"
+
 msgid "Group name"
 msgstr "Qrup adı"
 
@@ -326,6 +458,18 @@ msgstr "İkon"
 
 msgid "Color"
 msgstr "Rəng"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Member"
+msgstr "Üzv"
+
+msgid "Accepted"
+msgstr "Qəbul edilib"
+
+msgid "Declined"
+msgstr "İmtina edilib"
 
 msgid "Group created. Invite your friends!"
 msgstr "Qrup yaradıldı. Dostlarınızı dəvət edin!"
@@ -414,6 +558,96 @@ msgstr "Şərh"
 msgid "%(author)s commented on “%(title)s”: %(snippet)s"
 msgstr "%(author)s “%(title)s” xərcinə şərh yazdı: %(snippet)s"
 
+msgid "How do I add an expense?"
+msgstr "Xərc necə əlavə olunur?"
+
+msgid "Open a group, press “Add expense”, fill in the title, amount, currency, category, who paid and who shared it. You will see the equal split preview before saving."
+msgstr "Qrupu açın, “Xərc əlavə et” düyməsinə basın, başlıq, məbləğ, valyuta, kateqoriya, kimin ödədiyini və kimlərin paylaşdığını doldurun. Yadda saxlamazdan əvvəl bölgü önizləməsini görəcəksiniz."
+
+msgid "How is an expense split?"
+msgstr "Xərc necə bölünür?"
+
+msgid "Equally between the selected participants. Amounts are handled in cents; any remaining cent is assigned deterministically so shares always add up exactly to the total (100.00 split 3 ways = 33.34 + 33.33 + 33.33)."
+msgstr "Seçilmiş iştirakçılar arasında bərabər (və ya dəqiq məbləğ / faizlə). Məbləğlər qəpiklə hesablanır; qalıq qəpik deterministik paylanır ki, cəm həmişə dəqiq olsun (100.00 / 3 = 33.34 + 33.33 + 33.33)."
+
+msgid "What if an expense is in another currency?"
+msgstr "Xərc başqa valyutada olarsa nə baş verir?"
+
+msgid "Pick the currency in the form. The app converts it to the group's base currency using the latest exchange rate and freezes that rate on the expense, so past balances never change."
+msgstr "Formada valyutanı seçin. Tətbiq ən son məzənnə ilə qrupun əsas valyutasına çevirir və həmin məzənnəni xərc üzərində dondurur ki, keçmiş balanslar dəyişməsin."
+
+msgid "What if the exchange-rate service is down?"
+msgstr "Məzənnə xidməti əlçatan olmasa nə etməli?"
+
+msgid "The most recent cached rate is used with a “rate as of” warning, and you may enter a manual rate."
+msgstr "Ən son keşlənmiş məzənnə tarix xəbərdarlığı ilə istifadə olunur, həmçinin əl ilə məzənnə daxil edə bilərsiniz."
+
+msgid "How do I settle a debt?"
+msgstr "Borcu necə bağlayım?"
+
+msgid "Open the group, press “Record settlement”, choose who you paid and how much. The recipient must confirm it before balances change."
+msgstr "Qrupu açın, “Ödəniş qeyd et” düyməsinə basın, kimə və nə qədər ödədiyinizi seçin. Balanslar yalnız qarşı tərəf təsdiqlədikdə yenilənir."
+
+msgid "Why can't I leave a group?"
+msgstr "Niyə qrupdan çıxa bilmirəm?"
+
+msgid "You can only leave when your balance is zero. Settle up first."
+msgstr "Yalnız balansınız sıfır olduqda qrupdan çıxa bilərsiniz. Əvvəlcə hesablaşın."
+
+msgid "Can I change my name or FIN?"
+msgstr "Adımı və ya FİN kodumu dəyişə bilərəm?"
+
+msgid "No. Your legal name and FIN are permanent so that others can trust who you are. Contact support to request a correction."
+msgstr "Xeyr. Rəsmi adınız və FİN kodunuz daimidir ki, digər üzvlər sizə güvənə bilsin. Düzəliş üçün dəstəklə əlaqə saxlayın."
+
+msgid "How do points and badges work?"
+msgstr "Xallar və nişanlar necə işləyir?"
+
+msgid "Points and badges come only from confirmed settlements: +10 per settled debt, +5 if settled within 3 days, +2 within 7 days, and a small penalty for debts overdue by more than 14 days."
+msgstr "Xallar və nişanlar yalnız təsdiqlənmiş ödənişlərdən verilir: hər bağlanmış borca +10, 3 gün ərzində +5, 7 gün ərzində +2, 14 gündən artıq gecikməyə isə kiçik cərimə."
+
+msgid "Adding expenses"
+msgstr "Xərc əlavə etmək"
+
+msgid "Group → Add expense. The payer defaults to you and all members are selected as participants."
+msgstr "Qrup → Xərc əlavə et. Ödəyici standart olaraq siz, iştirakçılar isə bütün üzvlər seçilir."
+
+msgid "Splitting"
+msgstr "Bölgü"
+
+msgid "Uncheck members who did not take part. The preview shows each person's share."
+msgstr "İştirak etməyən üzvlərin işarəsini götürün. Önizləmə hər kəsin payını göstərir."
+
+msgid "Currencies"
+msgstr "Valyutalar"
+
+msgid "Each group has a base currency. Foreign expenses are shown in both the original and base currency."
+msgstr "Hər qrupun əsas valyutası var. Xarici valyutalı xərclər həm orijinal, həm də əsas valyutada göstərilir."
+
+msgid "Settling up"
+msgstr "Hesablaşma"
+
+msgid "Use the suggested repayments on the group page: they minimise the number of transfers."
+msgstr "Qrup səhifəsindəki tövsiyə olunan ödənişlərdən istifadə edin: köçürmələrin sayını minimuma endirir."
+
+msgid "The currency in which a group's balances are calculated and displayed."
+msgstr "Qrup balanslarının hesablandığı və göstərildiyi valyuta."
+
+msgid "Settlement"
+msgstr "Ödəniş (Hesablaşma)"
+
+msgid "A recorded repayment between two members that reduces a debt."
+msgstr "İki üzv arasında borcu azaldan qeydə alınmış ödəniş."
+
+msgid "Fixed identification number from your national ID; exactly 7 characters."
+msgstr "Şəxsiyyət vəsiqənizdəki fərdi identifikasiya nömrəsi; dəqiq 7 simvol."
+
+msgid "Balance"
+msgstr "Balans"
+
+msgid "What you are owed (positive) or owe (negative) within a group."
+msgstr "Qrup daxilində sizə çatacaq (müsbət) və ya borclu olduğunuz (mənfi) məbləğ."
+
 msgid "Subject"
 msgstr "Mövzu"
 
@@ -422,6 +656,36 @@ msgstr "Necə kömək edə bilərik?"
 
 msgid "Thanks! Your message was sent to support."
 msgstr "Təşəkkür edirik! Mesajınız dəstək komandasına göndərildi."
+
+msgid "Added to a group"
+msgstr "Qrupa əlavə olundu"
+
+msgid "New expense involving me"
+msgstr "Mənə aid yeni xərc"
+
+msgid "Expense edited"
+msgstr "Xərc redaktə edildi"
+
+msgid "Expense deleted"
+msgstr "Xərc silindi"
+
+msgid "New comment on an expense"
+msgstr "Xərcə yeni şərh"
+
+msgid "Settlement requested"
+msgstr "Ödəniş təsdiqi istənildi"
+
+msgid "Settlement confirmed"
+msgstr "Ödəniş təsdiqləndi"
+
+msgid "Payment reminder"
+msgstr "Ödəniş xatırlatması"
+
+msgid "Monthly report ready"
+msgstr "Aylıq hesabat hazırdır"
+
+msgid "Badge earned"
+msgstr "Nişan qazanıldı"
 
 msgid "Notify me about"
 msgstr "Mənə bu barədə bildiriş göndər"
@@ -440,6 +704,12 @@ msgstr "Hesabı sil"
 
 msgid "You still have an unsettled balance in one or more groups. Settle up first, then delete your account."
 msgstr "Bir və ya daha çox qrupda bağlanmamış balansınız var. Əvvəlcə hesablaşın, sonra hesabınızı silin."
+
+msgid "You are the only admin in one or more groups with other members. Promote another admin first, then delete your account."
+msgstr "Digər üzvləri olan bir və ya bir neçə qrupun tək adminisiniz. Əvvəlcə başqa bir admin təyin edin, sonra hesabınızı silin."
+
+msgid "Manage members"
+msgstr "Üzvləri idarə et"
 
 msgid "Go to my groups"
 msgstr "Qruplarıma keç"
@@ -941,6 +1211,51 @@ msgstr "Dəyişiklik tarixçəsi"
 msgid "No history recorded."
 msgstr "Tarixçə qeydi yoxdur."
 
+msgid "Percentage per member (must total 100%%)"
+msgstr "Üzv üzrə faiz (cəmi 100%% olmalıdır)"
+
+msgid "Exact amount per member in"
+msgstr "Üzv üzrə dəqiq məbləğ:"
+
+msgid "Enter an amount to preview the split."
+msgstr "Bölgünü görmək üçün məbləğ daxil edin."
+
+msgid "Waiting for exchange rate…"
+msgstr "Məzənnə yüklənir…"
+
+msgid "Select at least one participant to preview the split."
+msgstr "Bölgünü görmək üçün ən azı bir iştirakçı seçin."
+
+msgid "Equal split in"
+msgstr "Bərabər bölgü:"
+
+msgid "total"
+msgstr "cəmi"
+
+msgid "Entered"
+msgstr "Daxil edilib"
+
+msgid "Ready to save"
+msgstr "Saxlamağa hazırdır"
+
+msgid "remaining"
+msgstr "qalıq"
+
+msgid "Total percentage"
+msgstr "Ümumi faiz"
+
+msgid "Loading rate…"
+msgstr "Məzənnə yüklənir…"
+
+msgid "No automatic rate available. Enter a manual rate below."
+msgstr "Avtomatik məzənnə yoxdur. Aşağıda əl ilə məzənnə daxil edin."
+
+msgid "rate may be outdated"
+msgstr "məzənnə köhnəlmiş ola bilər"
+
+msgid "Could not load rate. Enter a manual rate."
+msgstr "Məzənnə yüklənə bilmədi. Əl ilə məzənnə daxil edin."
+
 msgid "Custom split per member"
 msgstr "Üzv üzrə fərdi bölgü"
 
@@ -1034,9 +1349,6 @@ msgstr "Qlobal"
 msgid "Period"
 msgstr "Dövr"
 
-msgid "Member"
-msgstr "Üzv"
-
 msgid "Points"
 msgstr "Xallar"
 
@@ -1124,14 +1436,8 @@ msgstr "Qarşı tərəfin təsdiqi gözlənilir"
 msgid "You"
 msgstr "Siz"
 
-msgid "Pending"
-msgstr "Gözləyir"
-
 msgid "Member balances"
 msgstr "Üzv balansları"
-
-msgid "Balance"
-msgstr "Balans"
 
 msgid "Suggested repayments"
 msgstr "Tövsiyə olunan ödənişlər"
@@ -1213,9 +1519,6 @@ msgstr "Qəbul et"
 
 msgid "Decline"
 msgstr "İmtina et"
-
-msgid "Admin"
-msgstr "Admin"
 
 msgid "Create a group to start recording shared expenses."
 msgstr "Ortaq xərcləri qeyd etmək üçün qrup yaradın."
@@ -1477,9 +1780,6 @@ msgstr "Bütün qruplar üzrə xərclərinizin, paylarınızın, ödənişlərin
 
 msgid "Last month"
 msgstr "Keçən ay"
-
-msgid "This month"
-msgstr "Bu ay"
 
 msgid "Group reports"
 msgstr "Qrup hesabatları"

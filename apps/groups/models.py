@@ -2,6 +2,7 @@ import uuid
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Group(models.Model):
@@ -30,7 +31,7 @@ class Group(models.Model):
 
 class Membership(models.Model):
     ADMIN, MEMBER = "admin", "member"
-    ROLES = [(ADMIN, "Admin"), (MEMBER, "Member")]
+    ROLES = [(ADMIN, _("Admin")), (MEMBER, _("Member"))]
 
     group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name="memberships")
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="memberships")
@@ -48,7 +49,7 @@ class Membership(models.Model):
 
 class Invitation(models.Model):
     PENDING, ACCEPTED, DECLINED = "pending", "accepted", "declined"
-    STATUSES = [(PENDING, "Pending"), (ACCEPTED, "Accepted"), (DECLINED, "Declined")]
+    STATUSES = [(PENDING, _("Pending")), (ACCEPTED, _("Accepted")), (DECLINED, _("Declined"))]
 
     group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name="invitations")
     invitee = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="invitations")

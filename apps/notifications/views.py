@@ -1,5 +1,7 @@
+import ipaddress
 import json
 from datetime import time
+from urllib.parse import urlparse
 
 from django import forms
 from django.conf import settings
@@ -7,6 +9,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
@@ -36,7 +39,11 @@ def open_notification(request, pk):
     if not n.read:
         n.read = True
         n.save(update_fields=["read"])
-    target = n.url if n.url.startswith("/") and not n.url.startswith("//") else "/notifications/"
+    target = (
+        n.url
+        if n.url and url_has_allowed_host_and_scheme(n.url, allowed_hosts=None, require_https=request.is_secure())
+        else "/notifications/"
+    )
     return redirect(target)
 
 
@@ -72,6 +79,27 @@ def preferences(request):
     })
 
 
+def _is_safe_push_endpoint(endpoint) -> bool:
+    if not isinstance(endpoint, str) or not (10 <= len(endpoint) <= 500):
+        return False
+    parsed = urlparse(endpoint)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        return False
+    host = parsed.hostname.lower().rstrip(".")
+    if host in ("localhost",) or host.endswith((".local", ".internal", ".localhost")) or "." not in host:
+        try:
+            ipaddress.ip_address(host)
+        except ValueError:
+            return False
+    try:
+        ip = ipaddress.ip_address(host)
+        if not ip.is_global:
+            return False
+    except ValueError:
+        pass
+    return True
+
+
 @login_required
 @require_POST
 def push_subscribe(request):
@@ -79,13 +107,20 @@ def push_subscribe(request):
         data = json.loads(request.body)
         endpoint = data["endpoint"]
         keys = data["keys"]
-        if not str(endpoint).startswith("https://"):
+        p256dh = keys["p256dh"]
+        auth = keys["auth"]
+        if not _is_safe_push_endpoint(endpoint):
             raise ValueError
-        PushSubscription.objects.update_or_create(
-            endpoint=endpoint, defaults={"user": request.user, "p256dh": keys["p256dh"], "auth": keys["auth"]}
-        )
+        if not (isinstance(p256dh, str) and 1 <= len(p256dh) <= 200 and isinstance(auth, str) and 1 <= len(auth) <= 100):
+            raise ValueError
     except (ValueError, KeyError, TypeError):
         return JsonResponse({"ok": False}, status=400)
+    existing = PushSubscription.objects.filter(endpoint=endpoint).first()
+    if existing and existing.user_id != request.user.pk:
+        return JsonResponse({"ok": False}, status=403)
+    PushSubscription.objects.update_or_create(
+        endpoint=endpoint, defaults={"user": request.user, "p256dh": p256dh, "auth": auth}
+    )
     return JsonResponse({"ok": True})
 
 
@@ -102,9 +137,16 @@ def push_unsubscribe(request):
 
 def service_worker(request):
     """Served from the site root so its scope covers the whole app."""
+    from pathlib import Path
     from django.contrib.staticfiles import finders
+    from django.http import Http404
 
     path = finders.find("js/sw.js")
+    if not path:
+        candidate = Path(settings.STATIC_ROOT) / "js" / "sw.js"
+        if not candidate.is_file():
+            raise Http404
+        path = str(candidate)
     with open(path, "rb") as fh:
         resp = HttpResponse(fh.read(), content_type="application/javascript")
     resp["Service-Worker-Allowed"] = "/"

@@ -56,16 +56,44 @@ class ReportTests(BaseTest):
         self.assertTrue(u_pdf.content.startswith(b"%PDF"))
 
     def test_csv_formula_injection_neutralized(self):
+        from apps.expenses.models import Category
+
+        evil_cat = Category.objects.create(group=self.g, name="=SUM(A1)", icon="tag", color="1")
         services.create_expense(self.g, self.a, title="=HYPERLINK(1)", amount=Decimal("1"), currency="AZN", date=TODAY,
-                                payer=self.a, category=self.food, participants=[self.a])
+                                payer=self.a, category=evil_cat, participants=[self.a])
         self.client.force_login(self.a)
         body = self.client.get(reverse("reports:csv", args=[self.g.pk, TODAY.year, TODAY.month])).content.decode()
         self.assertIn("'=HYPERLINK", body)
+        self.assertIn("'=SUM(A1)", body)
+
+    def test_pdf_handles_xml_special_chars_and_unicode(self):
+        self.g.name = "Bakı & Şəki <2026>"
+        self.g.save(update_fields=["name"])
+        self.client.force_login(self.a)
+        pdf = self.client.get(reverse("reports:pdf", args=[self.g.pk, TODAY.year, TODAY.month]))
+        self.assertEqual(pdf.status_code, 200)
+        self.assertTrue(pdf.content.startswith(b"%PDF"))
+        updf = self.client.get(reverse("reports:user_pdf", args=[TODAY.year, TODAY.month]))
+        self.assertEqual(updf.status_code, 200)
+        self.assertTrue(updf.content.startswith(b"%PDF"))
 
     def test_monthly_command_notifies_once(self):
         call_command("generate_monthly_reports", year=TODAY.year, month=TODAY.month)
         call_command("generate_monthly_reports", year=TODAY.year, month=TODAY.month)
         self.assertEqual(Notification.objects.filter(user=self.a, kind=Notification.REPORT).count(), 1)
+
+    def test_same_name_custom_category_not_overwritten(self):
+        from apps.expenses.models import Category
+
+        custom_rent = Category.objects.create(group=self.g, name="Rent", icon="home", color="4")
+        services.create_expense(
+            self.g, self.a, title="Garage Rent", amount=Decimal("25.00"), currency="AZN", date=TODAY.replace(day=1),
+            payer=self.a, category=custom_rent, participants=[self.a, self.b],
+        )
+        r = build_group_report(self.g, TODAY.year, TODAY.month, self.a)
+        rent_rows = [c for c in r["categories"] if c["name"] == "Rent"]
+        self.assertEqual(len(rent_rows), 2)
+        self.assertEqual(sum(c["total"] for c in r["categories"]), Decimal("125.00"))
 
 
 class NotificationTests(BaseTest):
@@ -97,26 +125,50 @@ class NotificationTests(BaseTest):
 
     def test_push_subscription_requires_https(self):
         u = make_user("pushuser001")
+        other = make_user("pushuser002")
         self.client.force_login(u)
-        bad = self.client.post(reverse("notifications:push_subscribe"), '{"endpoint":"http://x","keys":{"p256dh":"a","auth":"b"}}',
-                               content_type="application/json")
-        self.assertEqual(bad.status_code, 400)
+        for bad_ep in ("http://x.example/1", "https://127.0.0.1/push", "https://169.254.169.254/latest", "https://localhost/p", "https://[::1]/p"):
+            bad = self.client.post(reverse("notifications:push_subscribe"), f'{{"endpoint":"{bad_ep}","keys":{{"p256dh":"a","auth":"b"}}}}',
+                                   content_type="application/json")
+            self.assertEqual(bad.status_code, 400, bad_ep)
+        too_long = self.client.post(reverse("notifications:push_subscribe"),
+                                    '{"endpoint":"https://push.example/1","keys":{"p256dh":"' + ("a" * 201) + '","auth":"b"}}',
+                                    content_type="application/json")
+        self.assertEqual(too_long.status_code, 400)
         ok = self.client.post(reverse("notifications:push_subscribe"), '{"endpoint":"https://push.example/1","keys":{"p256dh":"a","auth":"b"}}',
                               content_type="application/json")
         self.assertEqual(ok.status_code, 200)
         self.assertEqual(PushSubscription.objects.filter(user=u).count(), 1)
+        # Another user cannot hijack an existing subscription endpoint
+        self.client.force_login(other)
+        hijack = self.client.post(reverse("notifications:push_subscribe"), '{"endpoint":"https://push.example/1","keys":{"p256dh":"c","auth":"d"}}',
+                                  content_type="application/json")
+        self.assertEqual(hijack.status_code, 403)
+        self.assertEqual(PushSubscription.objects.get(endpoint="https://push.example/1").user_id, u.pk)
 
     def test_open_notification_blocks_external_redirect(self):
         u = make_user("openuser001")
-        n = notify(u, Notification.BADGE, "t", url="//evil.example")
         self.client.force_login(u)
-        r = self.client.get(reverse("notifications:open", args=[n.pk]))
-        self.assertEqual(r["Location"], "/notifications/")
+        for bad_url in ("//evil.example", "/\\evil.example", "https://evil.example"):
+            n = notify(u, Notification.BADGE, "t", url=bad_url)
+            r = self.client.get(reverse("notifications:open", args=[n.pk]))
+            self.assertEqual(r["Location"], "/notifications/", bad_url)
 
     def test_service_worker_served(self):
+        from unittest import mock
+
         r = self.client.get("/sw.js")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r["Service-Worker-Allowed"], "/")
+        # Falls back to STATIC_ROOT or returns 404 cleanly when finders returns None
+        with tempfile.TemporaryDirectory() as tmp:
+            with override_settings(STATIC_ROOT=Path(tmp)), mock.patch("django.contrib.staticfiles.finders.find", return_value=None):
+                self.assertEqual(self.client.get("/sw.js").status_code, 404)
+                (Path(tmp) / "js").mkdir()
+                (Path(tmp) / "js" / "sw.js").write_text("// sw fallback")
+                fb = self.client.get("/sw.js")
+                self.assertEqual(fb.status_code, 200)
+                self.assertIn(b"sw fallback", fb.content)
 
 
 class BackupTests(BaseTest):

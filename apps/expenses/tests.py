@@ -101,6 +101,24 @@ class ExpenseFlowTests(BaseTest):
         self.assertTrue(e.fx_manual)
         self.assertEqual(e.amount_base, Decimal("1.50"))
 
+    def test_zero_converted_amount_rejected(self):
+        from apps.gamification.models import UserBadge
+
+        with self.assertRaises(services.ServiceError):
+            self.add(currency="TRY", amount="0.01")
+        with self.assertRaises(services.ServiceError):
+            services.request_settlement(
+                self.group, self.b, to_user=self.a, amount=Decimal("0.01"), currency="TRY", date=TODAY
+            )
+        e = self.add(currency="AZN", amount="10.00")
+        with self.assertRaises(services.ServiceError):
+            services.update_expense(
+                e, self.a, title="Tiny", amount=Decimal("0.01"), currency="TRY", date=TODAY,
+                payer=self.a, category=self.cat, participants=[self.a, self.b],
+            )
+        self.assertFalse(Settlement.objects.exists())
+        self.assertFalse(UserBadge.objects.filter(user=self.b).exists())
+
     def test_edit_permissions_audit_and_notifications(self):
         from apps.core.models import AuditLog
 
@@ -123,10 +141,44 @@ class ExpenseFlowTests(BaseTest):
             self.add(participants=[self.a, outsider])
 
     def test_archived_group_is_read_only(self):
+        from apps.expenses.models import ExpenseComment, RecurringExpense
+
+        exp = self.add()
+        comment = services.add_comment(exp, self.a, "Before archive")
+        settlement = services.request_settlement(
+            self.group, self.b, to_user=self.a, amount=Decimal("25.00"), currency="AZN", date=TODAY
+        )
+        rec = RecurringExpense.objects.create(
+            group=self.group, title="Sub", amount=Decimal("10.00"), currency="AZN",
+            payer=self.a, category=self.cat, frequency=RecurringExpense.MONTHLY,
+            next_run=TODAY, created_by=self.a,
+        )
+        rec.participants.set([self.a, self.b])
         self.group.archived = True
         self.group.save()
         with self.assertRaises(services.ServiceError):
             self.add()
+        with self.assertRaises(services.ServiceError):
+            services.confirm_settlement(settlement, self.a)
+        with self.assertRaises(services.ServiceError):
+            services.reject_settlement(settlement, self.a)
+        with self.assertRaises(services.ServiceError):
+            services.delete_comment(comment, self.a)
+        self.client.force_login(self.a)
+        self.client.post(reverse("expenses:recurring_action", args=[rec.pk]), {"action": "toggle"})
+        rec.refresh_from_db()
+        self.assertTrue(rec.active)
+        self.client.post(reverse("expenses:recurring_action", args=[rec.pk]), {"action": "delete"})
+        self.assertTrue(RecurringExpense.objects.filter(pk=rec.pk).exists())
+        self.assertTrue(ExpenseComment.objects.filter(pk=comment.pk).exists())
+
+    def test_missing_receipt_file_returns_404(self):
+        exp = self.add()
+        exp.receipt.name = "receipts/nonexistent-file.jpg"
+        exp.save(update_fields=["receipt"])
+        self.client.force_login(self.a)
+        resp = self.client.get(reverse("expenses:receipt", args=[exp.pk]))
+        self.assertEqual(resp.status_code, 404)
 
     def test_exact_and_percentage_splits(self):
         # Exact split in EUR (rate EUR->AZN = 2): 10 EUR total = 20 AZN (7 EUR -> 14 AZN, 3 EUR -> 6 AZN)
@@ -137,6 +189,12 @@ class ExpenseFlowTests(BaseTest):
         )
         shares1 = dict(e1.shares.values_list("user_id", "share_base"))
         self.assertEqual(shares1, {self.a.pk: Decimal("14.00"), self.b.pk: Decimal("6.00")})
+        # Editing foreign-currency exact split pre-fills original-currency amounts (7.00 / 3.00)
+        self.client.force_login(self.a)
+        edit_page = self.client.get(reverse("expenses:edit", args=[e1.pk]))
+        self.assertEqual(edit_page.status_code, 200)
+        self.assertContains(edit_page, 'value="7.00"')
+        self.assertContains(edit_page, 'value="3.00"')
         # Percentage split summing to 100% with remainder preservation
         e2 = services.create_expense(
             self.group, self.a, title="Percent", amount=Decimal("100.00"), currency="AZN", date=TODAY,
@@ -221,6 +279,15 @@ class SettlementTests(BaseTest):
         r = self.client.post(reverse("groups:leave", args=[self.group.pk]), follow=True)
         self.assertContains(r, "not zero")
         self.assertTrue(self.group.memberships.filter(user=self.b).exists())
+
+    def test_settlement_form_rejects_future_date(self):
+        self.client.force_login(self.b)
+        future = TODAY + datetime.timedelta(days=10)
+        r = self.client.post(reverse("expenses:settlement_add", args=[self.group.pk]), {
+            "to_user": self.a.pk, "amount": "50.00", "currency": "AZN", "date": str(future), "note": "",
+        })
+        self.assertContains(r, "cannot be in the future")
+        self.assertFalse(Settlement.objects.exists())
 
 
 class AccessControlTests(BaseTest):

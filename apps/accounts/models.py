@@ -7,6 +7,7 @@ from django.contrib.auth.models import PermissionsMixin
 from django.core.exceptions import PermissionDenied
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.core import crypto
 from apps.core.models import audit
@@ -52,7 +53,7 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
-    THEMES = [("system", "System"), ("light", "Light"), ("dark", "Dark")]
+    THEMES = [("system", _("System")), ("light", _("Light")), ("dark", _("Dark"))]
 
     email = models.EmailField(unique=True)
     email_normalized = models.CharField(max_length=254, unique=True, editable=False)

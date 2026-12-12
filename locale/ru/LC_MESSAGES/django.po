@@ -93,6 +93,15 @@ msgstr "Код из приложения или резервный код"
 msgid "Current password"
 msgstr "Текущий пароль"
 
+msgid "System"
+msgstr "Системная"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Тёмная"
+
 msgid "Please enter a valid Gmail address ending in @gmail.com."
 msgstr "Введите корректный адрес Gmail, оканчивающийся на @gmail.com."
 
@@ -128,6 +137,9 @@ msgstr "Слишком много попыток подтверждения. П�
 
 msgid "Invalid or expired verification code. Please check your email or request a new one."
 msgstr "Неверный или просроченный код. Проверьте почту или запросите новый."
+
+msgid "Your email is already verified. Please log in."
+msgstr "Ваш email уже подтверждён. Пожалуйста, войдите."
 
 msgid "Could not send the email right now. Please check the server SMTP configuration."
 msgstr "Не удалось отправить письмо. Проверьте настройки SMTP на сервере."
@@ -255,6 +267,75 @@ msgstr "Периодичность"
 msgid "First / next date"
 msgstr "Первая / следующая дата"
 
+msgid "Tag"
+msgstr "Тег"
+
+msgid "Dining"
+msgstr "Еда"
+
+msgid "Groceries"
+msgstr "Продукты"
+
+msgid "Transport"
+msgstr "Транспорт"
+
+msgid "Accommodation"
+msgstr "Жильё"
+
+msgid "Utilities"
+msgstr "Коммунальные"
+
+msgid "Rent / Home"
+msgstr "Аренда / Дом"
+
+msgid "Entertainment"
+msgstr "Развлечения"
+
+msgid "Shopping"
+msgstr "Покупки"
+
+msgid "Health"
+msgstr "Здоровье"
+
+msgid "Travel"
+msgstr "Путешествия"
+
+msgid "Coffee"
+msgstr "Кофе"
+
+msgid "Bills"
+msgstr "Счета"
+
+msgid "Finance"
+msgstr "Финансы"
+
+msgid "Equal"
+msgstr "Поровну"
+
+msgid "Exact amounts"
+msgstr "Точные суммы"
+
+msgid "Percentages"
+msgstr "В процентах"
+
+msgid "Pending"
+msgstr "Ожидает"
+
+msgid "Confirmed"
+msgstr "Подтверждён"
+
+msgid "Rejected"
+msgstr "Отклонён"
+
+msgid "Weekly"
+msgstr "Еженедельно"
+
+msgid "Monthly"
+msgstr "Ежемесячно"
+
+msgid "Yearly"
+msgstr "Ежегодно"
+
 msgid "Expense added."
 msgstr "Расход добавлен."
 
@@ -306,6 +387,57 @@ msgstr "Расчёт подтверждён. Балансы обновлены."
 msgid "Settlement rejected."
 msgstr "Расчёт отклонён."
 
+msgid "First Settle"
+msgstr "Первый расчёт"
+
+msgid "Confirm your first settlement"
+msgstr "Подтвердите свой первый расчёт"
+
+msgid "Quick Payer"
+msgstr "Быстрый плательщик"
+
+msgid "Settle 5 debts within 3 days"
+msgstr "Погасите 5 долгов в течение 3 дней"
+
+msgid "Debt-Free"
+msgstr "Без долгов"
+
+msgid "Reach a zero balance in all groups"
+msgstr "Достигните нулевого баланса во всех группах"
+
+msgid "Streak Keeper"
+msgstr "Мастер стабильности"
+
+msgid "Settle on time for 3 consecutive months"
+msgstr "Рассчитывайтесь вовремя 3 месяца подряд"
+
+msgid "Reliable Friend"
+msgstr "Надёжный друг"
+
+msgid "20 confirmed settlements with no overdue debt"
+msgstr "20 подтверждённых расчётов без просрочек"
+
+msgid "Group Hero"
+msgstr "Герой группы"
+
+msgid "Create a group that completes 50 settled expenses"
+msgstr "Создайте группу с 50 погашенными расходами"
+
+msgid "Globetrotter"
+msgstr "Путешественник"
+
+msgid "Add expenses in 5 or more currencies"
+msgstr "Добавьте расходы в 5 и более валютах"
+
+msgid "This month"
+msgstr "Этот месяц"
+
+msgid "This year"
+msgstr "Этот год"
+
+msgid "All time"
+msgstr "За всё время"
+
 msgid "Group name"
 msgstr "Название группы"
 
@@ -326,6 +458,18 @@ msgstr "Иконка"
 
 msgid "Color"
 msgstr "Цвет"
+
+msgid "Admin"
+msgstr "Админ"
+
+msgid "Member"
+msgstr "Участник"
+
+msgid "Accepted"
+msgstr "Принято"
+
+msgid "Declined"
+msgstr "Отклонено"
 
 msgid "Group created. Invite your friends!"
 msgstr "Группа создана. Пригласите друзей!"
@@ -414,6 +558,96 @@ msgstr "Комментарий"
 msgid "%(author)s commented on “%(title)s”: %(snippet)s"
 msgstr "%(author)s прокомментировал(а) «%(title)s»: %(snippet)s"
 
+msgid "How do I add an expense?"
+msgstr "Как добавить расход?"
+
+msgid "Open a group, press “Add expense”, fill in the title, amount, currency, category, who paid and who shared it. You will see the equal split preview before saving."
+msgstr "Откройте группу, нажмите «Добавить расход», укажите название, сумму, валюту, категорию, кто оплатил и между кем разделить. Перед сохранением вы увидите предпросмотр разделения."
+
+msgid "How is an expense split?"
+msgstr "Как делится расход?"
+
+msgid "Equally between the selected participants. Amounts are handled in cents; any remaining cent is assigned deterministically so shares always add up exactly to the total (100.00 split 3 ways = 33.34 + 33.33 + 33.33)."
+msgstr "Поровну между выбранными участниками (либо точными суммами / процентами). Расчёт идёт в копейках; остаток распределяется точно, чтобы сумма долей всегда совпадала с итогом (100.00 / 3 = 33.34 + 33.33 + 33.33)."
+
+msgid "What if an expense is in another currency?"
+msgstr "Что если расход в другой валюте?"
+
+msgid "Pick the currency in the form. The app converts it to the group's base currency using the latest exchange rate and freezes that rate on the expense, so past balances never change."
+msgstr "Выберите валюту в форме. Приложение конвертирует сумму в основную валюту группы по актуальному курсу и фиксирует его, чтобы прошлые балансы не менялись."
+
+msgid "What if the exchange-rate service is down?"
+msgstr "Что если сервис курсов валют недоступен?"
+
+msgid "The most recent cached rate is used with a “rate as of” warning, and you may enter a manual rate."
+msgstr "Используется последний сохранённый курс с пометкой даты, а также вы можете ввести курс вручную."
+
+msgid "How do I settle a debt?"
+msgstr "Как погасить долг?"
+
+msgid "Open the group, press “Record settlement”, choose who you paid and how much. The recipient must confirm it before balances change."
+msgstr "Откройте группу, нажмите «Записать расчёт», выберите получателя и сумму. Балансы обновятся после подтверждения получателем."
+
+msgid "Why can't I leave a group?"
+msgstr "Почему я не могу выйти из группы?"
+
+msgid "You can only leave when your balance is zero. Settle up first."
+msgstr "Выйти можно только при нулевом балансе. Сначала рассчитайтесь."
+
+msgid "Can I change my name or FIN?"
+msgstr "Могу ли я изменить имя или ФИН?"
+
+msgid "No. Your legal name and FIN are permanent so that others can trust who you are. Contact support to request a correction."
+msgstr "Нет. Имя и ФИН-код постоянны для доверия между участниками. Для исправления обратитесь в поддержку."
+
+msgid "How do points and badges work?"
+msgstr "Как работают баллы и значки?"
+
+msgid "Points and badges come only from confirmed settlements: +10 per settled debt, +5 if settled within 3 days, +2 within 7 days, and a small penalty for debts overdue by more than 14 days."
+msgstr "Баллы и значки начисляются только за подтверждённые расчёты: +10 за расчёт, +5 при оплате за 3 дня, +2 за 7 дней и небольшой штраф за просрочку свыше 14 дней."
+
+msgid "Adding expenses"
+msgstr "Добавление расходов"
+
+msgid "Group → Add expense. The payer defaults to you and all members are selected as participants."
+msgstr "Группа → Добавить расход. По умолчанию плательщик — вы, а участниками выбраны все члены группы."
+
+msgid "Splitting"
+msgstr "Разделение"
+
+msgid "Uncheck members who did not take part. The preview shows each person's share."
+msgstr "Снимите галочки с тех, кто не участвовал. Предпросмотр покажет долю каждого."
+
+msgid "Currencies"
+msgstr "Валюты"
+
+msgid "Each group has a base currency. Foreign expenses are shown in both the original and base currency."
+msgstr "У каждой группы есть основная валюта. Расходы в других валютах отображаются и в исходной, и в основной валюте."
+
+msgid "Settling up"
+msgstr "Расчёты"
+
+msgid "Use the suggested repayments on the group page: they minimise the number of transfers."
+msgstr "Используйте рекомендуемые переводы на странице группы — они минимизируют число транзакций."
+
+msgid "The currency in which a group's balances are calculated and displayed."
+msgstr "Валюта, в которой рассчитываются и отображаются балансы группы."
+
+msgid "Settlement"
+msgstr "Расчёт"
+
+msgid "A recorded repayment between two members that reduces a debt."
+msgstr "Записанный платёж между двумя участниками, уменьшающий долг."
+
+msgid "Fixed identification number from your national ID; exactly 7 characters."
+msgstr "Персональный идентификационный номер из удостоверения личности; ровно 7 символов."
+
+msgid "Balance"
+msgstr "Баланс"
+
+msgid "What you are owed (positive) or owe (negative) within a group."
+msgstr "Сумма, которую должны вам (положительная) или должны вы (отрицательная) в группе."
+
 msgid "Subject"
 msgstr "Тема"
 
@@ -422,6 +656,36 @@ msgstr "Чем мы можем помочь?"
 
 msgid "Thanks! Your message was sent to support."
 msgstr "Спасибо! Ваше сообщение отправлено в поддержку."
+
+msgid "Added to a group"
+msgstr "Добавление в группу"
+
+msgid "New expense involving me"
+msgstr "Новый расход с моим участием"
+
+msgid "Expense edited"
+msgstr "Расход отредактирован"
+
+msgid "Expense deleted"
+msgstr "Расход удалён"
+
+msgid "New comment on an expense"
+msgstr "Новый комментарий к расходу"
+
+msgid "Settlement requested"
+msgstr "Запрос подтверждения расчёта"
+
+msgid "Settlement confirmed"
+msgstr "Расчёт подтверждён"
+
+msgid "Payment reminder"
+msgstr "Напоминание об оплате"
+
+msgid "Monthly report ready"
+msgstr "Месячный отчёт готов"
+
+msgid "Badge earned"
+msgstr "Получен значок"
 
 msgid "Notify me about"
 msgstr "Уведомлять меня о"
@@ -440,6 +704,12 @@ msgstr "Удалить аккаунт"
 
 msgid "You still have an unsettled balance in one or more groups. Settle up first, then delete your account."
 msgstr "У вас есть непогашенный баланс в группах. Сначала рассчитайтесь, затем удалите аккаунт."
+
+msgid "You are the only admin in one or more groups with other members. Promote another admin first, then delete your account."
+msgstr "Вы единственный администратор в одной или нескольких группах с другими участниками. Сначала назначьте другого администратора, затем удалите аккаунт."
+
+msgid "Manage members"
+msgstr "Управление участниками"
 
 msgid "Go to my groups"
 msgstr "Перейти к группам"
@@ -943,6 +1213,51 @@ msgstr "Журнал изменений"
 msgid "No history recorded."
 msgstr "Записей пока нет."
 
+msgid "Percentage per member (must total 100%%)"
+msgstr "Процент по участникам (сумма 100%%)"
+
+msgid "Exact amount per member in"
+msgstr "Точная сумма по участникам в"
+
+msgid "Enter an amount to preview the split."
+msgstr "Введите сумму для предпросмотра разделения."
+
+msgid "Waiting for exchange rate…"
+msgstr "Ожидание курса валют…"
+
+msgid "Select at least one participant to preview the split."
+msgstr "Выберите хотя бы одного участника для предпросмотра."
+
+msgid "Equal split in"
+msgstr "Поровну в"
+
+msgid "total"
+msgstr "итого"
+
+msgid "Entered"
+msgstr "Введено"
+
+msgid "Ready to save"
+msgstr "Готово к сохранению"
+
+msgid "remaining"
+msgstr "осталось"
+
+msgid "Total percentage"
+msgstr "Всего процентов"
+
+msgid "Loading rate…"
+msgstr "Загрузка курса…"
+
+msgid "No automatic rate available. Enter a manual rate below."
+msgstr "Автоматический курс недоступен. Введите курс вручную ниже."
+
+msgid "rate may be outdated"
+msgstr "курс может быть устаревшим"
+
+msgid "Could not load rate. Enter a manual rate."
+msgstr "Не удалось загрузить курс. Введите курс вручную."
+
 msgid "Custom split per member"
 msgstr "Индивидуальная доля по участникам"
 
@@ -1036,9 +1351,6 @@ msgstr "Глобальный"
 msgid "Period"
 msgstr "Период"
 
-msgid "Member"
-msgstr "Участник"
-
 msgid "Points"
 msgstr "Баллы"
 
@@ -1126,14 +1438,8 @@ msgstr "Ожидает подтверждения получателя"
 msgid "You"
 msgstr "Вы"
 
-msgid "Pending"
-msgstr "Ожидает"
-
 msgid "Member balances"
 msgstr "Балансы участников"
-
-msgid "Balance"
-msgstr "Баланс"
 
 msgid "Suggested repayments"
 msgstr "Рекомендуемые переводы"
@@ -1215,9 +1521,6 @@ msgstr "Принять"
 
 msgid "Decline"
 msgstr "Отклонить"
-
-msgid "Admin"
-msgstr "Админ"
 
 msgid "Create a group to start recording shared expenses."
 msgstr "Создайте группу, чтобы вести учёт общих расходов."
@@ -1479,9 +1782,6 @@ msgstr "Сводка ваших расходов, долей, расчётов �
 
 msgid "Last month"
 msgstr "Прошлый месяц"
-
-msgid "This month"
-msgstr "Этот месяц"
 
 msgid "Group reports"
 msgstr "Отчёты по группам"

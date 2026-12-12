@@ -1,6 +1,9 @@
 """Expense Splitter settings. Secrets come from environment variables (.env)."""
 
+import base64
+import hashlib
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -25,9 +28,16 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = [h for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
-# Field-level encryption / HMAC keys for the FIN (SEC-3). Dev fallbacks derive from SECRET_KEY.
+# Field-level encryption / HMAC keys for the FIN (SEC-3). Required in production (DEBUG=False).
 FIN_ENCRYPTION_KEY = os.environ.get("FIN_ENCRYPTION_KEY", "")
 FIN_HMAC_KEY = os.environ.get("FIN_HMAC_KEY", "")
+if "test" in sys.argv:
+    if not FIN_ENCRYPTION_KEY:
+        FIN_ENCRYPTION_KEY = base64.urlsafe_b64encode(
+            hashlib.sha256(f"test-fin-enc:{SECRET_KEY}".encode()).digest()
+        ).decode()
+    if not FIN_HMAC_KEY:
+        FIN_HMAC_KEY = hashlib.sha256(f"test-fin-hmac:{SECRET_KEY}".encode()).hexdigest()
 BACKUP_ENCRYPTION_KEY = os.environ.get("BACKUP_ENCRYPTION_KEY", "")  # 64 hex chars (AES-256)
 
 INSTALLED_APPS = [
@@ -50,6 +60,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    *(["whitenoise.middleware.WhiteNoiseMiddleware"] if not DEBUG else []),
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -136,6 +147,16 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedStaticFilesStorage"
+        )
+    },
+}
 
 # Uploads live outside the code tree in production (set MEDIA_ROOT). Files are only served
 # through authenticated views (see apps.accounts.views / apps.expenses.views).
@@ -177,6 +198,8 @@ SUPPORTED_CURRENCIES = [
 ]
 EMAIL_VERIFICATION_MAX_AGE = 60 * 60 * 24  # 24h
 LOGIN_RATE_LIMIT = (5, 15 * 60)       # attempts, seconds
+LOGIN_IP_RATE_LIMIT = (30, 15 * 60)   # IP-wide spraying limit across accounts
+TRUSTED_PROXY_COUNT = int(os.environ.get("TRUSTED_PROXY_COUNT", "0"))
 REGISTER_RATE_LIMIT = (10, 60 * 60)
 PASSWORD_RESET_RATE_LIMIT = (5, 60 * 60)
 INVITE_RATE_LIMIT = (30, 60 * 60)

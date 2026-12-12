@@ -1,13 +1,14 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 PALETTE = [(str(i), f"Color {i}") for i in range(1, 13)]
 
 CATEGORY_ICONS = [
-    ("tag", "Tag"), ("utensils", "Dining"), ("shopping-cart", "Groceries"), ("bus", "Transport"),
-    ("building", "Accommodation"), ("zap", "Utilities"), ("home", "Rent / Home"),
-    ("film", "Entertainment"), ("shopping-bag", "Shopping"), ("heart-pulse", "Health"),
-    ("plane", "Travel"), ("coffee", "Coffee"), ("receipt", "Bills"), ("wallet", "Finance"),
+    ("tag", _("Tag")), ("utensils", _("Dining")), ("shopping-cart", _("Groceries")), ("bus", _("Transport")),
+    ("building", _("Accommodation")), ("zap", _("Utilities")), ("home", _("Rent / Home")),
+    ("film", _("Entertainment")), ("shopping-bag", _("Shopping")), ("heart-pulse", _("Health")),
+    ("plane", _("Travel")), ("coffee", _("Coffee")), ("receipt", _("Bills")), ("wallet", _("Finance")),
 ]
 
 
@@ -37,9 +38,9 @@ def receipt_path(instance, filename):
 class Expense(models.Model):
     SPLIT_EQUAL, SPLIT_EXACT, SPLIT_PERCENT = "equal", "exact", "percentage"
     SPLIT_TYPES = [
-        (SPLIT_EQUAL, "Equal"),
-        (SPLIT_EXACT, "Exact amounts"),
-        (SPLIT_PERCENT, "Percentages"),
+        (SPLIT_EQUAL, _("Equal")),
+        (SPLIT_EXACT, _("Exact amounts")),
+        (SPLIT_PERCENT, _("Percentages")),
     ]
 
     group = models.ForeignKey("groups.Group", on_delete=models.CASCADE, related_name="expenses")
@@ -82,7 +83,7 @@ class ExpenseShare(models.Model):
 
 class Settlement(models.Model):
     PENDING, CONFIRMED, REJECTED = "pending", "confirmed", "rejected"
-    STATUSES = [(PENDING, "Pending"), (CONFIRMED, "Confirmed"), (REJECTED, "Rejected")]
+    STATUSES = [(PENDING, _("Pending")), (CONFIRMED, _("Confirmed")), (REJECTED, _("Rejected"))]
 
     group = models.ForeignKey("groups.Group", on_delete=models.CASCADE, related_name="settlements")
     from_user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="settlements_made")
@@ -114,7 +115,7 @@ class ExpenseComment(models.Model):
 
 class RecurringExpense(models.Model):
     WEEKLY, MONTHLY, YEARLY = "weekly", "monthly", "yearly"
-    FREQUENCIES = [(WEEKLY, "Weekly"), (MONTHLY, "Monthly"), (YEARLY, "Yearly")]
+    FREQUENCIES = [(WEEKLY, _("Weekly")), (MONTHLY, _("Monthly")), (YEARLY, _("Yearly"))]
 
     group = models.ForeignKey("groups.Group", on_delete=models.CASCADE, related_name="recurring_expenses")
     title = models.CharField(max_length=120)
